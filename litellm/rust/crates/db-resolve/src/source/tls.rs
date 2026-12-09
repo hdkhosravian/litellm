@@ -19,7 +19,7 @@ impl Requested {
         let libpq_root_cert = query.get(Key::Sslrootcert);
         let strict = query.get(Key::Sslaccept).map_or(
             libpq_check.is_some() || libpq_root_cert.is_some(),
-            |accept| accept.parse() == Ok(SslAccept::Strict),
+            |accept| accept.parse() != Ok(SslAccept::AcceptInvalidCerts),
         );
         let verify = strict.then(|| Verify {
             mode: libpq_check.unwrap_or(CertificateVerifyMode::ChainAndHost),

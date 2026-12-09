@@ -58,6 +58,7 @@ impl fmt::Display for ConnectOptions {
         render::write_url(
             formatter,
             &self.target,
+            render::Server(&self.target),
             self.pairs
                 .iter()
                 .map(|(name, value)| (name.as_str(), value.as_str()))

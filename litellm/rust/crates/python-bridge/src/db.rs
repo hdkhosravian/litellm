@@ -99,6 +99,21 @@ pub(crate) fn quaint_url(
     Ok(unpinned.pin(sslcerts).to_string())
 }
 
+/// The url libpq, and so psycopg, connects with for the url quaint connects with. A keyword connection string and
+/// a url of another scheme are returned as written, so psycopg reports what is wrong. A url libpq cannot read
+/// raises with a message that carries none of it, since libpq echoes it, password included.
+#[pyfunction]
+pub(crate) fn libpq_url(url: &str) -> PyResult<String> {
+    if !litellm_db_resolve::libpq::is_url(url) {
+        return Ok(url.to_owned());
+    }
+    match litellm_db_resolve::libpq::connect_options(Setting::DatabaseUrl, url) {
+        Ok(options) => Ok(options.to_string()),
+        Err(litellm_db_resolve::Error::Scheme { .. }) => Ok(url.to_owned()),
+        Err(error) => Err(PyValueError::new_err(error.to_string())),
+    }
+}
+
 /// The Rust pool's endpoint for the url Prisma connects with.
 #[pyclass(frozen, name = "DatabaseEndpoint")]
 pub(crate) struct DatabaseEndpoint(ConnectOptions);
