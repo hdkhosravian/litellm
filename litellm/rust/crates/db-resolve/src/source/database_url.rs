@@ -20,8 +20,8 @@ pub(crate) enum Scheme {
     Postgres,
 }
 
-/// Where a url connects and as whom, decoded. A consumer that needs a port or a database supplies its own
-/// default.
+/// Where a url connects and as whom, decoded. A host or a user the url leaves out is empty, and a consumer
+/// that needs a port or a database supplies its own default.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Target {
     pub scheme: Scheme,
@@ -50,7 +50,7 @@ impl DatabaseUrl {
         let query = Query::from_url(&url);
         Ok(Self::from_fields(
             setting,
-            Target::read(setting, &url, &query)?,
+            Target::read(setting, &url)?,
             query,
         ))
     }
@@ -61,6 +61,16 @@ impl DatabaseUrl {
             target,
             tls: Requested::read(&query),
             query,
+        }
+    }
+
+    /// The pool needs both. quaint and libpq fill in what a url leaves out, so the writers do not ask for them.
+    pub(crate) fn require_host_and_user(&self) -> Result<(), Error> {
+        match self.target.host.is_empty() || self.target.username.is_empty() {
+            true => Err(Error::Incomplete {
+                setting: self.setting,
+            }),
+            false => Ok(()),
         }
     }
 
@@ -76,7 +86,7 @@ impl DatabaseUrl {
 }
 
 impl Target {
-    fn read(setting: Setting, url: &Url, query: &Query) -> Result<Self, Error> {
+    fn read(setting: Setting, url: &Url) -> Result<Self, Error> {
         let scheme = url.scheme().parse().map_err(|_| Error::Scheme {
             setting,
             scheme: url.scheme().to_owned(),
@@ -87,19 +97,11 @@ impl Target {
             Some(Host::Ipv6(address)) => address.to_string(),
             None => String::new(),
         };
-        let username = percent_decode(url.username());
-        if (host.is_empty() && query.get(Key::Host).is_none()) || username.is_empty() {
-            return Err(Error::Incomplete { setting });
-        }
         Ok(Self {
             scheme,
-            host: if host.is_empty() {
-                "localhost".to_owned()
-            } else {
-                host
-            },
+            host,
             port: url.port(),
-            username,
+            username: percent_decode(url.username()),
             password: url
                 .password()
                 .map(percent_decode)

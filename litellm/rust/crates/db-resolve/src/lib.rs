@@ -2,6 +2,8 @@ mod endpoint;
 mod error;
 mod location;
 mod probe;
+pub mod quaint;
+mod render;
 mod settings;
 mod source;
 mod tls;
@@ -105,5 +107,6 @@ async fn resolve_endpoint(
     url: &DatabaseUrl,
     overlay: &Overlay,
 ) -> Result<(ConnectOptions, Vec<Ignored>), Error> {
+    url.require_host_and_user()?;
     endpoint::endpoint(url, overlay, settle(url).await)
 }
