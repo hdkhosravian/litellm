@@ -289,7 +289,7 @@ export default function BulkGenerateKeysDialog({
               <Alert variant="destructive">
                 <AlertTitle>{t("teams.bulkGenerateKeys.results.failedTitle")}</AlertTitle>
                 <AlertDescription>
-                  <ul className="list-disc pl-4">
+                  <ul className="list-disc ps-4">
                     {result.failed_members.map((failed) => (
                       <li key={failed.user_id ?? failed.user_email}>
                         {failed.user_id ?? failed.user_email}: {failed.failed_reason}

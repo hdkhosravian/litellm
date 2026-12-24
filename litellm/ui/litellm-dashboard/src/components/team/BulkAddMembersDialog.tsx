@@ -246,7 +246,7 @@ export default function BulkAddMembersDialog({
                 <Alert>
                   <AlertTitle>{t("teams.bulkAddMembers.skippedTitle", { count: skipped.length })}</AlertTitle>
                   <AlertDescription>
-                    <ul className="max-h-32 list-disc overflow-auto pl-4">
+                    <ul className="max-h-32 list-disc overflow-auto ps-4">
                       {skipped.map((entry, index) => (
                         <li key={`${entry.value}-${index}`}>
                           <span className="font-mono text-xs">{entry.value}</span>: {t(SKIP_REASON_KEYS[entry.reason])}

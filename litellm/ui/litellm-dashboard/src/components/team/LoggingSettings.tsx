@@ -298,7 +298,7 @@ const LoggingSettings: React.FC<LoggingSettingsProps> = ({
                     const descriptionKey = callbackInfo[callbackName]?.descriptionKey;
                     return (
                       <SelectItem key={callbackName} value={callbackName}>
-                        <SimpleTooltip content={descriptionKey ? t(descriptionKey) : undefined} side="right">
+                        <SimpleTooltip content={descriptionKey ? t(descriptionKey) : undefined} side="inline-end">
                           <div className="flex items-center space-x-2">
                             <Logo
                               src={callbackInfo[callbackName]?.logo}
@@ -395,7 +395,7 @@ const LoggingSettings: React.FC<LoggingSettingsProps> = ({
                           const descriptionKey = callbackInfo[callbackName]?.descriptionKey;
                           return (
                             <SelectItem key={callbackName} value={callbackName}>
-                              <SimpleTooltip content={descriptionKey ? t(descriptionKey) : undefined} side="right">
+                              <SimpleTooltip content={descriptionKey ? t(descriptionKey) : undefined} side="inline-end">
                                 <div className="flex items-center space-x-2">
                                   <Logo
                                     src={callbackInfo[callbackName]?.logo}

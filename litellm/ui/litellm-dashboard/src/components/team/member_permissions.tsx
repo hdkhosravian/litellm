@@ -109,7 +109,7 @@ const MemberPermissions: React.FC<MemberPermissionsProps> = ({ teamId, accessTok
                 <TableHead>{t("teams.memberPermissions.columns.method")}</TableHead>
                 <TableHead>{t("teams.memberPermissions.columns.endpoint")}</TableHead>
                 <TableHead>{t("teams.memberPermissions.columns.description")}</TableHead>
-                <TableHead className="sticky right-0 bg-card shadow-[-4px_0_4px_-4px_rgba(0,0,0,0.1)] text-center">
+                <TableHead className="sticky end-0 bg-card shadow-[-4px_0_4px_-4px_rgba(0,0,0,0.1)] rtl:shadow-[4px_0_4px_-4px_rgba(0,0,0,0.1)] text-center">
                   {t("teams.memberPermissions.columns.allowAccess")}
                 </TableHead>
               </TableRow>
@@ -132,7 +132,7 @@ const MemberPermissions: React.FC<MemberPermissionsProps> = ({ teamId, accessTok
                       <span className="font-mono text-sm text-foreground">{permInfo.endpoint}</span>
                     </TableCell>
                     <TableCell className="text-foreground">{permInfo.description}</TableCell>
-                    <TableCell className="sticky right-0 bg-card shadow-[-4px_0_4px_-4px_rgba(0,0,0,0.1)] text-center">
+                    <TableCell className="sticky end-0 bg-card shadow-[-4px_0_4px_-4px_rgba(0,0,0,0.1)] rtl:shadow-[4px_0_4px_-4px_rgba(0,0,0,0.1)] text-center">
                       <Checkbox
                         className="mx-auto"
                         checked={selectedPermissions.includes(permission)}

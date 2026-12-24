@@ -173,7 +173,7 @@ const McpCrudPermissionPanel: React.FC<McpCrudPermissionPanelProps> = ({
             <div className={`flex items-center justify-between px-4 py-3 ${GROUP_HEADER_BG[op]}`}>
               <button
                 type="button"
-                className="flex items-center gap-2 flex-1 text-left"
+                className="flex items-center gap-2 flex-1 text-start"
                 onClick={() => toggleCollapse(op)}
               >
                 {isCollapsed ? (
@@ -191,7 +191,7 @@ const McpCrudPermissionPanel: React.FC<McpCrudPermissionPanelProps> = ({
                         ? t("mcpTools.crudPermissionPanel.risk.low")
                         : t("mcpTools.crudPermissionPanel.risk.unknown")}
                 </span>
-                <span className="text-xs text-muted-foreground ml-1">
+                <span className="text-xs text-muted-foreground ms-1">
                   {t("mcpTools.crudPermissionPanel.allowedCount", {
                     allowed: group.filter((tool) => effectiveAllowed.has(tool.name)).length,
                     total: group.length,
@@ -200,7 +200,7 @@ const McpCrudPermissionPanel: React.FC<McpCrudPermissionPanelProps> = ({
               </button>
 
               {!readOnly && (
-                <div className="flex items-center gap-2 ml-4">
+                <div className="flex items-center gap-2 ms-4">
                   <p className="text-xs text-muted-foreground">
                     {fullyAllowed
                       ? t("mcpTools.crudPermissionPanel.groupState.allOn")

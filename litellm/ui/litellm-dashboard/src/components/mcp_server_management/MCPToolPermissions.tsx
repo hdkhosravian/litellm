@@ -266,7 +266,7 @@ const MCPToolPermissions: React.FC<MCPToolPermissionsProps> = ({
       {serversLoading && (
         <div className="flex items-center justify-center py-6">
           <UiLoadingSpinner />
-          <p className="ml-3 text-sm text-muted-foreground">
+          <p className="ms-3 text-sm text-muted-foreground">
             {t("mcpServerManagement.toolPermissions.loadingServers")}
           </p>
         </div>
@@ -370,7 +370,7 @@ const MCPToolPermissions: React.FC<MCPToolPermissionsProps> = ({
               {isLoading && (
                 <div className="flex items-center justify-center py-8">
                   <UiLoadingSpinner />
-                  <p className="ml-3 text-sm text-muted-foreground">
+                  <p className="ms-3 text-sm text-muted-foreground">
                     {t("mcpServerManagement.toolPermissions.loadingTools")}
                   </p>
                 </div>

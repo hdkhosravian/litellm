@@ -421,7 +421,7 @@ export function TeamVirtualKeysTable({
               : null;
 
           return memberGate ? (
-            <span className="block w-full whitespace-nowrap text-right tabular-nums">
+            <span className="block w-full whitespace-nowrap text-end tabular-nums">
               ${formatNumberWithCommas(memberGate.maxBudget, 0)}{" "}
               <span className="text-muted-foreground">{t("teams.virtualKeysTable.budget.teamMember")}</span>
             </span>
@@ -501,7 +501,7 @@ export function TeamVirtualKeysTable({
                             {expandedAccordions[info.row.id] ? (
                               <ChevronDown className="size-4" />
                             ) : (
-                              <ChevronRight className="size-4" />
+                              <ChevronRight className="rtl:-scale-x-100 size-4" />
                             )}
                           </button>
                         )}

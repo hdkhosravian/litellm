@@ -218,7 +218,7 @@ const UIAccessControlForm: React.FC<UIAccessControlFormProps> = ({ accessToken, 
             </FormField>
           </FieldGroup>
 
-          <div className="mt-4 text-right">
+          <div className="mt-4 text-end">
             <Button type="submit" disabled={loading}>
               {loading && <UiLoadingSpinner className="size-4" />}
               {t("adminPanel.uiAccessControl.submit")}

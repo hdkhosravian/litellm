@@ -173,7 +173,7 @@ export function MCPServerPermissions({
           <p className="text-info text-sm">{t("permissions.mcpServerPermissions.allProxyServers")}</p>
         </div>
       ) : totalCount > 0 ? (
-        <div className="max-h-[400px] overflow-y-auto space-y-2 pr-1">
+        <div className="max-h-[400px] overflow-y-auto space-y-2 pe-1">
           {mergedItems.map((item, index) => {
             const toolsForServer = item.type === "server" ? getToolPermissionsFor(item.value) : undefined;
             const hasToolRestrictions = toolsForServer && toolsForServer.length > 0;
@@ -207,7 +207,7 @@ export function MCPServerPermissions({
                       <div className="inline-flex items-center gap-2 min-w-0">
                         <span className="inline-block w-1.5 h-1.5 bg-success rounded-full shrink-0"></span>
                         <span className="text-sm font-medium text-foreground truncate">{item.value}</span>
-                        <span className="ml-1 px-1.5 py-0.5 text-[9px] font-semibold text-success bg-success/10 border border-success/20 rounded-sm uppercase tracking-wide shrink-0">
+                        <span className="ms-1 px-1.5 py-0.5 text-[9px] font-semibold text-success bg-success/10 border border-success/20 rounded-sm uppercase tracking-wide shrink-0">
                           {t("permissions.mcpServerPermissions.group")}
                         </span>
                       </div>
@@ -233,9 +233,9 @@ export function MCPServerPermissions({
                         {t("permissions.mcpServerPermissions.tools", { count: toolsForServer.length })}
                       </span>
                       {isExpanded ? (
-                        <ChevronDownIcon className="h-3.5 w-3.5 text-muted-foreground ml-0.5" />
+                        <ChevronDownIcon className="h-3.5 w-3.5 text-muted-foreground ms-0.5" />
                       ) : (
-                        <ChevronRightIcon className="h-3.5 w-3.5 text-muted-foreground ml-0.5" />
+                        <ChevronRightIcon className="rtl:-scale-x-100 h-3.5 w-3.5 text-muted-foreground ms-0.5" />
                       )}
                     </div>
                   )}
@@ -243,7 +243,7 @@ export function MCPServerPermissions({
 
                 {/* Show tool permissions if expanded */}
                 {hasToolRestrictions && isExpanded && (
-                  <div className="ml-4 pl-4 border-l-2 border-info/20 pb-1">
+                  <div className="ms-4 ps-4 border-s-2 border-info/20 pb-1">
                     <div className="flex flex-wrap gap-1.5">
                       {toolsForServer.map((tool, toolIndex) => (
                         <span
@@ -282,7 +282,7 @@ export function MCPServerPermissions({
                       <span className="text-sm font-medium text-foreground truncate">
                         {detail?.toolset_name ?? toolsetId}
                       </span>
-                      <span className="ml-1 px-1.5 py-0.5 text-[9px] font-semibold text-purple-600 bg-purple-50 border border-purple-200 rounded-sm uppercase tracking-wide shrink-0 dark:text-purple-300 dark:bg-purple-950 dark:border-purple-800">
+                      <span className="ms-1 px-1.5 py-0.5 text-[9px] font-semibold text-purple-600 bg-purple-50 border border-purple-200 rounded-sm uppercase tracking-wide shrink-0 dark:text-purple-300 dark:bg-purple-950 dark:border-purple-800">
                         {t("permissions.mcpServerPermissions.toolset")}
                       </span>
                     </div>
@@ -293,23 +293,23 @@ export function MCPServerPermissions({
                           {t("permissions.mcpServerPermissions.tools", { count: toolCount })}
                         </span>
                         {isExpanded ? (
-                          <ChevronDownIcon className="h-3.5 w-3.5 text-muted-foreground ml-0.5" />
+                          <ChevronDownIcon className="h-3.5 w-3.5 text-muted-foreground ms-0.5" />
                         ) : (
-                          <ChevronRightIcon className="h-3.5 w-3.5 text-muted-foreground ml-0.5" />
+                          <ChevronRightIcon className="rtl:-scale-x-100 h-3.5 w-3.5 text-muted-foreground ms-0.5" />
                         )}
                       </div>
                     )}
                   </div>
 
                   {toolCount > 0 && isExpanded && detail && (
-                    <div className="ml-4 pl-4 border-l-2 border-purple-200 pb-1">
+                    <div className="ms-4 ps-4 border-s-2 border-purple-200 pb-1">
                       <div className="flex flex-wrap gap-1.5">
                         {detail.tools.map((tool, toolIndex) => (
                           <span
                             key={toolIndex}
                             className="inline-flex items-center px-2.5 py-1 rounded-lg bg-purple-50 border border-purple-200 text-purple-800 text-xs font-medium dark:bg-purple-950 dark:border-purple-800 dark:text-purple-300"
                           >
-                            <span className="text-purple-400 mr-1 text-[10px]">{tool.server_id.slice(0, 6)}…</span>
+                            <span className="text-purple-400 me-1 text-[10px]">{tool.server_id.slice(0, 6)}…</span>
                             {tool.tool_name}
                           </span>
                         ))}

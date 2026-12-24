@@ -116,7 +116,7 @@ export const ByokCredentialModal: React.FC<ByokCredentialModalProps> = ({ server
               </p>
 
               {/* How it works */}
-              <div className="bg-muted rounded-xl p-4 text-left mb-4">
+              <div className="bg-muted rounded-xl p-4 text-start mb-4">
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-muted-foreground">
@@ -137,7 +137,7 @@ export const ByokCredentialModal: React.FC<ByokCredentialModalProps> = ({ server
 
               {/* Requested access */}
               {server.byok_description && server.byok_description.length > 0 && (
-                <div className="bg-muted rounded-xl p-4 text-left mb-6">
+                <div className="bg-muted rounded-xl p-4 text-start mb-6">
                   <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-3 flex items-center gap-2">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-success">
                       <path d="M12 2L12 22M2 12L22 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />

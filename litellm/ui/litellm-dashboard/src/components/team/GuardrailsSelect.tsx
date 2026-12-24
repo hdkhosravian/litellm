@@ -116,7 +116,7 @@ export const GuardrailsSelect: React.FC<GuardrailsSelectProps> = ({
             <ComboboxGroup key={group.label} items={group.items}>
               {group.label !== "" && (
                 <ComboboxLabel>
-                  {group.icon ? <Globe className="mr-1 inline size-3" aria-hidden="true" /> : null}
+                  {group.icon ? <Globe className="me-1 inline size-3" aria-hidden="true" /> : null}
                   {group.label}
                 </ComboboxLabel>
               )}

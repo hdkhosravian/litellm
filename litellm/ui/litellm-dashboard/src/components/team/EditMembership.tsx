@@ -298,8 +298,8 @@ const MemberModal = <T extends BaseMember>({
             {config.additionalFields?.map((field) => renderField(field, field.name))}
           </FieldGroup>
 
-          <div className="mt-6 text-right">
-            <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting} className="mr-2">
+          <div className="mt-6 text-end">
+            <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting} className="me-2">
               {t("teams.editMembership.cancel")}
             </Button>
             <Button type="submit" variant="outline" disabled={isSubmitting}>

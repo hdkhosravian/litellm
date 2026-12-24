@@ -84,7 +84,7 @@ export function AgentPermissions({
       </div>
 
       {totalCount > 0 ? (
-        <div className="max-h-[400px] overflow-y-auto space-y-2 pr-1">
+        <div className="max-h-[400px] overflow-y-auto space-y-2 pe-1">
           {mergedItems.map((item, index) => (
             <div key={index} className="space-y-2">
               <div className="flex items-center gap-3 py-2 px-3 rounded-lg border border-border bg-card">
@@ -105,7 +105,7 @@ export function AgentPermissions({
                     <div className="inline-flex items-center gap-2 min-w-0">
                       <span className="inline-block w-1.5 h-1.5 bg-success rounded-full shrink-0"></span>
                       <span className="text-sm font-medium text-foreground truncate">{item.value}</span>
-                      <span className="ml-1 px-1.5 py-0.5 text-[9px] font-semibold text-success bg-success/10 border border-success/20 rounded-sm uppercase tracking-wide shrink-0">
+                      <span className="ms-1 px-1.5 py-0.5 text-[9px] font-semibold text-success bg-success/10 border border-success/20 rounded-sm uppercase tracking-wide shrink-0">
                         {t("permissions.agentPermissions.group")}
                       </span>
                     </div>

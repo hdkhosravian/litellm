@@ -1942,7 +1942,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                       )}
                     </div>
                     {!loadingPolicies && policyGuardrails[policy] && policyGuardrails[policy].length > 0 && (
-                      <div className="ml-4 pl-3 border-l-2 border-border">
+                      <div className="ms-4 ps-3 border-s-2 border-border">
                         <p className="text-xs text-muted-foreground mb-1">
                           {t("teams.teamInfo.overview.resolvedGuardrails")}
                         </p>
@@ -2638,7 +2638,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                     onOpenChange={setSearchToolSettingsOpen}
                     className="mt-4 mb-4 overflow-hidden rounded-lg border"
                   >
-                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-left">
+                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-start">
                       <b>{t("teams.teamInfo.editForm.searchToolSettings.title")}</b>
                       <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180" />
                     </CollapsibleTrigger>
@@ -2731,7 +2731,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                   </FormField>
                 </FieldGroup>
 
-                <div className="sticky z-chrome -inset-x-6 -bottom-6 border-t border-border bg-card p-4 pr-0">
+                <div className="sticky z-chrome -inset-x-6 -bottom-6 border-t border-border bg-card p-4 pe-0">
                   <div className="flex items-center justify-end gap-2">
                     <Button type="button" variant="outline" onClick={() => setIsEditing(false)} disabled={isTeamSaving}>
                       {t("teams.teamInfo.editForm.cancel")}
@@ -2831,7 +2831,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                     <div className="mt-2">
                       <p className="text-muted-foreground">{t("teams.teamInfo.rateLimits.perModelTitle")}</p>
                       {models.map((m) => (
-                        <div key={m} className="text-xs ml-2">
+                        <div key={m} className="text-xs ms-2">
                           {t("teams.teamInfo.rateLimits.perModelLine", {
                             model: m,
                             tpm: modelTpm[m] ?? "—",
@@ -3038,17 +3038,17 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
       <div className="flex justify-between items-center mb-6">
         <div>
           <Button variant="ghost" onClick={onClose} className="mb-4">
-            <ArrowLeftIcon className="h-4 w-4" />
+            <ArrowLeftIcon className="rtl:-scale-x-100 h-4 w-4" />
             {t("teams.teamInfo.backToTeams")}
           </Button>
-          <h1 className="text-2xl font-semibold">{info.team_alias}</h1>
+          <h1 className="text-2xl font-semibold"><bdi>{info.team_alias}</bdi></h1>
           <div className="flex items-center">
-            <p className="text-sm text-muted-foreground font-mono">{info.team_id}</p>
+            <p dir="ltr" className="text-sm text-muted-foreground font-mono">{info.team_id}</p>
             <Button
               variant="ghost"
               size="icon-xs"
               onClick={() => copyToClipboard(info.team_id, "team-id")}
-              className={`left-2 z-raised transition-all duration-200 ${
+              className={`ms-2 z-raised transition-all duration-200 ${
                 copiedStates["team-id"]
                   ? "text-success bg-success/10 border-success/20"
                   : "text-muted-foreground hover:text-foreground hover:bg-accent"
@@ -3100,7 +3100,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                 <span>
                   {t("teams.teamInfo.editMember.maxBudgetInTeam")}{" "}
                   <SimpleTooltip content={t("teams.teamInfo.editMember.maxBudgetInTeamTooltip")}>
-                    <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                    <Info className="ms-1 inline size-3.5 align-text-bottom" />
                   </SimpleTooltip>
                 </span>
               ),
@@ -3115,7 +3115,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                 <span>
                   {t("teams.teamInfo.editMember.budgetDuration")}{" "}
                   <SimpleTooltip content={t("teams.teamInfo.editMember.budgetDurationTooltip")}>
-                    <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                    <Info className="ms-1 inline size-3.5 align-text-bottom" />
                   </SimpleTooltip>
                 </span>
               ),
@@ -3127,7 +3127,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                 <span>
                   {t("teams.teamInfo.editMember.tempBudgetIncrease")}{" "}
                   <SimpleTooltip content={t("teams.teamInfo.editMember.tempBudgetIncreaseTooltip")}>
-                    <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                    <Info className="ms-1 inline size-3.5 align-text-bottom" />
                   </SimpleTooltip>
                 </span>
               ),
@@ -3142,7 +3142,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                 <span>
                   {t("teams.teamInfo.editMember.tempBudgetExpiry")}{" "}
                   <SimpleTooltip content={t("teams.teamInfo.editMember.tempBudgetExpiryTooltip")}>
-                    <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                    <Info className="ms-1 inline size-3.5 align-text-bottom" />
                   </SimpleTooltip>
                 </span>
               ),
@@ -3154,7 +3154,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                 <span>
                   {t("teams.teamInfo.editMember.modelMaxBudget")}{" "}
                   <SimpleTooltip content={t("teams.teamInfo.editMember.modelMaxBudgetTooltip")}>
-                    <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                    <Info className="ms-1 inline size-3.5 align-text-bottom" />
                   </SimpleTooltip>
                 </span>
               ),
@@ -3168,7 +3168,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                 <span>
                   {t("teams.teamInfo.editMember.tpmLimit")}{" "}
                   <SimpleTooltip content={t("teams.teamInfo.editMember.tpmLimitTooltip")}>
-                    <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                    <Info className="ms-1 inline size-3.5 align-text-bottom" />
                   </SimpleTooltip>
                 </span>
               ),
@@ -3183,7 +3183,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                 <span>
                   {t("teams.teamInfo.editMember.rpmLimit")}{" "}
                   <SimpleTooltip content={t("teams.teamInfo.editMember.rpmLimitTooltip")}>
-                    <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                    <Info className="ms-1 inline size-3.5 align-text-bottom" />
                   </SimpleTooltip>
                 </span>
               ),
@@ -3198,7 +3198,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                 <span>
                   {t("teams.teamInfo.editMember.allowedModels")}{" "}
                   <SimpleTooltip content={t("teams.teamInfo.editMember.allowedModelsTooltip")}>
-                    <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                    <Info className="ms-1 inline size-3.5 align-text-bottom" />
                   </SimpleTooltip>
                 </span>
               ),

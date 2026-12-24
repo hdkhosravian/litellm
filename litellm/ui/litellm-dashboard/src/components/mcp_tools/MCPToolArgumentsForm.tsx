@@ -105,7 +105,7 @@ const labelFor = (key: string, prop: InputSchemaProperty, required: boolean): Re
     {key} {required && <span className="text-destructive">*</span>}
     {prop.description && (
       <Tooltip>
-        <TooltipTrigger render={<CircleHelp className="ml-2 size-3.5 shrink-0 cursor-help text-muted-foreground" />} />
+        <TooltipTrigger render={<CircleHelp className="ms-2 size-3.5 shrink-0 cursor-help text-muted-foreground" />} />
         <TooltipContent>{prop.description}</TooltipContent>
       </Tooltip>
     )}

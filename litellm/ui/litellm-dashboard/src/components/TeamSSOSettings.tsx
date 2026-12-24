@@ -67,7 +67,7 @@ interface SettingRowProps {
 
 const SettingRow: React.FC<SettingRowProps> = ({ label, description, isEditing, viewContent, editContent }) => (
   <div className="grid grid-cols-1 gap-3 border-b border-border py-5 last:border-b-0 md:grid-cols-3">
-    <div className="pr-6">
+    <div className="pe-6">
       <p className="text-sm font-semibold text-foreground">{label}</p>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{description}</p>
     </div>

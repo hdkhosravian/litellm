@@ -936,7 +936,7 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                     onOpenChange={setAdditionalSettingsOpen}
                     className="mt-20 mb-8 overflow-hidden rounded-lg border"
                   >
-                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-left">
+                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-start">
                       <b>{t("teams.page.create.sections.additional")}</b>
                       <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180" />
                     </CollapsibleTrigger>
@@ -1201,7 +1201,7 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                     onOpenChange={setMcpSettingsOpen}
                     className="mt-8 mb-8 overflow-hidden rounded-lg border"
                   >
-                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-left">
+                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-start">
                       <b>{t("teams.page.create.sections.mcp")}</b>
                       <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180" />
                     </CollapsibleTrigger>
@@ -1245,7 +1245,7 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                     onOpenChange={setAgentSettingsOpen}
                     className="mt-8 mb-8 overflow-hidden rounded-lg border"
                   >
-                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-left">
+                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-start">
                       <b>{t("teams.page.create.sections.agent")}</b>
                       <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180" />
                     </CollapsibleTrigger>
@@ -1277,7 +1277,7 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                     onOpenChange={setSearchToolSettingsOpen}
                     className="mt-8 mb-8 overflow-hidden rounded-lg border"
                   >
-                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-left">
+                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-start">
                       <b>{t("teams.page.create.sections.searchTool")}</b>
                       <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180" />
                     </CollapsibleTrigger>
@@ -1309,7 +1309,7 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                     onOpenChange={setSkillSettingsOpen}
                     className="mt-8 mb-8 overflow-hidden rounded-lg border"
                   >
-                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-left">
+                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-start">
                       <b>{t("teams.page.create.sections.skill")}</b>
                       <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180" />
                     </CollapsibleTrigger>
@@ -1337,7 +1337,7 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                   </Collapsible>
 
                   <Collapsible className="mt-8 mb-8 overflow-hidden rounded-lg border">
-                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-left">
+                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-start">
                       <b>{t("teams.page.create.sections.logging")}</b>
                       <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180" />
                     </CollapsibleTrigger>
@@ -1356,7 +1356,7 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                     key={`router-settings-accordion-${routerSettingsKey}`}
                     className="mt-8 mb-8 overflow-hidden rounded-lg border"
                   >
-                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-left">
+                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-start">
                       <b>{t("teams.page.create.sections.router")}</b>
                       <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180" />
                     </CollapsibleTrigger>
@@ -1378,7 +1378,7 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                   </Collapsible>
 
                   <Collapsible className="mt-8 mb-8 overflow-hidden rounded-lg border">
-                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-left">
+                    <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-start">
                       <b>{t("teams.page.create.sections.modelAliases")}</b>
                       <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180" />
                     </CollapsibleTrigger>
@@ -1397,7 +1397,7 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                     </CollapsibleContent>
                   </Collapsible>
                 </FieldGroup>
-                <div className="mt-[10px] text-right">
+                <div className="mt-[10px] text-end">
                   <UIButton type="submit" data-testid="create-team-submit">
                     {t("teams.page.create.submit")}
                   </UIButton>
