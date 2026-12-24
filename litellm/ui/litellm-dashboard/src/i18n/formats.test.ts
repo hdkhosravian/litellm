@@ -24,7 +24,7 @@ const useLanguage = async (language: string) => {
 
 afterEach(async () => {
   await i18n.changeLanguage("en");
-  ["de", "zh-CN", "ja", "fr", "en-GB"].forEach((language) => i18n.removeResourceBundle(language, "translation"));
+  ["de", "zh-CN", "ja", "fr", "en-GB", "fa"].forEach((language) => i18n.removeResourceBundle(language, "translation"));
 });
 
 describe("format keys in English", () => {
@@ -128,6 +128,7 @@ describe("format keys in another UI language", () => {
 
   it.each([
     ["de", "EUR"],
+    ["fa", "IRR"],
     ["zh-CN", "CNY"],
     ["ja", "JPY"],
     ["fr", "EUR"],
@@ -148,4 +149,12 @@ it("keeps Gregorian dates in Persian at the UTC day boundary", async () => {
   const actual = i18n.t("format.date", { val: date, timeZone: "UTC" });
   expect(actual).toContain("۲۰۲۶");
   expect(localTimestampParts(new Date(2026, 0, 1), "fa").date).toContain("۲۰۲۶");
+});
+
+it("keeps sub-cent USD precision for Persian readers", async () => {
+  await useLanguage("fa");
+  const amount = 0.000123;
+  const precision = { minimumFractionDigits: 6, maximumFractionDigits: 6 };
+  const expected = new Intl.NumberFormat("fa", { style: "currency", currency: "USD", ...precision });
+  expect(i18n.t("format.usd", { val: amount, ...precision })).toBe(expected.format(amount));
 });

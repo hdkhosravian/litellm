@@ -1,3 +1,4 @@
+import i18next from "i18next";
 import { describe, expect, it } from "vitest";
 
 import i18n from "./i18n";
@@ -79,6 +80,14 @@ describe("fa.json", () => {
     ["`--help`", "`help`"],
   ])("rejects a damaged translation of %s", (source, value) => {
     expect(compatible(source, value)).toBe(false);
+  });
+
+  it("interpolates Persian workflow counts without exposing plural suffixes", async () => {
+    const instance = i18next.createInstance();
+    await instance.init({ lng: "fa", fallbackLng: false, resources: { fa: { translation: fa } } });
+    for (const count of [0, 1, 2, 1.5]) {
+      expect(instance.t("workflows.drawer.eventCount", { count })).toBe(`${count} رویداد`);
+    }
   });
 
   it("keeps the warning about secrets in exported metadata", () => {
