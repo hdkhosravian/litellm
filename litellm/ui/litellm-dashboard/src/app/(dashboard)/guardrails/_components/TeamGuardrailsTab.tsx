@@ -408,7 +408,7 @@ function GuardrailCard({
           {isHeadersExpanded ? <ChevronUpIcon className="h-3.5 w-3.5" /> : <ChevronDownIcon className="h-3.5 w-3.5" />}
           {t("guardrails.teamTab.card.staticHeaders")}
           {g.customHeaders.length > 0 && (
-            <span className="ml-1 bg-muted text-muted-foreground rounded-full px-1.5 py-0.5 text-xs">
+            <span className="ms-1 bg-muted text-muted-foreground rounded-full px-1.5 py-0.5 text-xs">
               {g.customHeaders.length}
             </span>
           )}
@@ -723,7 +723,7 @@ function DetailPanel({
             <button
               type="button"
               onClick={() => setConfigExpanded(!configExpanded)}
-              className="w-full flex items-center justify-between px-3 py-2 text-left text-xs font-semibold text-foreground bg-muted hover:bg-border transition-colors"
+              className="w-full flex items-center justify-between px-3 py-2 text-start text-xs font-semibold text-foreground bg-muted hover:bg-border transition-colors"
             >
               <span>{t("guardrails.teamTab.detail.equivalentConfig")}</span>
               {configExpanded ? (
@@ -1038,7 +1038,7 @@ export function TeamGuardrailsTab({ accessToken }: TeamGuardrailsTabProps) {
 
   return (
     <div className="flex h-full">
-      <div className={`flex-1 min-w-0 p-6 overflow-auto ${selected ? "border-r border-border" : ""}`}>
+      <div className={`flex-1 min-w-0 p-6 overflow-auto ${selected ? "border-e border-border" : ""}`}>
         <div className="grid grid-cols-4 gap-4 mb-6">
           <StatCard label={t("guardrails.teamTab.stats.total")} value={totalCount} color="text-foreground" />
           <StatCard label={t("guardrails.teamTab.stats.pending")} value={pendingCount} color="text-warning" />
@@ -1047,13 +1047,13 @@ export function TeamGuardrailsTab({ accessToken }: TeamGuardrailsTabProps) {
         </div>
         <div className="flex items-center gap-3 mb-5">
           <div className="relative flex-1 max-w-xs">
-            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <SearchIcon className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="text"
               placeholder={t("guardrails.teamTab.toolbar.searchPlaceholder")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 border border-border rounded-md text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-1 focus:ring-ring focus:border-info"
+              className="w-full ps-9 pe-4 py-2 border border-border rounded-md text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-1 focus:ring-ring focus:border-info"
             />
           </div>
           <select
@@ -1070,7 +1070,7 @@ export function TeamGuardrailsTab({ accessToken }: TeamGuardrailsTabProps) {
           <button
             type="button"
             onClick={() => setIsSubmitModalOpen(true)}
-            className="ml-auto flex items-center gap-2 bg-info hover:bg-info/80 text-info-foreground text-sm font-medium px-4 py-2 rounded-md transition-colors"
+            className="ms-auto flex items-center gap-2 bg-info hover:bg-info/80 text-info-foreground text-sm font-medium px-4 py-2 rounded-md transition-colors"
           >
             <PlusIcon className="h-4 w-4" />
             {t("guardrails.teamTab.toolbar.addGuardrail")}

@@ -366,7 +366,7 @@ const GuardrailProviderFields: React.FC<GuardrailProviderFieldsProps> = ({
         return (
           <div key={fullFieldKey}>
             <div className="mb-2 font-medium">{fieldKey}</div>
-            <FieldGroup className="ml-4 border-l-2 border-border pl-4">
+            <FieldGroup className="ms-4 border-s-2 border-border ps-4">
               {renderFields(field.fields, fullFieldKey, fieldValue)}
             </FieldGroup>
           </div>

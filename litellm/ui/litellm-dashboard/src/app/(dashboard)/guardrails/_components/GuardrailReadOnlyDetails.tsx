@@ -30,16 +30,16 @@ const DecisionModelSection = ({
       <div className="mt-2 overflow-hidden rounded-lg border border-border">
         <div className="flex border-b border-border bg-muted/40 px-4 py-2 text-xs font-semibold">
           <span className="flex-1">{t("guardrails.readOnlyDetails.decisionModel.columns.check")}</span>
-          <span className="w-24 text-right">{t("guardrails.readOnlyDetails.decisionModel.columns.action")}</span>
-          <span className="w-24 text-right">{t("guardrails.readOnlyDetails.decisionModel.columns.threshold")}</span>
+          <span className="w-24 text-end">{t("guardrails.readOnlyDetails.decisionModel.columns.action")}</span>
+          <span className="w-24 text-end">{t("guardrails.readOnlyDetails.decisionModel.columns.threshold")}</span>
         </div>
         {checks.map((check) => (
           <div key={check.name} className="flex items-center border-b border-border px-4 py-2 text-sm last:border-b-0">
             <span className="flex-1">{check.name.replace(/_/g, " ")}</span>
-            <span className="w-24 text-right">
+            <span className="w-24 text-end">
               <Badge variant="secondary">{check.action ?? DEFAULT_CHECK_ACTION}</Badge>
             </span>
-            <span className="w-24 text-right">{check.threshold ?? DEFAULT_DECISION_THRESHOLD}</span>
+            <span className="w-24 text-end">{check.threshold ?? DEFAULT_DECISION_THRESHOLD}</span>
           </div>
         ))}
       </div>

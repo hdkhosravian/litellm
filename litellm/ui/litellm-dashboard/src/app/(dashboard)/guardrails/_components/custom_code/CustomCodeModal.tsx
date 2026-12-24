@@ -512,6 +512,7 @@ const CustomCodeModal: React.FC<CustomCodeModalProps> = ({ visible, onClose, onS
               <span className="text-xs text-muted-foreground">{t("guardrails.customCode.restrictedEnvironment")}</span>
             </div>
             <div
+              dir="ltr"
               className="relative rounded-lg overflow-hidden border border-gray-700 bg-[#1e1e1e] shrink-0"
               style={{ minHeight: "300px", maxHeight: "400px" }}
             >
@@ -560,7 +561,7 @@ const CustomCodeModal: React.FC<CustomCodeModalProps> = ({ visible, onClose, onS
               className="mt-3 shrink-0 rounded-lg border border-border"
             >
               <CollapsibleTrigger className="flex w-full items-center gap-2 p-3 text-sm font-medium">
-                <ChevronRight className={`size-4 transition-transform ${testExpanded ? "rotate-90" : ""}`} />
+                <ChevronRight className={`size-4 transition-transform ${testExpanded ? "rotate-90" : "rtl:-scale-x-100"}`} />
                 <PlayCircle className="size-4 text-muted-foreground" />
                 {t("guardrails.customCode.test.title")}
               </CollapsibleTrigger>
@@ -695,7 +696,7 @@ const CustomCodeModal: React.FC<CustomCodeModalProps> = ({ visible, onClose, onS
                             <CheckCircle2 className="size-4" />
                             {` ${t("guardrails.customCode.test.result.modified")}`}
                             {testResult.texts && testResult.texts.length > 0 && (
-                              <span className="ml-1 text-xs text-muted-foreground">
+                              <span className="ms-1 text-xs text-muted-foreground">
                                 -&gt; {testResult.texts[0].substring(0, 50)}
                                 {testResult.texts[0].length > 50 ? "..." : ""}
                               </span>
@@ -734,7 +735,7 @@ const CustomCodeModal: React.FC<CustomCodeModalProps> = ({ visible, onClose, onS
           </div>
 
           {/* Primitives Panel */}
-          <div className="w-[300px] shrink-0 overflow-auto border-l border-border pl-6">
+          <div className="w-[300px] shrink-0 overflow-auto border-s border-border ps-6">
             <div className="mb-3 flex items-center gap-2">
               <Code className="size-4 text-muted-foreground" />
               <span className="font-semibold">{t("guardrails.customCode.primitives.title")}</span>
@@ -750,7 +751,7 @@ const CustomCodeModal: React.FC<CustomCodeModalProps> = ({ visible, onClose, onS
                 >
                   <CollapsibleTrigger className="group flex w-full items-center justify-between px-3 py-2 text-sm font-medium">
                     {t(labelKey)}
-                    <ChevronRight className="size-4 transition-transform group-data-panel-open:rotate-90" />
+                    <ChevronRight className="size-4 transition-transform rtl:-scale-x-100 group-data-panel-open:rotate-90 group-data-panel-open:rtl:scale-x-100" />
                   </CollapsibleTrigger>
                   <CollapsibleContent className="px-3 pb-3">
                     <div className="space-y-2">
@@ -758,7 +759,7 @@ const CustomCodeModal: React.FC<CustomCodeModalProps> = ({ visible, onClose, onS
                         <button
                           key={p.name}
                           onClick={() => copyPrimitive(p.name)}
-                          className={`w-full rounded-sm px-2 py-2 text-left transition-colors ${
+                          className={`w-full rounded-sm px-2 py-2 text-start transition-colors ${
                             copiedPrimitive === p.name ? "bg-accent" : "bg-muted/40 hover:bg-accent"
                           }`}
                         >

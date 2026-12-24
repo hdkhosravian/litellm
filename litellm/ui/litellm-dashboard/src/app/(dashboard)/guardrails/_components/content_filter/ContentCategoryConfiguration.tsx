@@ -318,7 +318,7 @@ const ContentCategoryConfiguration: React.FC<ContentCategoryConfigurationProps> 
               {t("guardrails.contentFilter.categoryConfiguration.preview")}{" "}
               {availableCategories.find((c) => c.name === selectedCategoryName)?.display_name}
               {categoryFileTypes[selectedCategoryName] && (
-                <span className="ml-2 text-xs font-normal text-muted-foreground">
+                <span className="ms-2 text-xs font-normal text-muted-foreground">
                   ({categoryFileTypes[selectedCategoryName]?.toUpperCase()})
                 </span>
               )}

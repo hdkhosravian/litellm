@@ -364,7 +364,7 @@ const CompetitorIntentConfiguration: React.FC<CompetitorIntentConfigurationProps
             </div>
             <FieldDescription>
               {t("guardrails.contentFilter.competitorIntent.thresholdsHelp.intro")}
-              <ul className="mt-1 mb-0 list-disc pl-5">
+              <ul className="mt-1 mb-0 list-disc ps-5">
                 <li>
                   <Trans
                     i18nKey="guardrails.contentFilter.competitorIntent.thresholdsHelp.high"

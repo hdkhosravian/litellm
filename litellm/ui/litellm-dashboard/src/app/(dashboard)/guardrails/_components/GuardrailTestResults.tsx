@@ -85,7 +85,7 @@ export function GuardrailTestResults({ results, errors }: GuardrailTestResultsPr
                     onClick={() => toggleResultCollapse(result.guardrailName)}
                   >
                     {isCollapsed ? (
-                      <ChevronRight className="size-3 text-muted-foreground" />
+                      <ChevronRight className="rtl:-scale-x-100 size-3 text-muted-foreground" />
                     ) : (
                       <ChevronDown className="size-3 text-muted-foreground" />
                     )}
@@ -155,7 +155,7 @@ export function GuardrailTestResults({ results, errors }: GuardrailTestResultsPr
                 <div className="flex items-start space-x-2">
                   <div className="mt-0.5 cursor-pointer" onClick={() => toggleResultCollapse(errorItem.guardrailName)}>
                     {isCollapsed ? (
-                      <ChevronRight className="size-3 text-muted-foreground" />
+                      <ChevronRight className="rtl:-scale-x-100 size-3 text-muted-foreground" />
                     ) : (
                       <ChevronDown className="size-3 text-muted-foreground" />
                     )}

@@ -337,7 +337,7 @@ const GuardrailInfoView: React.FC<GuardrailInfoProps> = ({ guardrailId, onClose,
 
   const backButton = (
     <Button variant="ghost" onClick={onClose} className="mb-4">
-      <ArrowLeft className="w-4 h-4" />
+      <ArrowLeft className="rtl:-scale-x-100 w-4 h-4" />
       {t("guardrails.info.back")}
     </Button>
   );
@@ -375,13 +375,13 @@ const GuardrailInfoView: React.FC<GuardrailInfoProps> = ({ guardrailId, onClose,
         {backButton}
         <h1 className="text-2xl font-semibold">{guardrailData.guardrail_name || t("guardrails.info.unnamed")}</h1>
         <div className="flex items-center cursor-pointer">
-          <p className="text-muted-foreground font-mono">{guardrailData.guardrail_id}</p>
+          <p dir="ltr" className="text-muted-foreground font-mono">{guardrailData.guardrail_id}</p>
 
           <Button
             variant="ghost"
             size="icon-xs"
             onClick={() => copyToClipboard(guardrailData.guardrail_id, "guardrail-id")}
-            className={`left-2 z-raised transition-all duration-200 ${
+            className={`ms-2 z-raised transition-all duration-200 ${
               copiedStates["guardrail-id"]
                 ? "text-success bg-success/10 border-success/20"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -523,7 +523,7 @@ const GuardrailInfoView: React.FC<GuardrailInfoProps> = ({ guardrailId, onClose,
             <TabsContent value="settings" keepMounted>
               <Card className="block p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <h3 className="mr-auto text-lg font-medium">{t("guardrails.info.settings.heading")}</h3>
+                  <h3 className="me-auto text-lg font-medium">{t("guardrails.info.settings.heading")}</h3>
                   {isConfigGuardrail && (
                     <SimpleTooltip content={t("guardrails.info.settings.configTooltip")}>
                       <Info

@@ -85,7 +85,7 @@ const ThresholdSlider: React.FC<{
       onValueChange={(next) => onChange(Array.isArray(next) ? next[0] ?? 0 : next)}
       className="min-w-[120px] flex-1 **:data-[slot=slider-track]:bg-muted-foreground/25"
     />
-    <span className="w-9 whitespace-nowrap text-right text-xs tabular-nums text-muted-foreground">
+    <span className="w-9 whitespace-nowrap text-end text-xs tabular-nums text-muted-foreground">
       {value.toFixed(2)}
     </span>
   </div>
@@ -178,7 +178,7 @@ const DecisionModelFields: React.FC<DecisionModelFieldsProps> = ({
                 type="button"
                 onClick={() => removeCheck(check.id)}
                 aria-label={t("guardrails.decisionModel.question.remove", { position })}
-                className="absolute top-2 right-2 p-1 text-muted-foreground transition-colors hover:text-destructive"
+                className="absolute top-2 end-2 p-1 text-muted-foreground transition-colors hover:text-destructive"
               >
                 <X className="size-4" />
               </button>

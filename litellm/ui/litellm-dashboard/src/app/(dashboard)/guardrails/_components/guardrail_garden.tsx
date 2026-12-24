@@ -80,7 +80,7 @@ const GuardrailGarden: React.FC<GuardrailGardenProps> = ({ accessToken, onGuardr
               <>{t("guardrails.garden.showLess")}</>
             ) : (
               <>
-                <ArrowRight className="size-3" />
+                <ArrowRight className="rtl:-scale-x-100 size-3" />
                 {t("guardrails.garden.showAll", { total: litellmCards.length })}
               </>
             )}

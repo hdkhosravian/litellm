@@ -611,7 +611,7 @@ const AddGuardrailForm: React.FC<AddGuardrailFormProps> = ({ visible, onClose, a
                         <Logo
                           src={getGuardrailLogo(providerLabels[key])}
                           label={providerLabels[key]}
-                          className="mr-2 h-5 w-5 shrink-0 object-contain"
+                          className="me-2 h-5 w-5 shrink-0 object-contain"
                         />
                         <span>{providerLabels[key]}</span>
                       </span>

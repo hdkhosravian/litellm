@@ -134,7 +134,7 @@ const GuardrailTestPlayground: React.FC<GuardrailTestPlaygroundProps> = ({
         <CardContent className="h-full p-0">
           <div className="flex h-full">
             {/* Left Sidebar - Guardrails List */}
-            <div className="flex w-1/4 flex-col overflow-hidden border-r border-border">
+            <div className="flex w-1/4 flex-col overflow-hidden border-e border-border">
               <div className="border-b border-border p-4">
                 <div className="mb-3">
                   <h3 className="mb-3 text-lg font-semibold">{t("guardrails.testPlayground.sidebarTitle")}</h3>
@@ -172,10 +172,10 @@ const GuardrailTestPlayground: React.FC<GuardrailTestPlaygroundProps> = ({
                             toggleGuardrailSelection(guardrail.guardrail_name);
                           }
                         }}
-                        className={`cursor-pointer border-b border-border py-3 pr-4 pl-6 transition-colors hover:bg-muted/40 ${
+                        className={`cursor-pointer border-b border-border py-3 pe-4 ps-6 transition-colors hover:bg-muted/40 ${
                           selectedGuardrails.has(guardrail.guardrail_name || "")
-                            ? "border-l-4 border-l-primary bg-accent"
-                            : "border-l-4 border-l-transparent"
+                            ? "border-s-4 border-s-primary bg-accent"
+                            : "border-s-4 border-s-transparent"
                         }`}
                       >
                         <div className="flex items-center space-x-2">

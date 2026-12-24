@@ -102,7 +102,7 @@ const GuardrailDetailView: React.FC<GuardrailDetailViewProps> = ({ card, onBack,
         onClick={onBack}
         className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm text-muted-foreground"
       >
-        <ArrowLeft className="size-3" />
+        <ArrowLeft className="rtl:-scale-x-100 size-3" />
         <span>{name}</span>
       </div>
 
@@ -159,10 +159,10 @@ const GuardrailDetailView: React.FC<GuardrailDetailViewProps> = ({ card, onBack,
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="w-50 py-3 text-left font-medium text-muted-foreground">
+                  <th className="w-50 py-3 text-start font-medium text-muted-foreground">
                     {t("guardrails.gardenDetail.propertyColumn")}
                   </th>
-                  <th className="py-3 text-left font-medium text-muted-foreground">{name}</th>
+                  <th className="py-3 text-start font-medium text-muted-foreground">{name}</th>
                 </tr>
               </thead>
               <tbody>
@@ -221,10 +221,10 @@ const GuardrailDetailView: React.FC<GuardrailDetailViewProps> = ({ card, onBack,
           <table className="w-full max-w-[560px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-border bg-muted">
-                <th className="px-4 py-3 text-left font-medium text-muted-foreground">
+                <th className="px-4 py-3 text-start font-medium text-muted-foreground">
                   {t("guardrails.gardenDetail.metricColumn")}
                 </th>
-                <th className="px-4 py-3 text-left font-medium text-muted-foreground">
+                <th className="px-4 py-3 text-start font-medium text-muted-foreground">
                   {t("guardrails.gardenDetail.valueColumn")}
                 </th>
               </tr>

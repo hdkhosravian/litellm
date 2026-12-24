@@ -27,9 +27,9 @@ export const formatEntityName = (name: string) => {
 export const getActionIcon = (action: string) => {
   switch (action) {
     case "MASK":
-      return <EyeOff className="mr-1 size-3.5" />;
+      return <EyeOff className="me-1 size-3.5" />;
     case "BLOCK":
-      return <Ban className="mr-1 size-3.5" />;
+      return <Ban className="me-1 size-3.5" />;
     default:
       return null;
   }
@@ -50,7 +50,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({ categories, sele
   return (
     <div>
       <div className="mb-2 flex items-center">
-        <Filter className="mr-1 size-4 text-muted-foreground" />
+        <Filter className="me-1 size-4 text-muted-foreground" />
         <span className="font-medium text-muted-foreground">{t("guardrails.pii.categoryFilter.title")}</span>
       </div>
       <Combobox items={categoryNames} value={selectedCategories} onValueChange={onChange} multiple>
@@ -96,7 +96,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({ onSelectAll, onUnsel
           <Tooltip>
             <TooltipTrigger
               render={
-                <span className="ml-2 cursor-help text-muted-foreground">
+                <span className="ms-2 cursor-help text-muted-foreground">
                   <Info className="size-3.5" />
                 </span>
               }
@@ -148,7 +148,7 @@ export const PiiEntityList: React.FC<PiiEntityListProps> = ({
     <div className="overflow-hidden rounded-lg border border-border shadow-xs">
       <div className="flex border-b border-border bg-muted/40 px-5 py-3">
         <span className="flex-1 font-semibold">{t("guardrails.pii.entityList.typeColumn")}</span>
-        <span className="w-32 text-right font-semibold">{t("guardrails.pii.entityList.actionColumn")}</span>
+        <span className="w-32 text-end font-semibold">{t("guardrails.pii.entityList.actionColumn")}</span>
       </div>
       <div className="max-h-[400px] overflow-y-auto">
         {entities.length === 0 ? (
@@ -164,12 +164,12 @@ export const PiiEntityList: React.FC<PiiEntityListProps> = ({
                 }`}
               >
                 <div className="flex flex-1 items-center">
-                  <Checkbox className="mr-3" checked={isSelected} onCheckedChange={() => onEntitySelect(entity)} />
+                  <Checkbox className="me-3" checked={isSelected} onCheckedChange={() => onEntitySelect(entity)} />
                   <span className={isSelected ? "font-medium text-foreground" : "text-muted-foreground"}>
                     {formatEntityName(entity)}
                   </span>
                   {entityToCategoryMap.get(entity) && (
-                    <Badge variant="secondary" className="ml-2">
+                    <Badge variant="secondary" className="ms-2">
                       {entityToCategoryMap.get(entity)}
                     </Badge>
                   )}
