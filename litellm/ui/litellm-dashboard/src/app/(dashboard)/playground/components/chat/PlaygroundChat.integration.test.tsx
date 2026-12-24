@@ -142,7 +142,7 @@ describe("PlaygroundChat", () => {
       </I18nextProvider>,
     );
 
-    await user.click(screen.getByRole("button", { name: /^(Write me a poem|给我写一首诗)$/ }));
+    await user.click(screen.getByRole("button", { name: "给我写一首诗" }));
     await user.click(screen.getByRole("button", { name: "发送消息" }));
 
     expect(await screen.findByText("Hi there")).toBeInTheDocument();

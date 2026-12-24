@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUp, Code2, Square } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { suggestionLabel } from "../../suggestionLabel";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from "@/components/ui/input-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -74,7 +75,7 @@ export function ChatComposer({
               className="w-full justify-start overflow-hidden text-xs text-muted-foreground"
               onClick={() => onSuggestionSelect?.(suggestion)}
             >
-              <span className="truncate">{suggestion}</span>
+              <span className="truncate">{suggestionLabel(suggestion, t)}</span>
             </Button>
           ))}
         </div>

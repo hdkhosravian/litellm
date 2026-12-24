@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import type { TFunction } from "i18next";
 import { Trans, useTranslation } from "react-i18next";
+import { suggestionLabel } from "../../suggestionLabel";
 import i18n from "@/i18n/i18n";
 import { EndpointType } from "@/components/chat_ui/mode_endpoint_mapping";
 import MCPEventsDisplay from "@/components/chat_ui/MCPEventsDisplay";
@@ -353,7 +354,7 @@ function EmptyConversation({
         <EmptyContent className="max-w-xl flex-row flex-wrap justify-center gap-2">
           {suggestions.map((suggestion) => (
             <Button key={suggestion} variant="outline" size="sm" onClick={() => onPick(suggestion)}>
-              {suggestion}
+              {suggestionLabel(suggestion, t)}
             </Button>
           ))}
         </EmptyContent>
