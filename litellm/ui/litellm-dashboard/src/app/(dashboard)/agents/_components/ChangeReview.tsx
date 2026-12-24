@@ -80,7 +80,7 @@ function Summary({ row, listed: newestListed, admin, userId, agents, teams }: Su
       {row.version !== null && <p>{t("version", { version: row.version })}</p>}
       {row.restored_from !== null && <p>{t("restored", { version: row.restored_from })}</p>}
       {row.decided_by && <p>{people.decision(row.decided_by)}</p>}
-      {row.note && <blockquote className="border-l-2 pl-3 whitespace-pre-wrap">{row.note}</blockquote>}
+      {row.note && <blockquote dir="auto" className="border-s-2 ps-3 whitespace-pre-wrap">{row.note}</blockquote>}
     </div>
   );
 }

@@ -57,7 +57,7 @@ export function ProposalEditor({ team, agent, earlier, action, onSent }: EditorP
   const hasCard = takesCard(agent);
   return (
     <form className="grid min-w-0 gap-3" onSubmit={submit}>
-      {earlier?.note && <blockquote className="border-l-2 pl-3 whitespace-pre-wrap">{earlier.note}</blockquote>}
+      {earlier?.note && <blockquote dir="auto" className="border-s-2 ps-3 whitespace-pre-wrap">{earlier.note}</blockquote>}
       {moved && <p role="alert">{t("moved")}</p>}
       {!agent && field("name")}
       {hasCard && field("description")}

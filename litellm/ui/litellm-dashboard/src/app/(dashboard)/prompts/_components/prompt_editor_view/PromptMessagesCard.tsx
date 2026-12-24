@@ -132,7 +132,7 @@ const PromptMessagesCard: React.FC<PromptMessagesCardProps> = ({
         ))}
       </div>
       <Button variant="ghost" size="sm" onClick={onAddMessage} className="mt-2">
-        <PlusIcon size={14} className="mr-1" />
+        <PlusIcon size={14} className="me-1" />
         {t("prompts.messagesCard.add")}
       </Button>
     </Card>

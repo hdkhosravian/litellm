@@ -33,7 +33,7 @@ const AgentVirtualKeys: React.FC<AgentVirtualKeysProps> = ({ keys, isLoading, on
                 <Tooltip>
                   <TooltipTrigger
                     render={
-                      <Button variant="link" size="sm" className="ml-auto font-mono" onClick={() => onKeyClick(key)}>
+                      <Button variant="link" size="sm" className="ms-auto font-mono" onClick={() => onKeyClick(key)}>
                         {key.token?.slice(0, 12)}...
                       </Button>
                     }

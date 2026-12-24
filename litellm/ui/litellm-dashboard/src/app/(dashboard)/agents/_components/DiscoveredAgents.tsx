@@ -318,7 +318,7 @@ export function DiscoveredAgents({ token, canWrite, agents, teams, onOpenAgent, 
               <SearchInput search={url.search} onSearch={url.setSearch} />
               <Segments view={view} onView={setView} counts={counts} />
             </div>
-            <div className="ml-auto flex flex-wrap items-center gap-2">
+            <div className="ms-auto flex flex-wrap items-center gap-2">
               {health && (
                 <DiscoveredAccounts
                   open={accountsOpen}

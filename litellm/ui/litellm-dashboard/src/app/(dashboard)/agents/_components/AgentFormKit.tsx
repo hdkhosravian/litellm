@@ -231,8 +231,8 @@ export const AgentFormPanel = ({ panelKey, title, panels, children }: AgentFormP
     onOpenChange={() => panels.toggle(panelKey)}
     className="border-b border-border last:border-b-0"
   >
-    <CollapsibleTrigger className="group flex w-full items-center gap-2 py-3 text-left text-sm font-medium text-foreground">
-      <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-data-panel-open:rotate-90" />
+    <CollapsibleTrigger className="group flex w-full items-center gap-2 py-3 text-start text-sm font-medium text-foreground">
+      <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform rtl:-scale-x-100 group-data-panel-open:rotate-90 group-data-panel-open:rtl:scale-x-100" />
       {title}
     </CollapsibleTrigger>
     <CollapsibleContent keepMounted>

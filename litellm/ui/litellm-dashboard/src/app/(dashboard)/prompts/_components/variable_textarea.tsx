@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { Textarea } from "@/components/ui/textarea";
 
 interface VariableTextAreaProps {
@@ -67,6 +68,7 @@ const VariableTextArea: React.FC<VariableTextAreaProps> = ({ value, onChange, pl
     <div className={`variable-textarea-container ${className}`}>
       {/* Using standard TextArea for reliability */}
       <Textarea
+        dir={USER_TEXT_DIRECTION}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
@@ -77,7 +79,7 @@ const VariableTextArea: React.FC<VariableTextAreaProps> = ({ value, onChange, pl
       {/* Variable Management - Clear and Functional */}
       {variables.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-2 items-center">
-          <span className="text-xs text-muted-foreground mr-1">{t("prompts.variableTextarea.detected")}</span>
+          <span className="text-xs text-muted-foreground me-1">{t("prompts.variableTextarea.detected")}</span>
           {variables.map((variable, index) => (
             <Popover
               key={`${variable.start}-${index}`}
@@ -108,7 +110,7 @@ const VariableTextArea: React.FC<VariableTextAreaProps> = ({ value, onChange, pl
               >
                 <Badge variant="outline" className="cursor-pointer">
                   <PencilIcon className="size-3" />
-                  {variable.name}
+                  <bdi dir="ltr">{variable.name}</bdi>
                 </Badge>
               </PopoverTrigger>
               <PopoverContent className="w-[216px]">

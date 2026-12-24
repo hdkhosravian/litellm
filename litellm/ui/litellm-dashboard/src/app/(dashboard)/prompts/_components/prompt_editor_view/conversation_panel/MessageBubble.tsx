@@ -23,7 +23,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
       >
         <div className="flex items-center gap-2 mb-1.5">
           <div
-            className={`flex h-6 w-6 items-center justify-center rounded-full mr-1 ${
+            className={`flex h-6 w-6 items-center justify-center rounded-full me-1 ${
               message.role === "user" ? "bg-primary/10" : "bg-muted"
             }`}
           >
@@ -36,7 +36,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
           <strong className="text-sm capitalize">{message.role}</strong>
           {message.role === "assistant" && message.model && (
             <span className="text-xs px-2 py-0.5 rounded-sm bg-muted text-muted-foreground font-normal">
-              {message.model}
+              <bdi dir="ltr">{message.model}</bdi>
             </span>
           )}
         </div>
@@ -53,6 +53,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
           {message.role === "assistant" ? (
             <ReactMarkdown
               components={{
+                p: ({ node, ...props }) => <p dir="auto" {...props} />,
                 code({
                   node,
                   inline,
@@ -92,7 +93,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
               {message.content}
             </ReactMarkdown>
           ) : (
-            <div className="whitespace-pre-wrap">{message.content}</div>
+            <div dir="auto" className="whitespace-pre-wrap">{message.content}</div>
           )}
 
           {message.role === "assistant" && (message.timeToFirstToken || message.totalLatency || message.usage) && (

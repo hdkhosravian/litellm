@@ -43,7 +43,7 @@ export function ChangeList({ admin, userId, status, resourceId, focusId, onSelec
         <button
           type="button"
           key={row.id}
-          className="grid min-w-0 gap-1 rounded-md border p-3 text-left break-all outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="grid min-w-0 gap-1 rounded-md border p-3 text-start break-all outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
           autoFocus={focusId === row.id}
           onClick={() => onSelect(row.id, newest)}
         >

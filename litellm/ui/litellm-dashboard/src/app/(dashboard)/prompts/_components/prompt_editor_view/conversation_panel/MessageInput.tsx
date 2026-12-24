@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { Textarea } from "@/components/ui/textarea";
 
 interface MessageInputProps {
@@ -28,6 +29,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
     <div className="flex items-center gap-2">
       <div className="flex items-center flex-1 bg-background border border-border rounded-xl px-3 py-1 min-h-[44px]">
         <Textarea
+          dir={USER_TEXT_DIRECTION}
           value={inputMessage}
           onChange={(e) => onInputChange(e.target.value)}
           onKeyDown={onKeyDown}
@@ -42,7 +44,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
           size="icon-sm"
           onClick={onSend}
           disabled={isDisabled}
-          className="ml-2 shrink-0 rounded-full"
+          className="ms-2 shrink-0 rounded-full"
           aria-label={t("prompts.conversation.input.send")}
         >
           <ArrowUp aria-hidden="true" />

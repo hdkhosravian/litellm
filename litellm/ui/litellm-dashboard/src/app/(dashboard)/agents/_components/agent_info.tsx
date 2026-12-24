@@ -324,7 +324,7 @@ const AgentInfoView: React.FC<AgentInfoViewProps> = ({ agentId, onClose, accessT
     <div className="p-4">
       <div>
         <Button variant="ghost" onClick={onClose} className="mb-4">
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="rtl:-scale-x-100 size-4" />
           {t("agents.info.backToAgents")}
         </Button>
         <h1 className="text-2xl font-semibold">{agent.agent_name || t("agents.info.unnamed")}</h1>

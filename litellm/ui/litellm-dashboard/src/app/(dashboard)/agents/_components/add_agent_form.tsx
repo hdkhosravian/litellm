@@ -1047,7 +1047,7 @@ const AddAgentForm: React.FC<AddAgentFormProps> = ({ visible, onClose, accessTok
         </Badge>
       </div>
       {createdKeyValue && (
-        <div className="mx-auto mt-4 max-w-md text-left">
+        <div className="mx-auto mt-4 max-w-md text-start">
           <CreatedKeyDisplay apiKey={createdKeyValue} />
         </div>
       )}

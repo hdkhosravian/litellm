@@ -196,19 +196,19 @@ const PromptInfoView: React.FC<PromptInfoProps> = ({
     <div className="p-4">
       <div>
         <Button variant="ghost" onClick={onClose} className="mb-4">
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="rtl:-scale-x-100 size-4" />
           {t("prompts.info.back")}
         </Button>
         <div className="flex justify-between items-start mb-4">
           <div>
             <h1 className="text-2xl font-semibold">{t("prompts.info.title")}</h1>
             <div className="flex items-center cursor-pointer">
-              <p className="text-sm text-muted-foreground font-mono">{basePromptId}</p>
+              <p dir="ltr" className="text-sm text-muted-foreground font-mono">{basePromptId}</p>
               <Button
                 variant="ghost"
                 size="icon-xs"
                 onClick={() => copyToClipboard(basePromptId, "prompt-id")}
-                className={`left-2 z-raised transition-all duration-200 ${
+                className={`ms-2 z-raised transition-all duration-200 ${
                   copiedStates["prompt-id"]
                     ? "text-success bg-success/10 border-success/20"
                     : "text-muted-foreground hover:text-foreground hover:bg-accent"
@@ -268,7 +268,7 @@ const PromptInfoView: React.FC<PromptInfoProps> = ({
               >
                 {env}
                 {versionHistory.length > 0 && selectedEnv === env && (
-                  <span className="ml-1 text-xs opacity-75">
+                  <span className="ms-1 text-xs opacity-75">
                     {t("prompts.info.environmentVersion", { version: latestVersion })}
                   </span>
                 )}
@@ -387,7 +387,7 @@ const PromptInfoView: React.FC<PromptInfoProps> = ({
                               {t("prompts.info.versionLabel", { version: vNum })}
                             </span>
                             {isLatest && (
-                              <Badge variant="secondary" className="ml-2">
+                              <Badge variant="secondary" className="ms-2">
                                 {t("prompts.info.history.latest")}
                               </Badge>
                             )}

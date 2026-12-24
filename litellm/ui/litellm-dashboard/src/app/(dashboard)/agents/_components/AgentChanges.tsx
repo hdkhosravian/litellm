@@ -69,7 +69,7 @@ export default function AgentChanges({ admin, userId, agents, teams, onDeployed 
         disablePointerDismissal={proposing}
       >
         <DialogContent className="max-h-[90dvh] grid-cols-1 overflow-auto p-4 sm:max-w-2xl sm:p-6">
-          <DialogHeader className="min-w-0 pr-8">
+          <DialogHeader className="min-w-0 pe-8">
             <DialogTitle>{proposing ? t("propose") : listTitle}</DialogTitle>
             <DialogDescription>{proposing ? t("proposeHint") : listHint}</DialogDescription>
           </DialogHeader>

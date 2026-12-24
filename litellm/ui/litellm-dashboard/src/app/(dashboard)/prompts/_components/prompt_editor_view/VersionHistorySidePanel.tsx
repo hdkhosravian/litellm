@@ -89,13 +89,13 @@ const VersionHistorySidePanel: React.FC<VersionHistorySidePanelProps> = ({
       role="dialog"
       aria-modal={false}
       aria-labelledby="version-history-title"
-      className="fixed inset-y-0 right-0 z-overlay flex w-[400px] max-w-full flex-col gap-4 border-l border-border bg-popover text-popover-foreground shadow-lg"
+      className="fixed inset-y-0 end-0 z-overlay flex w-[400px] max-w-full flex-col gap-4 border-s border-border bg-popover text-popover-foreground shadow-lg"
     >
-      <Button type="button" variant="ghost" size="icon-sm" className="absolute top-4 right-4" onClick={onClose}>
+      <Button type="button" variant="ghost" size="icon-sm" className="absolute top-4 end-4" onClick={onClose}>
         <XIcon />
         <span className="sr-only">{t("prompts.versionHistory.close")}</span>
       </Button>
-      <header className="flex flex-col gap-1.5 p-4">
+      <header className="flex flex-col gap-1.5 p-4 pe-14">
         <h2 id="version-history-title" className="font-medium text-foreground">
           {t("prompts.versionHistory.title")}
         </h2>
@@ -133,7 +133,7 @@ const VersionHistorySidePanel: React.FC<VersionHistorySidePanelProps> = ({
                 <button
                   type="button"
                   key={`${item.prompt_id}-v${item.version || itemVersionNum}`}
-                  className={`w-full p-4 rounded-lg border cursor-pointer text-left transition-all hover:shadow-md ${
+                  className={`w-full p-4 rounded-lg border cursor-pointer text-start transition-all hover:shadow-md ${
                     isSelected ? "border-primary bg-accent" : "border-border bg-background hover:border-primary"
                   }`}
                   onClick={() => onSelectVersion?.(item)}

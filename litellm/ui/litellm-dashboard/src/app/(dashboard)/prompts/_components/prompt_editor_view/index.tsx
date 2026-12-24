@@ -310,7 +310,7 @@ const PromptEditorView: React.FC<PromptEditorViewProps> = ({ onClose, onSuccess,
                 }
               />
 
-              <div className="ml-auto inline-flex items-center bg-border rounded-full p-0.5">
+              <div className="ms-auto inline-flex items-center bg-border rounded-full p-0.5">
                 <button
                   className={`px-3 py-1 text-xs font-medium rounded-full transition-colors ${
                     viewMode === "pretty" ? "bg-card text-foreground shadow-xs" : "text-muted-foreground"
