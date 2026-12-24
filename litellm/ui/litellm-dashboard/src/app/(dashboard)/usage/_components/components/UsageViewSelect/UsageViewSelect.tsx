@@ -190,7 +190,7 @@ export const UsageViewSelect: React.FC<UsageViewSelectProps> = ({
         {/* Sized to its content rather than the narrow trigger, so descriptions never clip. */}
         <SelectContent align="start" className="w-auto min-w-72 p-1">
           {filteredOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value} className="rounded-md py-2 pr-8 pl-2">
+            <SelectItem key={option.value} value={option.value} className="rounded-md py-2 pe-8 ps-2">
               <span className="flex items-start gap-2.5">
                 <span className="mt-0.5 shrink-0 text-muted-foreground">{option.icon}</span>
                 <span className="min-w-0">

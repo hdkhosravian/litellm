@@ -56,7 +56,7 @@ export function StackedUsageTooltipRow({
     <div className="flex w-full items-center gap-2">
       <span className="size-2.5 shrink-0 rounded-[2px]" style={{ backgroundColor: color }} />
       <span className="min-w-0 flex-1 truncate text-muted-foreground">{name}</span>
-      <span className="ml-3 font-medium tabular-nums text-foreground">{format(value)}</span>
+      <span className="ms-3 font-medium tabular-nums text-foreground">{format(value)}</span>
     </div>
   );
 }

@@ -182,7 +182,7 @@ export function ModelDiagnosticDialog({
         {model && (
           <>
             <DialogHeader>
-              <div className="flex items-start gap-3 pr-8">
+              <div className="flex items-start gap-3 pe-8">
                 <ProviderLogo
                   provider={model.provider}
                   className="size-9 shrink-0 rounded-lg border bg-background p-2"

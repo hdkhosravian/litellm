@@ -1,6 +1,7 @@
 "use client";
 
 import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, ReferenceLine, XAxis, YAxis } from "recharts";
+import { formatDateWithEnglishPattern } from "@/i18n/formats";
 import { useTranslation } from "react-i18next";
 import {
   type ChartConfig,
@@ -22,8 +23,7 @@ const TRACKED_MORE_COLOR = "#16a34a";
 const BILLED_MORE_COLOR = "#dc2626";
 const PENDING_OPACITY = 0.35;
 
-const shortDay = (day: string): string =>
-  new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const dayOptions = { month: "short", day: "numeric", timeZone: "UTC" } as const;
 const compactUsd = (value: number): string =>
   `${value < 0 ? "-" : ""}$${Intl.NumberFormat("en-US", { notation: "compact" }).format(Math.abs(value))}`;
 
@@ -34,7 +34,11 @@ export function ReconciliationChart({
   rows: readonly DailyChartRow[];
   providers: readonly CaptureRateProvider[];
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const shortDay = (day: string): string => {
+    const date = new Date(`${day}T00:00:00Z`);
+    return formatDateWithEnglishPattern(date, i18n.language, date.toLocaleDateString("en-US", dayOptions), dayOptions);
+  };
   const config = {
     billed: { label: t("spendCaptureRate.chart.billed"), color: BILLED_COLOR },
     difference: { label: t("spendCaptureRate.chart.difference") },
@@ -58,7 +62,7 @@ export function ReconciliationChart({
           formatter={(value, name) => (
             <div className="flex w-full items-center justify-between gap-3">
               <span className="text-muted-foreground">{config[name as keyof typeof config]?.label ?? name}</span>
-              <span className="font-medium tabular-nums">{`${Number(value) < 0 ? "-" : ""}${formatUsd(Math.abs(Number(value)))}`}</span>
+              <span dir="ltr" className="font-medium tabular-nums">{`${Number(value) < 0 ? "-" : ""}${formatUsd(Math.abs(Number(value)))}`}</span>
             </div>
           )}
         />
@@ -72,7 +76,7 @@ export function ReconciliationChart({
         <ComposedChart data={data} margin={{ left: 8, right: 8 }} barCategoryGap="15%" syncId="reconciliation">
           <CartesianGrid vertical={false} />
           <XAxis dataKey="date" hide />
-          <YAxis tickLine={false} axisLine={false} width={56} tickFormatter={(value) => compactUsd(Number(value))} />
+          <YAxis tick={{ direction: "ltr" }} tickLine={false} axisLine={false} width={56} tickFormatter={(value) => compactUsd(Number(value))} />
           {tooltip}
           <ChartLegend verticalAlign="top" content={<ChartLegendContent />} />
           {providers.map((provider) => (
@@ -95,7 +99,7 @@ export function ReconciliationChart({
             minTickGap={32}
             tickFormatter={(value) => shortDay(String(value))}
           />
-          <YAxis tickLine={false} axisLine={false} width={56} tickFormatter={(value) => compactUsd(Number(value))} />
+          <YAxis tick={{ direction: "ltr" }} tickLine={false} axisLine={false} width={56} tickFormatter={(value) => compactUsd(Number(value))} />
           <ReferenceLine y={0} stroke="var(--border)" />
           {tooltip}
           <Bar dataKey="difference">

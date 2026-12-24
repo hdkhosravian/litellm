@@ -151,6 +151,14 @@ it("keeps Gregorian dates in Persian at the UTC day boundary", async () => {
   expect(localTimestampParts(new Date(2026, 0, 1), "fa").date).toContain("۲۰۲۶");
 });
 
+it("shows the Gregorian UTC billing day on Persian chart labels", () => {
+  const date = new Date("2026-03-20T23:59:59Z");
+  const options = { month: "short", day: "numeric", timeZone: "UTC" } as const;
+  const expected = new Intl.DateTimeFormat("fa", { ...options, calendar: "gregory" }).format(date);
+  expect(formatDateWithEnglishPattern(date, "fa", "Mar 20", options)).toBe(expected);
+  expect(formatDateWithEnglishPattern(date, "en", "Mar 20", options)).toBe("Mar 20");
+});
+
 it("keeps sub-cent USD precision for Persian readers", async () => {
   await useLanguage("fa");
   const amount = 0.000123;
