@@ -147,7 +147,7 @@ const KEY_TYPE_OPTIONS: { value: string; label: ParseKeys; hint: ParseKeys }[] =
 
 const KEY_OWNER_LABEL_CLASS = "flex items-center gap-2 text-sm font-normal text-foreground";
 
-const SECTION_HEADER_CLASS = "group/section flex w-full items-center justify-between px-4 py-3 text-left";
+const SECTION_HEADER_CLASS = "group/section flex w-full items-center justify-between px-4 py-3 text-start";
 const SECTION_CHEVRON_CLASS =
   "size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180";
 
@@ -822,7 +822,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
         <span>
           {t("createKey.userId.label")}{" "}
           <SimpleTooltip content={t("createKey.userId.tooltip")}>
-            <Info className="ml-1 inline size-3.5 align-text-bottom" />
+            <Info className="ms-1 inline size-3.5 align-text-bottom" />
           </SimpleTooltip>
         </span>
       }
@@ -858,7 +858,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                 aria-invalid={control["aria-invalid"] === "true" ? true : undefined}
                 aria-describedby={control["aria-describedby"]}
               />
-              <Button variant="outline" className="ml-2" onClick={() => setIsCreateUserModalVisible(true)}>
+              <Button variant="outline" className="ms-2" onClick={() => setIsCreateUserModalVisible(true)}>
                 {t("createKey.userId.createUser")}
               </Button>
             </div>
@@ -874,7 +874,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
         <span>
           {t("createKey.sendInviteEmail.label")}{" "}
           <SimpleTooltip content={t("createKey.sendInviteEmail.tooltip")}>
-            <Info className="ml-1 inline size-3.5 align-text-bottom" />
+            <Info className="ms-1 inline size-3.5 align-text-bottom" />
           </SimpleTooltip>
         </span>
       }
@@ -919,7 +919,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                     <span>
                       {t("createKey.owner.label")}{" "}
                       <SimpleTooltip content={t("createKey.owner.tooltip")}>
-                        <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                        <Info className="ms-1 inline size-3.5 align-text-bottom" />
                       </SimpleTooltip>
                     </span>
                   </FieldLabel>
@@ -981,7 +981,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                     <span>
                       {t("createKey.organization.label")}{" "}
                       <SimpleTooltip content={t("createKey.organization.tooltip")}>
-                        <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                        <Info className="ms-1 inline size-3.5 align-text-bottom" />
                       </SimpleTooltip>
                     </span>
                   }
@@ -1004,7 +1004,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                     <span>
                       {t("createKey.team.label")}{" "}
                       <SimpleTooltip content={t("createKey.team.tooltip")}>
-                        <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                        <Info className="ms-1 inline size-3.5 align-text-bottom" />
                       </SimpleTooltip>
                     </span>
                   }
@@ -1032,7 +1032,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                     <span>
                       {t("createKey.project.label")}{" "}
                       <SimpleTooltip content={t("createKey.project.tooltip")}>
-                        <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                        <Info className="ms-1 inline size-3.5 align-text-bottom" />
                       </SimpleTooltip>
                     </span>
                   }
@@ -1076,7 +1076,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                               : t("createKey.keyName.serviceAccountTooltip")
                           }
                         >
-                          <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                          <Info className="ms-1 inline size-3.5 align-text-bottom" />
                         </SimpleTooltip>
                       </span>
                     }
@@ -1092,7 +1092,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                       <span>
                         {t("createKey.models.label")}{" "}
                         <SimpleTooltip content={t("createKey.models.tooltip")}>
-                          <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                          <Info className="ms-1 inline size-3.5 align-text-bottom" />
                         </SimpleTooltip>
                       </span>
                     }
@@ -1128,7 +1128,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                       <span>
                         {t("createKey.keyType.label")}{" "}
                         <SimpleTooltip content={t("createKey.keyType.tooltip")}>
-                          <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                          <Info className="ms-1 inline size-3.5 align-text-bottom" />
                         </SimpleTooltip>
                       </span>
                     }
@@ -1193,7 +1193,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.maxBudget.label")}{" "}
                               <SimpleTooltip content={t("createKey.maxBudget.tooltip")}>
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                <Info className="ms-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           }
@@ -1221,7 +1221,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.resetBudget.label")}{" "}
                               <SimpleTooltip content={t("createKey.resetBudget.tooltip")}>
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                <Info className="ms-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           }
@@ -1256,7 +1256,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                                   <SimpleTooltip
                                     content={t("keyDetail.maxBudgetAlertEmails.budgetAlertThresholdsHint")}
                                   >
-                                    <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                    <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                   </SimpleTooltip>
                                 </span>
                               }
@@ -1273,7 +1273,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                               <span>
                                 {t("createKey.budgetWindows.label")}{" "}
                                 <SimpleTooltip content={t("createKey.budgetWindows.tooltip")}>
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                  <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                 </SimpleTooltip>
                               </span>
                             </FieldLabel>
@@ -1284,7 +1284,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                               <span>
                                 {t("createKey.perModelBudgets.label")}{" "}
                                 <SimpleTooltip content={t("createKey.perModelBudgets.tooltip")}>
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                  <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                 </SimpleTooltip>
                               </span>
                             </FieldLabel>
@@ -1300,7 +1300,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                               <span>
                                 {t("createKey.budgetFallbacks.label")}{" "}
                                 <SimpleTooltip content={t("createKey.budgetFallbacks.tooltip")}>
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                  <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                 </SimpleTooltip>
                               </span>
                             </FieldLabel>
@@ -1318,7 +1318,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                                 <span>
                                   {t("createKey.defaultCustomerBudget.label")}{" "}
                                   <SimpleTooltip content={t(END_USER_BUDGET_HINT)}>
-                                    <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                    <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                   </SimpleTooltip>
                                 </span>
                               }
@@ -1348,7 +1348,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.tpm.label")}{" "}
                               <SimpleTooltip content={t("createKey.tpm.tooltip")}>
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                <Info className="ms-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           }
@@ -1390,7 +1390,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.rpm.label")}{" "}
                               <SimpleTooltip content={t("createKey.rpm.tooltip")}>
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                <Info className="ms-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           }
@@ -1432,7 +1432,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.tpd.label")}{" "}
                               <SimpleTooltip content={t("createKey.tpd.tooltip")}>
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                <Info className="ms-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           }
@@ -1458,7 +1458,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.modelRateLimits.label")}{" "}
                               <SimpleTooltip content={t("createKey.modelRateLimits.tooltip")}>
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                <Info className="ms-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           </FieldLabel>
@@ -1473,7 +1473,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.tagRateLimits.label")}{" "}
                               <SimpleTooltip content={t("createKey.tagRateLimits.tooltip")}>
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                <Info className="ms-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           </FieldLabel>
@@ -1485,7 +1485,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.throttle.label")}{" "}
                               <SimpleTooltip content={t("createKey.throttle.tooltip")}>
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                <Info className="ms-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           }
@@ -1507,7 +1507,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                           <span>
                             {t("createKey.promptCaching.label")}{" "}
                             <SimpleTooltip content={t("createKey.promptCaching.tooltip")}>
-                              <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                              <Info className="ms-1 inline size-3.5 align-text-bottom" />
                             </SimpleTooltip>
                           </span>
                         }
@@ -1533,7 +1533,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
                               >
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                <Info className="ms-1 inline size-3.5 align-text-bottom" />
                               </a>
                             </SimpleTooltip>
                           </span>
@@ -1569,7 +1569,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
                                 >
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                  <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                 </a>
                               </SimpleTooltip>
                             </span>
@@ -1605,7 +1605,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
                                 >
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                  <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                 </a>
                               </SimpleTooltip>
                             </span>
@@ -1640,7 +1640,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
                                 >
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                  <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                 </a>
                               </SimpleTooltip>
                             </span>
@@ -1668,7 +1668,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                           <span>
                             {t("createKey.accessGroups.label")}{" "}
                             <SimpleTooltip content={t("createKey.accessGroups.tooltip")}>
-                              <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                              <Info className="ms-1 inline size-3.5 align-text-bottom" />
                             </SimpleTooltip>
                           </span>
                         }
@@ -1695,7 +1695,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
                               >
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                <Info className="ms-1 inline size-3.5 align-text-bottom" />
                               </a>
                             </SimpleTooltip>
                           </span>
@@ -1726,7 +1726,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                           <span>
                             {t("createKey.vectorStores.label")}{" "}
                             <SimpleTooltip content={t("createKey.vectorStores.tooltip")}>
-                              <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                              <Info className="ms-1 inline size-3.5 align-text-bottom" />
                             </SimpleTooltip>
                           </span>
                         }
@@ -1748,7 +1748,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                           <span>
                             {t("createKey.metadata.label")}{" "}
                             <SimpleTooltip content={t("createKey.metadata.tooltip")}>
-                              <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                              <Info className="ms-1 inline size-3.5 align-text-bottom" />
                             </SimpleTooltip>
                           </span>
                         }
@@ -1787,7 +1787,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                           <span>
                             {t("createKey.tags.label")}{" "}
                             <SimpleTooltip content={t("createKey.tags.tooltip")}>
-                              <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                              <Info className="ms-1 inline size-3.5 align-text-bottom" />
                             </SimpleTooltip>
                           </span>
                         }
@@ -1817,7 +1817,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                               <span>
                                 {t("createKey.mcpServers.label")}{" "}
                                 <SimpleTooltip content={t("createKey.mcpServers.tooltip")}>
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                  <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                 </SimpleTooltip>
                               </span>
                             }
@@ -1861,7 +1861,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                               <span>
                                 {t("createKey.agents.label")}{" "}
                                 <SimpleTooltip content={t("createKey.agents.tooltip")}>
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                  <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                 </SimpleTooltip>
                               </span>
                             }
@@ -1891,7 +1891,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                               <span>
                                 {t("createKey.skills.label")}{" "}
                                 <SimpleTooltip content={t("createKey.skills.tooltip")}>
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                                  <Info className="ms-1 inline size-3.5 align-text-bottom" />
                                 </SimpleTooltip>
                               </span>
                             }

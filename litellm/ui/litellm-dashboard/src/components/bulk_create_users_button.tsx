@@ -471,10 +471,10 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
       return (
         <div>
           <div className="flex items-center">
-            <XCircleIcon className="h-5 w-5 text-destructive mr-2" />
+            <XCircleIcon className="h-5 w-5 text-destructive me-2" />
             <span className="text-destructive">{t("users.bulkCreate.status.invalid")}</span>
           </div>
-          {record.error && <span className="text-sm text-destructive ml-7">{record.error}</span>}
+          {record.error && <span className="text-sm text-destructive ms-7">{record.error}</span>}
         </div>
       );
     }
@@ -485,15 +485,17 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
       return (
         <div>
           <div className="flex items-center">
-            <CheckCircleIcon className="h-5 w-5 text-success mr-2" />
+            <CheckCircleIcon className="h-5 w-5 text-success me-2" />
             <span className="text-success">{t("users.bulkCreate.status.success")}</span>
           </div>
           {record.invitation_link && (
             <div className="mt-1">
               <div className="flex items-center">
-                <span className="text-xs text-muted-foreground truncate max-w-[150px]">{record.invitation_link}</span>
+                <bdi dir="ltr" className="text-xs text-muted-foreground truncate max-w-[150px]">
+                  {record.invitation_link}
+                </bdi>
                 <CopyToClipboard text={record.invitation_link} onCopy={onLinkCopied}>
-                  <button className="ml-1 text-info text-xs hover:text-info/80">
+                  <button className="ms-1 text-info text-xs hover:text-info/80">
                     {t("users.bulkCreate.status.copy")}
                   </button>
                 </CopyToClipboard>
@@ -506,10 +508,14 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
     return (
       <div>
         <div className="flex items-center">
-          <XCircleIcon className="h-5 w-5 text-destructive mr-2" />
+          <XCircleIcon className="h-5 w-5 text-destructive me-2" />
           <span className="text-destructive">{t("users.bulkCreate.status.failed")}</span>
         </div>
-        {record.error && <span className="text-sm text-destructive ml-7">{JSON.stringify(record.error)}</span>}
+        {record.error && (
+          <span className="text-sm text-destructive ms-7">
+            <bdi dir="ltr">{JSON.stringify(record.error)}</bdi>
+          </span>
+        )}
       </div>
     );
   };
@@ -540,15 +546,15 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
             {parsedData.length === 0 ? (
               <div className="mb-6">
                 <div className="flex items-center mb-4">
-                  <div className="w-8 h-8 rounded-full bg-info text-info-foreground flex items-center justify-center mr-3">
+                  <div className="w-8 h-8 rounded-full bg-info text-info-foreground flex items-center justify-center me-3">
                     1
                   </div>
                   <h3 className="text-lg font-medium">{t("users.bulkCreate.steps.download")}</h3>
                 </div>
 
-                <div className="ml-11 mb-6">
+                <div className="ms-11 mb-6">
                   <p className="mb-4">{t("users.bulkCreate.instructions.intro")}</p>
-                  <ol className="list-decimal list-inside space-y-2 ml-2 mb-4">
+                  <ol className="list-decimal list-inside space-y-2 ms-2 mb-4">
                     <li>{t("users.bulkCreate.instructions.downloadTemplate")}</li>
                     <li>{t("users.bulkCreate.instructions.addUsers")}</li>
                     <li>{t("users.bulkCreate.instructions.saveAndUpload")}</li>
@@ -559,28 +565,28 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                     <h4 className="font-medium mb-2">{t("users.bulkCreate.templateColumns.title")}</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <div className="flex items-start">
-                        <div className="w-3 h-3 rounded-full bg-destructive mt-1.5 mr-2 shrink-0"></div>
+                        <div className="w-3 h-3 rounded-full bg-destructive mt-1.5 me-2 shrink-0"></div>
                         <div>
                           <p className="font-medium">user_email</p>
                           <p className="text-sm text-muted-foreground">{t("users.bulkCreate.templateColumns.email")}</p>
                         </div>
                       </div>
                       <div className="flex items-start">
-                        <div className="w-3 h-3 rounded-full bg-destructive mt-1.5 mr-2 shrink-0"></div>
+                        <div className="w-3 h-3 rounded-full bg-destructive mt-1.5 me-2 shrink-0"></div>
                         <div>
                           <p className="font-medium">user_role</p>
                           <p className="text-sm text-muted-foreground">{t("users.bulkCreate.templateColumns.role")}</p>
                         </div>
                       </div>
                       <div className="flex items-start">
-                        <div className="w-3 h-3 rounded-full bg-border mt-1.5 mr-2 shrink-0"></div>
+                        <div className="w-3 h-3 rounded-full bg-border mt-1.5 me-2 shrink-0"></div>
                         <div>
                           <p className="font-medium">{codeSamples.users.bulkTemplateTeamsColumn}</p>
                           <p className="text-sm text-muted-foreground">{t("users.bulkCreate.templateColumns.teams")}</p>
                         </div>
                       </div>
                       <div className="flex items-start">
-                        <div className="w-3 h-3 rounded-full bg-border mt-1.5 mr-2 shrink-0"></div>
+                        <div className="w-3 h-3 rounded-full bg-border mt-1.5 me-2 shrink-0"></div>
                         <div>
                           <p className="font-medium">max_budget</p>
                           <p className="text-sm text-muted-foreground">
@@ -589,7 +595,7 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                         </div>
                       </div>
                       <div className="flex items-start">
-                        <div className="w-3 h-3 rounded-full bg-border mt-1.5 mr-2 shrink-0"></div>
+                        <div className="w-3 h-3 rounded-full bg-border mt-1.5 me-2 shrink-0"></div>
                         <div>
                           <p className="font-medium">budget_duration</p>
                           <p className="text-sm text-muted-foreground">
@@ -598,7 +604,7 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                         </div>
                       </div>
                       <div className="flex items-start">
-                        <div className="w-3 h-3 rounded-full bg-border mt-1.5 mr-2 shrink-0"></div>
+                        <div className="w-3 h-3 rounded-full bg-border mt-1.5 me-2 shrink-0"></div>
                         <div>
                           <p className="font-medium">{codeSamples.users.bulkTemplateModelsColumn}</p>
                           <p className="text-sm text-muted-foreground">
@@ -616,13 +622,13 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                 </div>
 
                 <div className="flex items-center mb-4">
-                  <div className="w-8 h-8 rounded-full bg-info text-info-foreground flex items-center justify-center mr-3">
+                  <div className="w-8 h-8 rounded-full bg-info text-info-foreground flex items-center justify-center me-3">
                     2
                   </div>
                   <h3 className="text-lg font-medium">{t("users.bulkCreate.steps.upload")}</h3>
                 </div>
 
-                <div className="ml-11">
+                <div className="ms-11">
                   {selectedFile ? (
                     <div
                       className={`mb-4 p-4 rounded-md border ${fileError ? "bg-destructive/10 border-destructive/20" : "bg-info/10 border-info/20"}`}
@@ -630,9 +636,9 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                       <div className="flex items-center justify-between">
                         <div className="flex items-center min-w-0">
                           {fileError ? (
-                            <FileWarning className="size-5 shrink-0 text-destructive mr-3" />
+                            <FileWarning className="size-5 shrink-0 text-destructive me-3" />
                           ) : (
-                            <FileText className="size-5 shrink-0 text-info mr-3" />
+                            <FileText className="size-5 shrink-0 text-info me-3" />
                           )}
                           <div className="min-w-0">
                             <strong className={`break-words ${fileError ? "text-destructive" : "text-info"}`}>
@@ -654,7 +660,7 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
 
                       {fileError ? (
                         <div className="mt-3 text-destructive text-sm flex items-start">
-                          <TriangleAlert className="size-3.5 shrink-0 mr-2 mt-0.5" />
+                          <TriangleAlert className="size-3.5 shrink-0 me-2 mt-0.5" />
                           <span className="min-w-0 break-words">{fileError}</span>
                         </div>
                       ) : (
@@ -663,7 +669,7 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                             <div className="w-full bg-border rounded-full h-1.5">
                               <div className="bg-info h-1.5 rounded-full w-full animate-pulse"></div>
                             </div>
-                            <span className="ml-2 text-xs text-info">{t("users.bulkCreate.upload.processing")}</span>
+                            <span className="ms-2 text-xs text-info">{t("users.bulkCreate.upload.processing")}</span>
                           </div>
                         )
                       )}
@@ -700,7 +706,7 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                   {csvStructureError && (
                     <div className="mb-4 p-4 bg-warning/10 border border-warning/20 rounded-md">
                       <div className="flex items-start">
-                        <ExclamationIcon className="h-5 w-5 shrink-0 text-warning mr-2 mt-0.5" />
+                        <ExclamationIcon className="h-5 w-5 shrink-0 text-warning me-2 mt-0.5" />
                         <div className="min-w-0">
                           <strong className="text-warning">{t("users.bulkCreate.upload.structureErrorTitle")}</strong>
                           <p className="text-warning mt-1 mb-0 break-words">{csvStructureError}</p>
@@ -714,7 +720,7 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
             ) : (
               <div className="mb-6">
                 <div className="flex items-center mb-4">
-                  <div className="w-8 h-8 rounded-full bg-info text-info-foreground flex items-center justify-center mr-3">
+                  <div className="w-8 h-8 rounded-full bg-info text-info-foreground flex items-center justify-center me-3">
                     3
                   </div>
                   <h3 className="text-lg font-medium">
@@ -725,9 +731,9 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                 </div>
 
                 {parseError && (
-                  <div className="ml-11 mb-4 p-4 bg-destructive/10 border border-destructive/20 rounded-md">
+                  <div className="ms-11 mb-4 p-4 bg-destructive/10 border border-destructive/20 rounded-md">
                     <div className="flex items-start">
-                      <TriangleAlert className="size-4 shrink-0 text-destructive mr-2 mt-1" />
+                      <TriangleAlert className="size-4 shrink-0 text-destructive me-2 mt-1" />
                       <div className="min-w-0">
                         <p className="text-destructive font-medium break-words">{parseError}</p>
                         {parsedData.some((user) => !user.isValid) && (
@@ -742,13 +748,13 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                   </div>
                 )}
 
-                <div className="ml-11">
+                <div className="ms-11">
                   <div className="flex justify-between items-center mb-3">
                     <div className="flex items-center">
                       {parsedData.some((user) => user.status === "success" || user.status === "failed") ? (
                         <div className="flex items-center">
-                          <p className="text-lg font-medium mr-3">{t("users.bulkCreate.preview.creationSummary")}</p>
-                          <p className="text-sm bg-success/15 text-success px-2 py-1 rounded-sm mr-2">
+                          <p className="text-lg font-medium me-3">{t("users.bulkCreate.preview.creationSummary")}</p>
+                          <p className="text-sm bg-success/15 text-success px-2 py-1 rounded-sm me-2">
                             {t("users.bulkCreate.preview.successful", { count: successCount })}
                           </p>
                           {parsedData.some((d) => d.status === "failed") && (
@@ -759,7 +765,7 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                         </div>
                       ) : (
                         <div className="flex items-center">
-                          <p className="text-lg font-medium mr-3">{t("users.bulkCreate.preview.userPreview")}</p>
+                          <p className="text-lg font-medium me-3">{t("users.bulkCreate.preview.userPreview")}</p>
                           <p className="text-sm bg-info/15 text-info px-2 py-1 rounded-sm">
                             {t("users.bulkCreate.preview.validCount", { valid: validCount, count: parsedData.length })}
                           </p>
@@ -785,7 +791,7 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
                   {parsedData.some((user) => user.status === "success") && (
                     <div className="mb-4 p-4 bg-info/10 border border-info/20 rounded-md">
                       <div className="flex items-start">
-                        <div className="mr-3 mt-1">
+                        <div className="me-3 mt-1">
                           <CheckCircleIcon className="h-5 w-5 text-info" />
                         </div>
                         <div>
@@ -856,7 +862,7 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
 
                   {!parsedData.some((user) => user.status === "success" || user.status === "failed") && (
                     <div className="flex justify-end mt-4">
-                      <Button variant="outline" onClick={resetParsedData} className="mr-3">
+                      <Button variant="outline" onClick={resetParsedData} className="me-3">
                         {t("users.bulkCreate.preview.back")}
                       </Button>
                       <Button
@@ -870,7 +876,7 @@ const BulkCreateUsersButton = ({ accessToken, teams, possibleUIRoles, onUsersCre
 
                   {parsedData.some((user) => user.status === "success" || user.status === "failed") && (
                     <div className="flex justify-end mt-4">
-                      <Button variant="outline" onClick={resetParsedData} className="mr-3">
+                      <Button variant="outline" onClick={resetParsedData} className="me-3">
                         {t("users.bulkCreate.preview.startNew")}
                       </Button>
                       <Button onClick={downloadResults}>
