@@ -145,15 +145,15 @@ export function SearchInput({
 }) {
   const { t } = useTranslation();
   return (
-    <InputGroup className="h-11 min-w-0 flex-1 rounded-md bg-background shadow-none hover:border-(--catalog-rule-strong) has-[[data-slot=input-group-control]:focus-visible]:border-primary has-[[data-slot=input-group-control]:focus-visible]:ring-(--catalog-focus-ring) has-[>[data-align=inline-start]]:[&>input]:pl-[43px] has-[>[data-align=inline-end]]:[&>input]:pr-[39px] dark:bg-background">
-      <InputGroupAddon className="pointer-events-none absolute top-1/2 left-[15px] -translate-y-1/2 p-0">
+    <InputGroup className="h-11 min-w-0 flex-1 rounded-md bg-background shadow-none hover:border-(--catalog-rule-strong) has-[[data-slot=input-group-control]:focus-visible]:border-primary has-[[data-slot=input-group-control]:focus-visible]:ring-(--catalog-focus-ring) has-[>[data-align=inline-start]]:[&>input]:ps-[43px] has-[>[data-align=inline-end]]:[&>input]:pe-[39px] dark:bg-background">
+      <InputGroupAddon className="pointer-events-none absolute top-1/2 start-[15px] -translate-y-1/2 p-0">
         <svg className="size-[18px]" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" strokeWidth="1.5" />
           <path d="M12.5 12.5L16.5 16.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       </InputGroupAddon>
       <InputGroupInput
-        className="h-full py-3 pr-[39px] pl-[43px] text-sm leading-[1.6] font-normal placeholder:opacity-100 md:text-sm pointer-coarse:text-base"
+        className="h-full py-3 pe-[39px] ps-[43px] text-sm leading-[1.6] font-normal placeholder:opacity-100 md:text-sm pointer-coarse:text-base"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
@@ -162,7 +162,7 @@ export function SearchInput({
       {value && (
         <InputGroupAddon
           align="inline-end"
-          className="absolute top-1/2 right-[11px] -translate-y-1/2 p-0 has-[>button]:mr-0"
+          className="absolute top-1/2 end-[11px] -translate-y-1/2 p-0 has-[>button]:me-0"
         >
           <InputGroupButton
             size="icon-xs"
@@ -177,7 +177,7 @@ export function SearchInput({
       {!value && showShortcut && (
         <InputGroupAddon
           align="inline-end"
-          className="absolute top-1/2 right-[11px] -translate-y-1/2 p-0 has-[>kbd]:mr-0 [&>kbd]:rounded-md"
+          className="absolute top-1/2 end-[11px] -translate-y-1/2 p-0 has-[>kbd]:me-0 [&>kbd]:rounded-md"
         >
           <Kbd
             className="h-auto rounded-md border border-border bg-muted px-[7px] py-0.5 font-[-apple-system,BlinkMacSystemFont,'Segoe_UI',system-ui,sans-serif] text-[11px] leading-[1.4] font-medium"

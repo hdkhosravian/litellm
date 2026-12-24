@@ -137,7 +137,7 @@ export function CatalogFilter({
             />
             <span className="min-w-0 break-words">{option.label}</span>
             {option.count !== undefined && (
-              <span aria-hidden="true" className="ml-auto text-muted-foreground tabular-nums">
+              <span aria-hidden="true" className="ms-auto text-muted-foreground tabular-nums">
                 {option.count}
               </span>
             )}
@@ -163,7 +163,7 @@ function ModelFilters({ hub }: { hub: HubData }) {
         <legend className={filterLegend}>{t("publicModelHub.catalog.provider")}</legend>
         <div className="relative">
           <svg
-            className="pointer-events-none absolute top-[19px] left-[9px] z-raised -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute top-[19px] start-[9px] z-raised -translate-y-1/2 text-muted-foreground"
             width="16"
             height="16"
             viewBox="0 0 24 24"
@@ -186,11 +186,11 @@ function ModelFilters({ hub }: { hub: HubData }) {
             value={models.providerValues}
             onValueChange={models.onProvidersChange}
             placeholder={t("publicModelHub.catalog.allProviders")}
-            className="min-h-[38px] gap-[5px] rounded-[7px] border bg-card py-2 pr-[25px] pl-[29px] text-xs leading-[1.6] font-normal text-foreground shadow-none dark:bg-card [&_input]:leading-[1.35] [&_input::placeholder]:text-foreground [&_input::placeholder]:opacity-100"
+            className="min-h-[38px] gap-[5px] rounded-[7px] border bg-card py-2 pe-[25px] ps-[29px] text-xs leading-[1.6] font-normal text-foreground shadow-none dark:bg-card [&_input]:leading-[1.35] [&_input::placeholder]:text-foreground [&_input::placeholder]:opacity-100"
             contentClassName={catalogTypography}
           />
           <svg
-            className="pointer-events-none absolute top-[19px] right-[9px] z-raised -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute top-[19px] end-[9px] z-raised -translate-y-1/2 text-muted-foreground"
             width="12"
             height="12"
             viewBox="0 0 20 20"
@@ -216,7 +216,7 @@ function ModeFilters({ hub }: { hub: HubData }) {
       data-slot="catalog-modes"
       className="flex flex-wrap items-center gap-[7px] border-b border-b-border pt-1.5 pb-[18px] text-base leading-[1.6] max-[640px]:gap-1"
     >
-      <span className="mr-[9px] text-[11px] text-muted-foreground">{t("publicModelHub.catalog.mode")}</span>
+      <span className="me-[9px] text-[11px] text-muted-foreground">{t("publicModelHub.catalog.mode")}</span>
       <Button
         className={modeButton}
         variant="ghost"

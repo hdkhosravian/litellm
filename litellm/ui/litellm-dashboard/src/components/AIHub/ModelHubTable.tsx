@@ -464,7 +464,7 @@ const ModelHubTable: React.FC<ModelHubTableProps> = ({
                   <div className="flex min-w-0 items-center gap-4">
                     <p>{t("aiHub.modelHubTable.hubUrlLabel")}</p>
                     <div className="flex min-w-0 items-center bg-border px-2 py-1 rounded-sm">
-                      <p className="mr-2 break-all">{getUiPageUrl(`${getProxyBaseUrl()}/ui/model_hub_table`)}</p>
+                      <p className="me-2 break-all">{getUiPageUrl(`${getProxyBaseUrl()}/ui/model_hub_table`)}</p>
                       <button
                         onClick={() => void copyToClipboard(getUiPageUrl(`${getProxyBaseUrl()}/ui/model_hub_table`))}
                         className="shrink-0 p-1 hover:bg-accent rounded-sm transition-colors"

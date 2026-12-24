@@ -24,7 +24,7 @@ export function CatalogFilters({
   return (
     <aside
       data-slot="catalog-filters"
-      className="border-r border-r-border pr-[26px] catalog-narrow:border catalog-narrow:border-border catalog-narrow:pr-0"
+      className="border-e border-e-border pe-[26px] catalog-narrow:border catalog-narrow:border-border catalog-narrow:pe-0"
     >
       <Collapsible open={!narrow || expanded} onOpenChange={setExpanded}>
         <div

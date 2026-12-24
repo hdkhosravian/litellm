@@ -376,7 +376,7 @@ const PublicModelHub: React.FC<PublicModelHubProps> = ({ accessToken, isEmbedded
                   </p>
                   <div className="flex items-center space-x-3 text-sm text-muted-foreground">
                     <span className="flex items-center">
-                      <span className="w-4 h-4 mr-2">🔧</span>
+                      <span className="w-4 h-4 me-2">🔧</span>
                       {t("aiHub.publicModelHub.about.builtWith", { version: litellmVersion })}
                     </span>
                   </div>
@@ -489,7 +489,7 @@ const PublicModelHub: React.FC<PublicModelHubProps> = ({ accessToken, isEmbedded
                           </div>
                         )}
                         <div className="relative">
-                          <SearchIcon className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 transform -translate-y-1/2" />
+                          <SearchIcon className="w-4 h-4 text-muted-foreground absolute start-3 top-1/2 transform -translate-y-1/2" />
                           {isChat ? (
                             <Input
                               type="text"
@@ -497,7 +497,7 @@ const PublicModelHub: React.FC<PublicModelHubProps> = ({ accessToken, isEmbedded
                               aria-label={t("aiHub.publicModelHub.models.chatSearchAriaLabel")}
                               value={models.searchValue}
                               onChange={(e) => models.onSearchChange(e.target.value)}
-                              className="pl-9"
+                              className="ps-9"
                             />
                           ) : (
                             <input
@@ -506,7 +506,7 @@ const PublicModelHub: React.FC<PublicModelHubProps> = ({ accessToken, isEmbedded
                               aria-label={t("aiHub.publicModelHub.models.searchAriaLabel")}
                               value={models.searchValue}
                               onChange={(e) => models.onSearchChange(e.target.value)}
-                              className="border border-border rounded-lg pl-10 pr-4 py-2 w-full text-sm focus:outline-hidden focus:ring-2 focus:ring-ring focus:border-transparent bg-card"
+                              className="border border-border rounded-lg ps-10 pe-4 py-2 w-full text-sm focus:outline-hidden focus:ring-2 focus:ring-ring focus:border-transparent bg-card"
                             />
                           )}
                         </div>
@@ -679,13 +679,13 @@ const PublicModelHub: React.FC<PublicModelHubProps> = ({ accessToken, isEmbedded
                             </Tooltip>
                           </div>
                           <div className="relative">
-                            <SearchIcon className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 transform -translate-y-1/2" />
+                            <SearchIcon className="w-4 h-4 text-muted-foreground absolute start-3 top-1/2 transform -translate-y-1/2" />
                             <input
                               type="text"
                               placeholder={t("aiHub.publicModelHub.agents.searchPlaceholder")}
                               value={agentSearchTerm}
                               onChange={(e) => setAgentSearchTerm(e.target.value)}
-                              className="border border-border rounded-lg pl-10 pr-4 py-2 w-full text-sm focus:outline-hidden focus:ring-2 focus:ring-ring focus:border-transparent bg-card"
+                              className="border border-border rounded-lg ps-10 pe-4 py-2 w-full text-sm focus:outline-hidden focus:ring-2 focus:ring-ring focus:border-transparent bg-card"
                             />
                           </div>
                         </div>
@@ -759,13 +759,13 @@ const PublicModelHub: React.FC<PublicModelHubProps> = ({ accessToken, isEmbedded
                             </Tooltip>
                           </div>
                           <div className="relative">
-                            <SearchIcon className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 transform -translate-y-1/2" />
+                            <SearchIcon className="w-4 h-4 text-muted-foreground absolute start-3 top-1/2 transform -translate-y-1/2" />
                             <input
                               type="text"
                               placeholder={t("aiHub.publicModelHub.mcp.searchPlaceholder")}
                               value={mcpSearchTerm}
                               onChange={(e) => setMcpSearchTerm(e.target.value)}
-                              className="border border-border rounded-lg pl-10 pr-4 py-2 w-full text-sm focus:outline-hidden focus:ring-2 focus:ring-ring focus:border-transparent bg-card"
+                              className="border border-border rounded-lg ps-10 pe-4 py-2 w-full text-sm focus:outline-hidden focus:ring-2 focus:ring-ring focus:border-transparent bg-card"
                             />
                           </div>
                         </div>
@@ -1068,7 +1068,7 @@ const PublicModelHub: React.FC<PublicModelHubProps> = ({ accessToken, isEmbedded
                     <div className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto">
                       <pre className="text-sm">{usageSnippet(selectedModel)}</pre>
                     </div>
-                    <div className="mt-2 text-right">
+                    <div className="mt-2 text-end">
                       <button
                         onClick={() => copyToClipboard(usageSnippet(selectedModel))}
                         className="text-sm text-info hover:text-info/80 cursor-pointer"
@@ -1277,7 +1277,7 @@ if _public_card.supports_authenticated_extended_card:
         )`}
                         </pre>
                       </div>
-                      <div className="mt-2 text-right">
+                      <div className="mt-2 text-end">
                         <button
                           onClick={() => {
                             const codeSnippet = `from a2a.client import A2ACardResolver, A2AClient
@@ -1361,7 +1361,7 @@ response = await client.send_message(request)
 print(response.model_dump(mode='json', exclude_none=True))`}
                         </pre>
                       </div>
-                      <div className="mt-2 text-right">
+                      <div className="mt-2 text-end">
                         <button
                           onClick={() => {
                             const codeSnippet = `client = A2AClient(
@@ -1511,7 +1511,7 @@ if __name__ == "__main__":
     asyncio.run(main())`}
                       </pre>
                     </div>
-                    <div className="mt-2 text-right">
+                    <div className="mt-2 text-end">
                       <button
                         onClick={() => {
                           const codeSnippet = `# Using MCP Server with Python FastMCP

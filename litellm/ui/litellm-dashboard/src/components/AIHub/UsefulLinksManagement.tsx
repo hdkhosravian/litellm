@@ -256,7 +256,7 @@ const UsefulLinksManagement: React.FC<UsefulLinksManagementProps> = ({ accessTok
                   disabled={!newLink.url || !newLink.displayName}
                   className={`flex items-center px-4 py-2 rounded-md text-sm ${!newLink.url || !newLink.displayName ? "bg-border text-muted-foreground cursor-not-allowed" : "bg-success text-success-foreground hover:bg-success/80"}`}
                 >
-                  <PlusCircleIcon className="w-4 h-4 mr-1" />
+                  <PlusCircleIcon className="w-4 h-4 me-1" />
                   {t("aiHub.usefulLinks.addForm.submit")}
                 </button>
               </div>
@@ -273,7 +273,7 @@ const UsefulLinksManagement: React.FC<UsefulLinksManagementProps> = ({ accessTok
                 title={t("aiHub.usefulLinks.openPublicHubTitle")}
               >
                 {t("aiHub.usefulLinks.publicHub")}
-                <ExternalLinkIcon className="w-4 h-4 ml-1" />
+                <ExternalLinkIcon className="w-4 h-4 ms-1" />
               </Link>
               {!isRearranging ? (
                 <button

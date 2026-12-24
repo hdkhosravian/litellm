@@ -105,11 +105,11 @@ export function CatalogNavbar({
           ))}
         </Tabs.List>
         <form
-          className="ml-auto w-60 min-w-[150px] max-[1000px]:order-2 max-[1000px]:m-0 max-[1000px]:w-full"
+          className="ms-auto w-60 min-w-[150px] max-[1000px]:order-2 max-[1000px]:m-0 max-[1000px]:w-full"
           role="search"
           onSubmit={(event) => event.preventDefault()}
         >
-          <InputGroup className="h-9 gap-2.5 rounded-md px-[11px] shadow-none focus-within:border-foreground has-[[data-slot=input-group-control]:focus-visible]:ring-0 has-[>[data-align=inline-start]]:[&>input]:pl-0 has-[>[data-align=inline-end]]:[&>input]:pr-0 dark:bg-transparent max-[1000px]:h-[38px]">
+          <InputGroup className="h-9 gap-2.5 rounded-md px-[11px] shadow-none focus-within:border-foreground has-[[data-slot=input-group-control]:focus-visible]:ring-0 has-[>[data-align=inline-start]]:[&>input]:ps-0 has-[>[data-align=inline-end]]:[&>input]:pe-0 dark:bg-transparent max-[1000px]:h-[38px]">
             <InputGroupAddon className="p-0">
               <svg
                 width="15"
@@ -136,7 +136,7 @@ export function CatalogNavbar({
               onChange={(event) => onSearchChange(event.target.value)}
               aria-keyshortcuts={SEARCH_SHORTCUTS}
             />
-            <InputGroupAddon align="inline-end" className="p-0 has-[>kbd]:mr-0 [&>kbd]:rounded-none">
+            <InputGroupAddon align="inline-end" className="p-0 has-[>kbd]:me-0 [&>kbd]:rounded-none">
               <Kbd
                 className="h-auto min-w-0 rounded-none bg-transparent p-0 font-mono text-[9px] leading-[normal] font-normal opacity-80 min-[641px]:max-[900px]:hidden"
                 aria-hidden="true"
@@ -146,7 +146,7 @@ export function CatalogNavbar({
             </InputGroupAddon>
           </InputGroup>
         </form>
-        <div className="flex shrink-0 items-center gap-4 max-[1180px]:gap-2.5 max-[1000px]:order-1 max-[1000px]:ml-auto min-[641px]:max-[900px]:gap-1.5">
+        <div className="flex shrink-0 items-center gap-4 max-[1180px]:gap-2.5 max-[1000px]:order-1 max-[1000px]:ms-auto min-[641px]:max-[900px]:gap-1.5">
           <a
             href={DOCS_URL}
             target="_blank"
