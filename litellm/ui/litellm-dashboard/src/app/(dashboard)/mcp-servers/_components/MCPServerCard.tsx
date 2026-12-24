@@ -145,7 +145,7 @@ const MCPServerCard: FC<MCPServerCardProps> = ({
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <div className="block w-full truncate text-left font-semibold" title={name}>
+            <div className="block w-full truncate text-start font-semibold" title={name}>
               {name}
             </div>
             <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
@@ -168,7 +168,7 @@ const MCPServerCard: FC<MCPServerCardProps> = ({
                     onClick={stop}
                     onKeyDown={stop}
                     aria-label={t("mcpServers.serverCard.actionsMenu.label")}
-                    className="-mr-1 -mt-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                    className="-me-1 -mt-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                   >
                     <Ellipsis className="size-5" />
                   </button>
@@ -303,7 +303,7 @@ const MCPServerCard: FC<MCPServerCardProps> = ({
                   />
                   <TooltipContent>
                     <div className="mb-1 font-semibold">{t("mcpServers.serverCard.missingFields.tooltipTitle")}</div>
-                    <ul className="ml-3">
+                    <ul className="ms-3">
                       {missing.map((m) => (
                         <li key={m}>• {m}</li>
                       ))}

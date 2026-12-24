@@ -225,7 +225,7 @@ function ServerToolGroup({
 
   return (
     <div className="border border-border rounded-lg overflow-hidden">
-      <div className="flex items-center gap-3 pl-4 bg-muted">
+      <div className="flex items-center gap-3 ps-4 bg-muted">
         <Checkbox
           {...checkboxStateProps(groupState)}
           disabled={visibleRefs.length === 0}
@@ -241,13 +241,13 @@ function ServerToolGroup({
         <button
           type="button"
           aria-expanded={expanded}
-          className="flex-1 flex items-center justify-between pr-4 py-3 hover:bg-accent transition-colors"
+          className="flex-1 flex items-center justify-between pe-4 py-3 hover:bg-accent transition-colors"
           onClick={onToggleExpanded}
         >
           <span className="text-sm font-medium text-foreground flex items-center gap-2">
             {serverName}
             {selectedCount > 0 && (
-              <span className="ml-1 text-xs text-purple-600 font-semibold dark:text-purple-400">
+              <span className="ms-1 text-xs text-purple-600 font-semibold dark:text-purple-400">
                 {t("mcpServers.toolsetsTab.serverGroup.selectedCount", { count: selectedCount })}
               </span>
             )}
@@ -491,7 +491,7 @@ function CreateToolsetModal({ open, onClose, onSave, initialToolset }: CreateToo
                       onClick={() => handleToggleTool(tool)}
                       className="w-full flex items-center justify-between px-3 py-1.5 rounded-lg border border-purple-200 bg-purple-50 hover:bg-destructive/10 hover:border-destructive/20 group transition-colors dark:border-purple-800 dark:bg-purple-950"
                     >
-                      <div className="min-w-0 text-left">
+                      <div className="min-w-0 text-start">
                         <span className="text-xs font-medium text-purple-800 group-hover:text-destructive truncate block dark:text-purple-200">
                           {toolName}
                         </span>
@@ -503,7 +503,7 @@ function CreateToolsetModal({ open, onClose, onSave, initialToolset }: CreateToo
                           </span>
                         )}
                       </div>
-                      <span className="ml-2 text-purple-300 group-hover:text-destructive text-xs shrink-0 dark:text-purple-600">
+                      <span className="ms-2 text-purple-300 group-hover:text-destructive text-xs shrink-0 dark:text-purple-600">
                         ✕
                       </span>
                     </button>

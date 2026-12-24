@@ -318,7 +318,7 @@ const MCPToolsViewer = ({
                 <div className="mb-4 rounded-lg border border-border bg-card p-3">
                   <div className="mb-2 flex items-center justify-between">
                     <div className="flex items-center">
-                      <Key className="mr-2 size-4 text-muted-foreground" />
+                      <Key className="me-2 size-4 text-muted-foreground" />
                       <p className="text-sm font-medium">{t("mcpServers.tools.additionalHeaders")}</p>
                     </div>
                     <Button variant="link" size="sm" onClick={() => setShowHeaderInput(!showHeaderInput)}>
@@ -369,7 +369,7 @@ const MCPToolsViewer = ({
                   {!showHeaderInput && Object.keys(passthroughHeaders).length > 0 && (
                     <div className="mt-2">
                       <p className="flex items-center text-xs text-muted-foreground">
-                        <span className="mr-2 inline-block size-2 rounded-full bg-success" />
+                        <span className="me-2 inline-block size-2 rounded-full bg-success" />
                         {t("mcpServers.tools.headersConfigured", {
                           headerCount: Object.keys(passthroughHeaders).length,
                         })}
@@ -382,9 +382,9 @@ const MCPToolsViewer = ({
               {/* Tool Selection - Show tools first */}
               <div className="flex flex-col flex-1 min-h-0">
                 <p className="mb-3 flex items-center text-sm font-medium">
-                  <Wrench className="mr-2 size-4" /> {t("mcpServers.tools.availableTools")}
+                  <Wrench className="me-2 size-4" /> {t("mcpServers.tools.availableTools")}
                   {toolsData.length > 0 && (
-                    <Badge variant="secondary" className="ml-2">
+                    <Badge variant="secondary" className="ms-2">
                       {toolsData.length}
                     </Badge>
                   )}
@@ -536,7 +536,7 @@ const MCPToolsViewer = ({
                                 {selectedTool?.name === tool.name && (
                                   <div className="mt-2 border-t border-border pt-2">
                                     <div className="flex items-center text-xs font-medium text-primary">
-                                      <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                      <svg className="w-3 h-3 me-1" fill="currentColor" viewBox="0 0 20 20">
                                         <path
                                           fillRule="evenodd"
                                           d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"

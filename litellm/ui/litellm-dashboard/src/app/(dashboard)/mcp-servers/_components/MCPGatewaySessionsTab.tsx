@@ -112,19 +112,19 @@ function GroupCountTable({
         <TableHeader>
           <TableRow>
             <TableHead>{labelHeader}</TableHead>
-            <TableHead className="text-right">{t("mcpServers.gatewaySessionsTab.columns.sessions")}</TableHead>
+            <TableHead className="text-end">{t("mcpServers.gatewaySessionsTab.columns.sessions")}</TableHead>
             {onDisconnectUser ? (
-              <TableHead className="text-right">{t("mcpServers.gatewaySessionsTab.columns.actions")}</TableHead>
+              <TableHead className="text-end">{t("mcpServers.gatewaySessionsTab.columns.actions")}</TableHead>
             ) : null}
           </TableRow>
         </TableHeader>
         <TableBody>
           {groups.map((group) => (
             <TableRow key={group.label ?? "__unknown__"}>
-              <TableCell className="font-mono text-xs">{groupLabel(group.label, t)}</TableCell>
-              <TableCell className="text-right">{group.count}</TableCell>
+              <TableCell className="font-mono text-xs"><bdi dir="auto">{groupLabel(group.label, t)}</bdi></TableCell>
+              <TableCell className="text-end">{group.count}</TableCell>
               {onDisconnectUser ? (
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   <DisconnectUserButton userId={group.label} onDisconnectUser={onDisconnectUser} />
                 </TableCell>
               ) : null}
@@ -215,17 +215,17 @@ function SessionsBody({
               <TableHead>{t("mcpServers.gatewaySessionsTab.columns.keyAlias")}</TableHead>
               <TableHead>{t("mcpServers.gatewaySessionsTab.columns.team")}</TableHead>
               <TableHead>{t("mcpServers.gatewaySessionsTab.columns.clientIp")}</TableHead>
-              <TableHead className="text-right">{t("mcpServers.gatewaySessionsTab.columns.idle")}</TableHead>
-              <TableHead className="text-right">{t("mcpServers.gatewaySessionsTab.columns.inFlight")}</TableHead>
+              <TableHead className="text-end">{t("mcpServers.gatewaySessionsTab.columns.idle")}</TableHead>
+              <TableHead className="text-end">{t("mcpServers.gatewaySessionsTab.columns.inFlight")}</TableHead>
               {onDisconnect ? (
-                <TableHead className="text-right">{t("mcpServers.gatewaySessionsTab.columns.actions")}</TableHead>
+                <TableHead className="text-end">{t("mcpServers.gatewaySessionsTab.columns.actions")}</TableHead>
               ) : null}
             </TableRow>
           </TableHeader>
           <TableBody>
             {data.sessions.map((session, index) => (
               <TableRow key={`${session.session_id_prefix}-${index}`}>
-                <TableCell className="font-mono text-xs">{session.session_id_prefix}</TableCell>
+                <TableCell className="font-mono text-xs"><bdi dir="ltr">{session.session_id_prefix}</bdi></TableCell>
                 <TableCell>
                   {session.client_name === null ? (
                     <span className="text-muted-foreground">{t("mcpServers.gatewaySessionsTab.unknown")}</span>
@@ -233,7 +233,7 @@ function SessionsBody({
                     <>
                       <span className="font-mono text-xs">{groupLabel(session.client_name, t)}</span>
                       {session.client_version ? (
-                        <span className="ml-1 text-xs text-muted-foreground">v{session.client_version}</span>
+                        <span className="ms-1 text-xs text-muted-foreground"><bdi dir="ltr">v{session.client_version}</bdi></span>
                       ) : null}
                     </>
                   )}
@@ -243,20 +243,20 @@ function SessionsBody({
                     <span className="text-muted-foreground">{t("mcpServers.gatewaySessionsTab.unknown")}</span>
                   ) : (
                     <>
-                      <span className="font-mono text-xs">{session.user_id}</span>
+                      <span dir="ltr" className="font-mono text-xs">{session.user_id}</span>
                       {session.user_email ? (
-                        <span className="ml-1 text-xs text-muted-foreground">{session.user_email}</span>
+                        <span className="ms-1 text-xs text-muted-foreground"><bdi dir="ltr">{session.user_email}</bdi></span>
                       ) : null}
                     </>
                   )}
                 </TableCell>
-                <TableCell className="text-xs">{session.key_alias ?? "-"}</TableCell>
-                <TableCell className="text-xs">{session.team_alias ?? session.team_id ?? "-"}</TableCell>
-                <TableCell className="font-mono text-xs">{session.client_ip || "-"}</TableCell>
-                <TableCell className="text-right text-xs">{formatIdleSeconds(session.idle_seconds, t)}</TableCell>
-                <TableCell className="text-right text-xs">{session.in_flight_requests}</TableCell>
+                <TableCell className="text-xs"><bdi dir="auto">{session.key_alias ?? "-"}</bdi></TableCell>
+                <TableCell className="text-xs"><bdi dir="auto">{session.team_alias ?? session.team_id ?? "-"}</bdi></TableCell>
+                <TableCell className="font-mono text-xs"><bdi dir="ltr">{session.client_ip || "-"}</bdi></TableCell>
+                <TableCell className="text-end text-xs">{formatIdleSeconds(session.idle_seconds, t)}</TableCell>
+                <TableCell className="text-end text-xs">{session.in_flight_requests}</TableCell>
                 {onDisconnect ? (
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <Button
                       variant="outline"
                       size="sm"

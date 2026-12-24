@@ -69,7 +69,7 @@ const ServerLogo: React.FC<{ server: DiscoverableMCPServer }> = ({ server }) => 
         <img
           src={resolveLogoSrc(server.icon_url)}
           alt={server.title}
-          className="mr-3 size-5 shrink-0 object-contain"
+          className="me-3 size-5 shrink-0 object-contain"
           onError={(e) => {
             const target = e.currentTarget;
             target.style.display = "none";
@@ -80,7 +80,7 @@ const ServerLogo: React.FC<{ server: DiscoverableMCPServer }> = ({ server }) => 
       ) : null}
       <div
         className={cn(
-          "mr-3 size-5 shrink-0 items-center justify-center rounded-sm text-[11px] font-semibold text-white",
+          "me-3 size-5 shrink-0 items-center justify-center rounded-sm text-[11px] font-semibold text-white",
           avatar.backgroundClass,
           server.icon_url ? "hidden" : "flex",
         )}
@@ -191,11 +191,11 @@ const MCPDiscovery: React.FC<MCPDiscoveryProps> = ({
               <img
                 src={resolveLogoSrc(mcpLogoImg)}
                 alt={t("mcpServers.discovery.logoAlt")}
-                className="mr-2 size-5 object-contain"
+                className="me-2 size-5 object-contain"
               />
               <DialogTitle className="text-xl font-semibold">{t("mcpServers.discovery.title")}</DialogTitle>
             </div>
-            <Button variant="link" size="sm" className="mr-8" onClick={onCustomServer}>
+            <Button variant="link" size="sm" className="me-8" onClick={onCustomServer}>
               {t("mcpServers.discovery.customServer")}
             </Button>
           </div>
@@ -288,10 +288,10 @@ const MCPDiscovery: React.FC<MCPDiscoveryProps> = ({
                         aria-label={server.title || server.name}
                         key={server.name}
                         onClick={() => onSelectServer(server)}
-                        className="flex min-w-0 items-center rounded-md px-2.5 py-2 text-left transition-colors hover:bg-accent"
+                        className="flex min-w-0 items-center rounded-md px-2.5 py-2 text-start transition-colors hover:bg-accent"
                       >
                         <ServerLabel server={server} />
-                        <span aria-hidden className="ml-2 shrink-0 text-sm text-muted-foreground">
+                        <span aria-hidden className="ms-2 shrink-0 text-sm text-muted-foreground">
                           &#8250;
                         </span>
                       </button>

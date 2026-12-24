@@ -91,14 +91,14 @@ function CredentialsBody({
             <TableHead>{t("mcpServers.serverUserCredentialsPanel.columns.expires")}</TableHead>
             <TableHead>{t("mcpServers.serverUserCredentialsPanel.columns.updated")}</TableHead>
             {onRevoke ? (
-              <TableHead className="text-right">{t("mcpServers.serverUserCredentialsPanel.columns.actions")}</TableHead>
+              <TableHead className="text-end">{t("mcpServers.serverUserCredentialsPanel.columns.actions")}</TableHead>
             ) : null}
           </TableRow>
         </TableHeader>
         <TableBody>
           {items.map((item) => (
             <TableRow key={item.user_id}>
-              <TableCell className="font-mono text-xs">{item.user_id}</TableCell>
+              <TableCell className="font-mono text-xs"><bdi dir="ltr">{item.user_id}</bdi></TableCell>
               <TableCell>
                 <Badge variant="secondary">{credentialTypeLabel(item.credential_type, t)}</Badge>
               </TableCell>
@@ -106,7 +106,7 @@ function CredentialsBody({
               <TableCell className="text-xs">{formatTimestamp(item.expires_at)}</TableCell>
               <TableCell className="text-xs">{formatTimestamp(item.updated_at)}</TableCell>
               {onRevoke ? (
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   <Button
                     variant="outline"
                     size="sm"

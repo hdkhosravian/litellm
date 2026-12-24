@@ -38,11 +38,11 @@ const Row: React.FC<RowProps> = ({ server, logo, need, problem, onOpenForm, chil
     <div className="rounded-md px-2.5 py-1.5 hover:bg-accent">
       <div className="flex min-h-7 min-w-0 flex-wrap items-center gap-y-1">
         {logo}
-        <div className="mr-3 min-w-32 flex-1">
+        <div className="me-3 min-w-32 flex-1">
           <button
             ref={name}
             type="button"
-            className="block max-w-full cursor-pointer truncate text-left text-sm hover:underline"
+            className="block max-w-full cursor-pointer truncate text-start text-sm hover:underline"
             onClick={onOpenForm}
           >
             {server.title || server.name}
@@ -149,7 +149,7 @@ export const CatalogServers: React.FC<CatalogServersProps> = (props) => {
               <Button
                 size="xs"
                 variant="outline"
-                className="ml-2"
+                className="ms-2"
                 aria-label={`${title}: ${change}`}
                 disabled={install.adding !== null}
                 onClick={() => void install.changeAccess(server, saved)}

@@ -125,7 +125,7 @@ export const MCPServerView: React.FC<MCPServerViewProps> = ({
     <div className="max-w-full p-4">
       <div className="mb-6">
         <Button variant="ghost" className="mb-4" onClick={onBack}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t("mcpServers.serverView.backToServers")}
         </Button>
         <div className="flex items-center gap-2">
@@ -141,7 +141,7 @@ export const MCPServerView: React.FC<MCPServerViewProps> = ({
             {copiedStates["mcp-server_name"] ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
           </Button>
           {mcpServer.alias && mcpServer.server_name && mcpServer.alias !== mcpServer.server_name && (
-            <Badge variant="secondary" className="ml-2 font-mono">
+            <Badge variant="secondary" className="ms-2 font-mono">
               {mcpServer.alias}
             </Badge>
           )}

@@ -15,7 +15,7 @@ export const ImportResult: React.FC<{ result: MCPConnectorImportResponse }> = ({
       {result.skipped.length > 0 && (
         <div>
           <span className="font-semibold">{t("mcpServers.importMcpServers.result.skipped")}</span>
-          <ul className="ml-4 list-disc">
+          <ul className="ms-4 list-disc">
             {result.skipped.map((entry) => (
               <li key={entry.name}>
                 {entry.name}: {entry.reason}
@@ -27,7 +27,7 @@ export const ImportResult: React.FC<{ result: MCPConnectorImportResponse }> = ({
       {result.errors.length > 0 && (
         <div>
           <span className="font-semibold">{t("mcpServers.importMcpServers.result.failed")}</span>
-          <ul className="ml-4 list-disc">
+          <ul className="ms-4 list-disc">
             {result.errors.map((entry) => (
               <li key={entry.name}>
                 {entry.name}: {entry.error}

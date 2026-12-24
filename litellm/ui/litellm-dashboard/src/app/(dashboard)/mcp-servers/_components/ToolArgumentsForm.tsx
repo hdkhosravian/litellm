@@ -25,10 +25,10 @@ import {
 const argumentLabel = (field: ToolArgumentField): React.ReactNode => (
   <span className="flex items-center">
     {field.key}
-    {field.required && <span className="ml-1 text-destructive">*</span>}
+    {field.required && <span className="ms-1 text-destructive">*</span>}
     {field.prop.description && (
       <Tooltip>
-        <TooltipTrigger render={<CircleHelp className="ml-2 size-3.5 shrink-0 cursor-help text-muted-foreground" />} />
+        <TooltipTrigger render={<CircleHelp className="ms-2 size-3.5 shrink-0 cursor-help text-muted-foreground" />} />
         <TooltipContent>{field.prop.description}</TooltipContent>
       </Tooltip>
     )}

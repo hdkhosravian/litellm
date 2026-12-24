@@ -656,7 +656,7 @@ const MCPServers: React.FC<MCPServerProps> = ({ accessToken, userRole, userID, i
                             <TooltipTrigger
                               render={
                                 <CircleHelp
-                                  className="ml-1 size-3.5 text-muted-foreground"
+                                  className="ms-1 size-3.5 text-muted-foreground"
                                   aria-label={t("mcpServers.servers.filters.accessGroup.helpLabel")}
                                 />
                               }
@@ -716,7 +716,7 @@ const MCPServers: React.FC<MCPServerProps> = ({ accessToken, userRole, userID, i
                       </SelectContent>
                     </Select>
                   </div>
-                  <div className="ml-auto text-xs text-muted-foreground">
+                  <div className="ms-auto text-xs text-muted-foreground">
                     {t("mcpServers.servers.resultCount", {
                       shown: displayedServers.length,
                       total: filteredServers.length,
