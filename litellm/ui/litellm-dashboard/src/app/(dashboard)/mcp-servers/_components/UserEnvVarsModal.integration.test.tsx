@@ -194,17 +194,21 @@ describe("UserEnvVarsModal", () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it("reveals and re-masks the value through the visibility toggle", async () => {
+  it("keeps the credential left-to-right when revealing and re-masking it", async () => {
     const user = setup();
     renderModal(statusWith([{ name: "API_KEY", description: null, is_set: false }]));
 
-    fireEvent.change(await fieldAfterOpen(/^API_KEY/), { target: { value: "hunter2" } });
+    const credential = await fieldAfterOpen(/^API_KEY/);
+    fireEvent.change(credential, { target: { value: "hunter2" } });
+    expect(credential).toHaveAttribute("dir", "ltr");
     await user.click(screen.getByRole("button", { name: "Show password" }));
     expect(screen.getByLabelText(/^API_KEY/)).toHaveAttribute("type", "text");
-    expect(screen.getByLabelText(/^API_KEY/)).toHaveValue("hunter2");
+    expect(credential).toHaveValue("hunter2");
+    expect(credential).toHaveAttribute("dir", "ltr");
 
     await user.click(screen.getByRole("button", { name: "Hide password" }));
     expect(screen.getByLabelText(/^API_KEY/)).toHaveAttribute("type", "password");
+    expect(credential).toHaveAttribute("dir", "ltr");
   });
 
   it("does not submit when the visibility toggle is clicked", async () => {

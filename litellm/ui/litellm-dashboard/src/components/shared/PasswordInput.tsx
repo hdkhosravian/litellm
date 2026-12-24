@@ -11,7 +11,7 @@ export type PasswordInputProps = Omit<React.ComponentPropsWithoutRef<"input">, "
 };
 
 export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
-  ({ className, groupClassName, disabled, ...props }, ref) => {
+  ({ className, groupClassName, disabled, dir = "ltr", ...props }, ref) => {
     const { t } = useTranslation();
     const [revealed, setRevealed] = React.useState(false);
 
@@ -20,6 +20,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
         <InputGroupInput
           {...props}
           ref={ref}
+          dir={dir}
           type={revealed ? "text" : "password"}
           disabled={disabled}
           className={className}
