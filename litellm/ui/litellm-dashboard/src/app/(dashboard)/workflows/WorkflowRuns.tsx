@@ -257,7 +257,7 @@ const GanttTimeline: React.FC<{
         {/* ruler */}
         <div className="mb-0.5 grid grid-cols-[160px_minmax(0,1fr)] gap-x-3">
           <div />
-          <div className="relative h-4">
+          <div dir="ltr" className="relative h-4">
             <span className="absolute left-0 text-[10px] text-muted-foreground">0</span>
             <span className="absolute left-full -translate-x-full text-[10px] text-muted-foreground">{totalDur}</span>
           </div>
@@ -266,7 +266,7 @@ const GanttTimeline: React.FC<{
         {/* outer run bar */}
         <div className="mb-1 grid grid-cols-[160px_minmax(0,1fr)] gap-x-3">
           <div className="truncate pt-0.5 text-foreground">{runTitle(run)}</div>
-          <div className="flex h-6 items-center rounded border bg-muted pl-2">
+          <div dir="ltr" className="flex h-6 items-center rounded border bg-muted pl-2">
             <span className="text-[11px] text-muted-foreground">{totalDur}</span>
           </div>
         </div>
@@ -288,8 +288,8 @@ const GanttTimeline: React.FC<{
 
             return (
               <React.Fragment key={ev.event_id}>
-                <div className={cn("truncate pt-0.5 pl-3", style.text)}>{ev.step_name || ev.event_type}</div>
-                <div className="relative h-6">
+                <div className={cn("truncate pt-0.5 ps-3", style.text)}><bdi>{ev.step_name || ev.event_type}</bdi></div>
+                <div dir="ltr" className="relative h-6">
                   <Tooltip>
                     <TooltipTrigger
                       render={
@@ -313,7 +313,7 @@ const GanttTimeline: React.FC<{
                       <div className="flex flex-col">
                         <div>
                           <span className="opacity-70">{t("workflows.tooltip.type")}</span>
-                          <span>{ev.event_type}</span>
+                          <bdi dir="ltr">{ev.event_type}</bdi>
                         </div>
                         <div>
                           <span className="opacity-70">{t("workflows.tooltip.step")}</span>
@@ -330,7 +330,7 @@ const GanttTimeline: React.FC<{
                         {ev.data && Object.keys(ev.data).length > 0 && (
                           <div>
                             <span className="opacity-70">{t("workflows.tooltip.data")}</span>
-                            {JSON.stringify(ev.data)}
+                            <bdi dir="ltr">{JSON.stringify(ev.data)}</bdi>
                           </div>
                         )}
                       </div>
@@ -377,11 +377,11 @@ const DetailSection: React.FC<{
   children: React.ReactNode;
 }> = ({ title, meta, defaultOpen = false, children }) => (
   <Collapsible defaultOpen={defaultOpen}>
-    <CollapsibleTrigger className="group flex w-full items-center gap-2 px-4 py-3 text-left text-xs font-medium text-foreground hover:bg-muted/50">
-      <ChevronDown className="size-3.5 -rotate-90 text-muted-foreground transition-transform group-data-[panel-open]:rotate-0" />
+    <CollapsibleTrigger className="group flex w-full items-center gap-2 px-4 py-3 text-start text-xs font-medium text-foreground hover:bg-muted/50">
+      <ChevronDown className="size-3.5 -rotate-90 rtl:rotate-90 text-muted-foreground transition-transform group-data-[panel-open]:rotate-0 rtl:group-data-[panel-open]:rotate-0" />
       <span>
         {title}
-        <span className="ml-1.5 text-[11px] font-normal text-muted-foreground">{meta}</span>
+        <span className="ms-1.5 text-[11px] font-normal text-muted-foreground">{meta}</span>
       </span>
     </CollapsibleTrigger>
     <CollapsibleContent className="px-4 pb-3">{children}</CollapsibleContent>

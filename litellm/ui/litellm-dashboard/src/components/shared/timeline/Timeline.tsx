@@ -225,7 +225,7 @@ function TickAxis({ range, width }: { range: TimeWindow; width: number }) {
   const format = tickFormat(range);
   const ticks = timelineTicks(range, width);
   return (
-    <div className="relative mt-0.5 h-5">
+    <div dir="ltr" className="relative mt-0.5 h-5">
       {ticks.map((t) => (
         <div
           key={t}
@@ -238,7 +238,7 @@ function TickAxis({ range, width }: { range: TimeWindow; width: number }) {
           style={{ left: pct(t), transform: tickShift(t) }}
         >
           <span className="h-1 w-px bg-border" />
-          <span className="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+          <span dir="auto" className="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
             {formatTimelineDate(range.startMs + (range.endMs - range.startMs) * t, format, i18n.language)}
           </span>
         </div>
@@ -315,7 +315,9 @@ export function Timeline({ buckets, selection, onSelect, noun }: TimelineProps) 
       tabIndex={0}
       onKeyDown={onKeyDown}
     >
+      {/* Canvas positions and pointer hit testing both count buckets from the left. */}
       <DotFieldRoot
+        style={{ direction: "ltr" }}
         ref={areaRef}
         columns={buckets}
         band={band}
@@ -363,7 +365,7 @@ export function Timeline({ buckets, selection, onSelect, noun }: TimelineProps) 
           type="button"
           onClick={() => onSelect(null)}
           aria-label={t("shared.timeline.clearZoom")}
-          className="absolute top-1 right-3 inline-flex size-5 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="absolute top-1 end-3 inline-flex size-5 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <X className="size-3" />
         </button>
