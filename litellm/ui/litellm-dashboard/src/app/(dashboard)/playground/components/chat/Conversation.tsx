@@ -203,7 +203,11 @@ function UserTurn({ message }: { message: MessageType }) {
         )}
         {text && (
           <Bubble variant="muted" align="end">
-            <BubbleContent className="whitespace-pre-wrap">{text}</BubbleContent>
+            <BubbleContent>
+              <p dir="auto" className="text-start whitespace-pre-wrap">
+                {text}
+              </p>
+            </BubbleContent>
           </Bubble>
         )}
       </MessageContent>

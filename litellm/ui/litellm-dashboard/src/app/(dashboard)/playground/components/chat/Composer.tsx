@@ -3,6 +3,7 @@
 import { useRef, type DragEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { ArrowUp, Code2, Database, Paperclip, Shield, Square } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { EndpointType } from "@/components/chat_ui/mode_endpoint_mapping";
 import MCPToolArgumentsForm, { type MCPToolArgumentsFormRef } from "@/components/mcp_tools/MCPToolArgumentsForm";
 import type { MCPTool } from "@/components/mcp_tools/types";
@@ -153,6 +154,7 @@ export function Composer({
   );
   const textBody = (
     <InputGroupTextarea
+      dir={USER_TEXT_DIRECTION}
       ref={message}
       value={draft.text}
       onChange={(event) => draft.setText(event.target.value)}

@@ -128,7 +128,7 @@ const TransformRequestPanel: React.FC<TransformRequestPanelProps> = ({ accessTok
           <CardFooter className="justify-end">
             <Button onClick={handleTransform} disabled={isLoading}>
               <span>{t("transformRequest.transformRequestPanel.original.transform")}</span>
-              {isLoading ? <UiLoadingSpinner className="size-4" /> : <ArrowRight />}
+              {isLoading ? <UiLoadingSpinner className="size-4" /> : <ArrowRight className="rtl:-scale-x-100" />}
             </Button>
           </CardFooter>
         </Card>
@@ -169,7 +169,7 @@ const TransformRequestPanel: React.FC<TransformRequestPanelProps> = ({ accessTok
                 variant="ghost"
                 size="icon-sm"
                 aria-label={t("transformRequest.transformRequestPanel.transformed.copy")}
-                className="absolute top-2 right-2"
+                className="absolute top-2 end-2"
                 onClick={() => {
                   navigator.clipboard.writeText(transformedResponse || "");
                   toast.success(t("transformRequest.transformRequestPanel.toasts.copied"));

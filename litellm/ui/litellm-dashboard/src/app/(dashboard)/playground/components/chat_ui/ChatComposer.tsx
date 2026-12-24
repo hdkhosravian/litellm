@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUp, Code2, Square } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { suggestionLabel } from "../../suggestionLabel";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from "@/components/ui/input-group";
@@ -96,6 +97,7 @@ export function ChatComposer({
             <div className="max-h-48 min-h-24 w-full overflow-y-auto px-3 pt-3">{body}</div>
           ) : (
             <InputGroupTextarea
+              dir={USER_TEXT_DIRECTION}
               data-testid="chat-composer-input"
               value={value}
               disabled={disabled}

@@ -728,12 +728,14 @@ export default function CompareUI({ accessToken, disabledPersonalKeyCreation }: 
               </span>
               <Select value={selectedEndpoint} onValueChange={(value) => setSelectedEndpoint(value as EndpointIdType)}>
                 <SelectTrigger className="w-56" aria-label={t("playground.compare.header.endpoint")}>
-                  <SelectValue>{endpointConfig.label}</SelectValue>
+                  <SelectValue>
+                    <bdi dir="ltr">{endpointConfig.label}</bdi>
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {getAvailableEndpoints().map((endpoint) => (
                     <SelectItem key={endpoint.value} value={endpoint.value}>
-                      {endpoint.label}
+                      <bdi dir="ltr">{endpoint.label}</bdi>
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -762,9 +764,9 @@ export default function CompareUI({ accessToken, disabledPersonalKeyCreation }: 
         </div>
 
         <div
-          className="grid flex-1 min-h-0 auto-rows-fr"
+          className="grid min-h-0 flex-1 auto-rows-fr overflow-x-auto"
           style={{
-            gridTemplateColumns: `repeat(${comparisons.length}, minmax(0, 1fr))`,
+            gridTemplateColumns: `repeat(${comparisons.length}, minmax(min(100%, 16rem), 1fr))`,
           }}
         >
           {comparisons.map((comparison) => (

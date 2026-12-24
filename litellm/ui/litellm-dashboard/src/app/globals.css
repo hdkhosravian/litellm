@@ -34,6 +34,22 @@ html:lang(fa) body {
   font-family: var(--font-sans);
 }
 
+html[dir="rtl"]
+  :is(
+    pre,
+    code,
+    input[type="email"],
+    input[type="url"],
+    input[type="number"],
+    input[type="password"],
+    input.font-mono,
+    textarea.font-mono
+  ):not([dir]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

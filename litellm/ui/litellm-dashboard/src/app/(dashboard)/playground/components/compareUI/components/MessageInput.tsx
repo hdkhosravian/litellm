@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -31,6 +32,7 @@ export function MessageInput({ value, onChange, onSend, disabled, hasAttachment,
       <div className="flex items-center flex-1 bg-card border border-border rounded-xl px-3 py-1 min-h-[44px]">
         {uploadComponent && <div className="shrink-0 mr-2">{uploadComponent}</div>}
         <Textarea
+          dir={USER_TEXT_DIRECTION}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}

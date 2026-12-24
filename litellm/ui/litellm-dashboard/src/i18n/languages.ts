@@ -6,6 +6,9 @@ export type Messages = { readonly [key: string]: string | Messages };
 export type Locales = ReadonlyMap<string, () => Promise<Messages>>;
 export type LanguageStore = { readonly read: () => string | null; readonly write: (language: string) => void };
 
+// Let the first strong character determine the direction of user-authored text.
+export const USER_TEXT_DIRECTION = "auto";
+
 export const LANGUAGE_STORAGE_KEY = "litellm_language";
 
 export const LOCALES: Locales = new Map<string, () => Promise<Messages>>([
