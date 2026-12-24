@@ -206,7 +206,7 @@ export function Composer({
             {t("playground.chat.composer.codeInterpreter")}
           </Toggle>
         )}
-        <span className="ml-auto flex items-center gap-1">
+        <span className="ms-auto flex items-center gap-1">
           {settingsControl}
           <AttachButton capabilities={capabilities} attach={draft.attach} />
           {!isRealtime && <SendButton draft={draft} disabled={sendDisabled} />}

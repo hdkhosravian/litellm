@@ -101,7 +101,7 @@ export function ByokConnect({
           <FieldDescription>
             <a href={server.byok_api_key_help_url} target="_blank" rel="noopener noreferrer">
               {t("playground.chat.byok.helpLink")}
-              <ExternalLink className="ml-1 inline size-3" />
+              <ExternalLink className="ms-1 inline size-3" />
             </a>
           </FieldDescription>
         )}

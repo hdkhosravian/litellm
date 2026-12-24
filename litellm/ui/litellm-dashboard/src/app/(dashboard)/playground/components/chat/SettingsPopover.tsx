@@ -134,7 +134,7 @@ function HeaderEditor({
           </Button>
         </ButtonGroup>
       ))}
-      <Button variant="ghost" size="sm" className="-ml-2 w-fit" onClick={() => onChange([...pairs, ["", ""]])}>
+      <Button variant="ghost" size="sm" className="-ms-2 w-fit" onClick={() => onChange([...pairs, ["", ""]])}>
         <Plus />
         {t("playground.chat.settings.headers.add")}
       </Button>
@@ -369,7 +369,9 @@ export function SettingsPopover({
               {lastResponseId && (
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <span className="shrink-0">{t("playground.chat.settings.toggles.lastResponse")}</span>
-                  <span className="min-w-0 truncate font-mono">{lastResponseId}</span>
+                  <bdi dir="ltr" className="min-w-0 truncate font-mono">
+                    {lastResponseId}
+                  </bdi>
                   <CopyIconButton value={lastResponseId} label={t("playground.chat.settings.toggles.responseIdCopy")} />
                 </div>
               )}
@@ -381,11 +383,11 @@ export function SettingsPopover({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="-ml-2 w-fit text-muted-foreground aria-expanded:bg-transparent"
+                  className="-ms-2 w-fit text-muted-foreground aria-expanded:bg-transparent"
                 />
               }
             >
-              <ChevronRight className="transition-transform in-data-panel-open:rotate-90" />
+              <ChevronRight className="transition-transform in-data-panel-open:rotate-90 rtl:-scale-x-100 rtl:in-data-panel-open:scale-x-100" />
               {t("playground.chat.settings.advanced")}
             </CollapsibleTrigger>
             <CollapsibleContent>

@@ -87,7 +87,7 @@ function MasterRow({
 }) {
   const { t } = useTranslation();
   return (
-    <div data-active={active || undefined} className="flex items-center gap-1 rounded-sm pl-2 data-active:bg-accent">
+    <div data-active={active || undefined} className="flex items-center gap-1 rounded-sm ps-2 data-active:bg-accent">
       <Checkbox
         checked={checked}
         onCheckedChange={onCheckedChange}

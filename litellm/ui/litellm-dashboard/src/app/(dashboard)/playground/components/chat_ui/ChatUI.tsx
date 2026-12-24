@@ -1258,7 +1258,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
               <div className="space-y-4">
                 <div>
                   <label className="mb-2 flex items-center text-sm font-medium text-foreground">
-                    <Key className="mr-2 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.keySource")}
+                    <Key className="me-2 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.keySource")}
                   </label>
                   <ShadcnSelect
                     disabled={disabledPersonalKeyCreation}
@@ -1296,7 +1296,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <label className="flex items-center text-sm font-medium text-foreground">
-                      <Settings className="mr-2 size-4" aria-hidden="true" />{" "}
+                      <Settings className="me-2 size-4" aria-hidden="true" />{" "}
                       {t("playground.chatUi.chatUi.customProxyBaseUrl")}
                     </label>
                     {proxySettings?.LITELLM_UI_API_DOC_BASE_URL && !customProxyBaseUrl && (
@@ -1333,7 +1333,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
                   <div className="relative">
                     <Wrench className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                     <Input
-                      className="h-8 pl-8"
+                      className="h-8 pl-8 font-mono"
                       placeholder={t("playground.chatUi.chatUi.customProxyPlaceholder")}
                       value={customProxyBaseUrl}
                       onChange={(event) => {
@@ -1351,7 +1351,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
 
                 <div>
                   <label className="mb-2 flex items-center text-sm font-medium text-foreground">
-                    <Wrench className="mr-2 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.endpointType")}
+                    <Wrench className="me-2 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.endpointType")}
                   </label>
                   <EndpointSelector
                     endpointType={endpointType}
@@ -1362,7 +1362,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
                   {endpointType === EndpointType.SPEECH && (
                     <div className="mb-4">
                       <label className="mb-2 flex items-center text-sm font-medium text-foreground">
-                        <Volume2 className="mr-2 size-4" aria-hidden="true" />
+                        <Volume2 className="me-2 size-4" aria-hidden="true" />
                         {t("playground.chatUi.chatUi.voice")}
                       </label>
                       <ShadcnSelect
@@ -1396,7 +1396,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
                   <div>
                     <div className="mb-2 flex items-center justify-between text-sm font-medium text-foreground">
                       <span className="flex items-center">
-                        <Bot className="mr-2 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.selectModel")}
+                        <Bot className="me-2 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.selectModel")}
                       </span>
                       {isChatModel() || supportsStreamingToggle ? (
                         <Popover>
@@ -1487,7 +1487,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
                 {endpointType === EndpointType.A2A_AGENTS && (
                   <div>
                     <label className="mb-2 flex items-center text-sm font-medium text-foreground">
-                      <Bot className="mr-2 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.selectAgent")}
+                      <Bot className="me-2 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.selectAgent")}
                     </label>
                     <SearchSelect
                       value={selectedAgent}
@@ -1507,7 +1507,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
 
                 <div>
                   <label className="mb-2 flex items-center text-sm font-medium text-foreground">
-                    <Tags className="mr-2 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.tags")}
+                    <Tags className="me-2 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.tags")}
                   </label>
                   <TagSelector
                     value={selectedTags}
@@ -1520,7 +1520,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
                 {endpointType !== EndpointType.REALTIME && (
                   <div>
                     <label className="mb-2 flex items-center text-sm font-medium text-foreground">
-                      <ListPlus className="mr-2 size-4" aria-hidden="true" />{" "}
+                      <ListPlus className="me-2 size-4" aria-hidden="true" />{" "}
                       {t("playground.chatUi.chatUi.customHeaders")}
                     </label>
                     <KeyValueInput value={customHeaderPairs} onChange={setCustomHeaderPairs} />
@@ -1532,7 +1532,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
 
                 <div>
                   <div className="mb-2 flex items-center gap-1 text-sm font-medium text-foreground">
-                    <Wrench className="mr-1 size-4" aria-hidden="true" />
+                    <Wrench className="me-1 size-4" aria-hidden="true" />
                     {endpointType === EndpointType.MCP
                       ? t("playground.chatUi.chatUi.mcpServer")
                       : t("playground.chatUi.chatUi.mcpServers")}
@@ -1717,7 +1717,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
 
                 <div>
                   <div className="mb-2 flex items-center gap-1 text-sm font-medium text-foreground">
-                    <Database className="mr-1 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.vectorStore")}
+                    <Database className="me-1 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.vectorStore")}
                     <Tooltip>
                       <TooltipTrigger aria-label={t("playground.chatUi.chatUi.aboutVectorStores")}>
                         <Info className="size-3.5 text-muted-foreground" />
@@ -1740,7 +1740,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
 
                 <div>
                   <div className="mb-2 flex items-center gap-1 text-sm font-medium text-foreground">
-                    <Shield className="mr-1 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.guardrails")}
+                    <Shield className="me-1 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.guardrails")}
                     <Tooltip>
                       <TooltipTrigger aria-label={t("playground.chatUi.chatUi.aboutGuardrails")}>
                         <Info className="size-3.5 text-muted-foreground" />
@@ -1764,7 +1764,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
                 {canViewPolicies && (
                   <div>
                     <div className="mb-2 flex items-center gap-1 text-sm font-medium text-foreground">
-                      <Shield className="mr-1 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.policies")}
+                      <Shield className="me-1 size-4" aria-hidden="true" /> {t("playground.chatUi.chatUi.policies")}
                       <Tooltip>
                         <TooltipTrigger aria-label={t("playground.chatUi.chatUi.aboutPolicies")}>
                           <Info className="size-3.5 text-muted-foreground" />
@@ -1859,10 +1859,10 @@ const ChatUI: React.FC<ChatUIProps> = ({
                       (endpointType === EndpointType.RESPONSES || endpointType === EndpointType.CHAT) &&
                       chatHistory.length > 0 &&
                       chatHistory[chatHistory.length - 1].role === "user" && (
-                        <div className="mb-4 text-left">
-                          <div className="inline-block max-w-[80%] rounded-lg border border-border bg-card p-3.5 px-4 text-left text-card-foreground shadow-xs">
+                        <div className="mb-4 text-start">
+                          <div className="inline-block max-w-[80%] rounded-lg border border-border bg-card p-3.5 px-4 text-start text-card-foreground shadow-xs">
                             <div className="mb-1.5 flex items-center gap-2">
-                              <div className="mr-1 flex h-6 w-6 items-center justify-center rounded-full bg-muted">
+                              <div className="me-1 flex h-6 w-6 items-center justify-center rounded-full bg-muted">
                                 <Bot className="size-3 text-muted-foreground" aria-hidden="true" />
                               </div>
                               <strong className="text-sm capitalize">{messageRoleLabels.assistant}</strong>
@@ -1888,7 +1888,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
                       variant="outline"
                       size="icon"
                       aria-label={t("playground.chatUi.chatUi.jumpToBottom")}
-                      className="absolute bottom-3 right-3 rounded-full shadow-sm"
+                      className="absolute bottom-3 end-3 rounded-full shadow-sm"
                       onClick={scrollToLastMessage}
                     >
                       <ArrowDown className="size-4" />
@@ -1946,7 +1946,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
                                 type="button"
                                 variant="outline"
                                 size="icon-xs"
-                                className="absolute top-1 right-1 bg-card text-destructive hover:bg-destructive/10"
+                                className="absolute top-1 end-1 bg-card text-destructive hover:bg-destructive/10"
                                 aria-label={t("playground.chatUi.chatUi.removeFile", { name: file.name })}
                                 onClick={() => handleRemoveImage(index)}
                               >

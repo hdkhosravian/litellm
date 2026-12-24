@@ -310,7 +310,7 @@ function CodeTab({ code }: { code: (sdk: CodeSdk) => string }) {
             {productNames.azureSdk}
           </ToggleGroupItem>
         </ToggleGroup>
-        <span className="ml-auto">
+        <span className="ms-auto">
           <CopyIconButton value={snippet} label={t("playground.chat.inspector.code.copyLabel")} />
         </span>
       </div>
