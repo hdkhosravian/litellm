@@ -249,7 +249,7 @@ export const getPassThroughEndpointsTableColumns = (
   },
   {
     id: "actions",
-    meta: { className: "text-right", headerClassName: "text-right" },
+    meta: { className: "text-end", headerClassName: "text-end" },
     header: () => (
       <span className="sr-only">{t("passThroughSettings.passThroughEndpointsTableColumns.columns.actions")}</span>
     ),

@@ -99,7 +99,7 @@ export const getRoutingGroupsTableColumns = (
   },
   {
     id: "actions",
-    meta: { className: "text-right", headerClassName: "text-right" },
+    meta: { className: "text-end", headerClassName: "text-end" },
     header: () => <span className="sr-only">{t("routingGroups.table.columns.actions")}</span>,
     size: 64,
     enableSorting: false,

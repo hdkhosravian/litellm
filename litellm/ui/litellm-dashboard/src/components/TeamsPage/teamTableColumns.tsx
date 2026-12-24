@@ -322,7 +322,7 @@ export const getTeamTableColumns = ({
     },
     {
       id: "actions",
-      meta: { className: "text-right", headerClassName: "text-right" },
+      meta: { className: "text-end", headerClassName: "text-end" },
       header: () => <span className="sr-only">{t("teams.table.columns.actions")}</span>,
       size: 60,
       enableSorting: false,

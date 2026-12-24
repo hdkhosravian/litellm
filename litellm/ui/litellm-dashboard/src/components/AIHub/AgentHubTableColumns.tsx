@@ -230,7 +230,7 @@ export const getAgentHubTableColumns = ({ onAgentClick }: AgentHubTableColumnsDe
   },
   {
     id: "actions",
-    meta: { className: "text-right", headerClassName: "text-right" },
+    meta: { className: "text-end", headerClassName: "text-end" },
     header: () => <span className="sr-only">{i18n.t("aiHub.agentHubColumns.actions")}</span>,
     size: 64,
     enableSorting: false,

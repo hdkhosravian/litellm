@@ -473,8 +473,8 @@ export const getHealthChecksTableColumns = (
     id: "actions",
     meta: {
       title: t("modelDashboard.healthChecksTableColumns.columns.actions"),
-      className: "text-right",
-      headerClassName: "text-right",
+      className: "text-end",
+      headerClassName: "text-end",
     },
     header: () => <span className="sr-only">{t("modelDashboard.healthChecksTableColumns.columns.actions")}</span>,
     size: 80,
