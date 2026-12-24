@@ -126,24 +126,24 @@ export default function CustomerDetail({ customerId, onBack }: { customerId: str
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-4">{t("customerPortal.detail.columns.key")}</TableHead>
-                <TableHead className="text-right">{t("customerPortal.detail.columns.requests")}</TableHead>
-                <TableHead className="text-right">{t("customerPortal.detail.columns.tokens")}</TableHead>
-                <TableHead className="pr-4 text-right">{t("customerPortal.detail.columns.spend")}</TableHead>
+                <TableHead className="ps-4">{t("customerPortal.detail.columns.key")}</TableHead>
+                <TableHead className="text-end">{t("customerPortal.detail.columns.requests")}</TableHead>
+                <TableHead className="text-end">{t("customerPortal.detail.columns.tokens")}</TableHead>
+                <TableHead className="pe-4 text-end">{t("customerPortal.detail.columns.spend")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {keys.map((k) => (
                 <TableRow key={k.hash}>
-                  <TableCell className="pl-4">
+                  <TableCell className="ps-4">
                     <p className="font-medium">{k.alias ?? t("customerPortal.detail.unnamedKey")}</p>
                     <p className="font-mono text-[11px] text-muted-foreground">{k.hash.slice(0, 12)}</p>
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">{t("format.number", { val: k.requests })}</TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-end tabular-nums">{t("format.number", { val: k.requests })}</TableCell>
+                  <TableCell className="text-end tabular-nums">
                     {t("format.number", { val: k.inputTokens + k.outputTokens })}
                   </TableCell>
-                  <TableCell className="pr-4 text-right tabular-nums">{t("format.usd", { val: k.spend })}</TableCell>
+                  <TableCell className="pe-4 text-end tabular-nums">{t("format.usd", { val: k.spend })}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -47,7 +47,7 @@ export default function CustomerBudgetWindows({
         type="button"
         variant={compact ? "ghost" : "outline"}
         size={compact ? "icon-sm" : "icon"}
-        className={compact ? "mr-0.5 size-6 text-muted-foreground" : "text-muted-foreground"}
+        className={compact ? "me-0.5 size-6 text-muted-foreground" : "text-muted-foreground"}
         disabled={disabled}
         aria-label={t("apps.removeWindow")}
         onClick={() => onChange(windows.filter((_, i) => i !== index))}

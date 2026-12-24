@@ -112,7 +112,7 @@ export default function CustomerBudgetGroupsTable({
                 aria-label={groupName(group, index)}
                 className="hover:bg-transparent [&>td]:align-top"
               >
-                <TableCell className="pl-3">
+                <TableCell className="ps-3">
                   <Input
                     aria-label={t("customerPortal.createDialog.groupNameLabel", { index: index + 1 })}
                     disabled={disabled}

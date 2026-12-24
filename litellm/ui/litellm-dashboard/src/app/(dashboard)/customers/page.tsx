@@ -131,7 +131,7 @@ function CustomerOrganizations() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
-            <Button className="ml-auto" onClick={() => setCreateOpen(true)}>
+            <Button className="ms-auto" onClick={() => setCreateOpen(true)}>
               <Plus className="size-4" /> {t("customerPortal.list.create")}
             </Button>
           </div>

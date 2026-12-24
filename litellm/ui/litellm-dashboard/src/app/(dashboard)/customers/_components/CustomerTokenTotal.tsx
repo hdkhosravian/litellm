@@ -29,7 +29,7 @@ export default function CustomerTokenTotal({ usage }: { usage: CustomerUsageTota
         delay={200}
         aria-label={t("customerPortal.tokenUsage.viewTokenBreakdown", { total })}
         aria-description={percentCached}
-        className="rounded-sm text-right focus-visible:ring-2 focus-visible:ring-ring"
+        className="rounded-sm text-end focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="underline decoration-muted-foreground/60 decoration-dotted underline-offset-4">
           {t("format.number", { val: usage.tokens, notation: "compact", maximumFractionDigits: 2 })}
@@ -41,13 +41,13 @@ export default function CustomerTokenTotal({ usage }: { usage: CustomerUsageTota
         <dl className="space-y-1 tabular-nums">
           {TOKEN_BREAKDOWN.map(({ id, label, nested }) => (
             <div key={id} className="flex justify-between gap-3">
-              <dt className={cn("text-muted-foreground", nested && "pl-3")}>{t(label)}</dt>
+              <dt className={cn("text-muted-foreground", nested && "ps-3")}>{t(label)}</dt>
               <dd>{t("format.number", { val: usage[id] })}</dd>
             </div>
           ))}
           <div className="mt-2 flex justify-between gap-3 border-t border-border pt-2">
             <dt className="text-muted-foreground">{t("customerPortal.tokenUsage.cacheCost")}</dt>
-            <dd className="text-right">
+            <dd className="text-end">
               <CustomerCacheCost usage={usage} />
             </dd>
           </div>

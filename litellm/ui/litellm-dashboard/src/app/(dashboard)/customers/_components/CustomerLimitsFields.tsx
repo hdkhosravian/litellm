@@ -20,7 +20,7 @@ function LimitOptionContent({ label, summary }: { label: string; summary: string
   return (
     <span className="flex min-w-0 flex-1 flex-col items-start gap-1 whitespace-normal sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <span className="font-medium">{label}</span>
-      <span className="text-sm text-muted-foreground sm:text-right">{summary}</span>
+      <span className="text-sm text-muted-foreground sm:text-end">{summary}</span>
     </span>
   );
 }

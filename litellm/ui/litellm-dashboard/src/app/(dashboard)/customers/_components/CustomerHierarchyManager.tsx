@@ -193,13 +193,13 @@ function HierarchyChildRows(props: ScopeProps & { childLabel: string; showTeam: 
       <Table aria-label={childLabel}>
         <TableHeader>
           <TableRow>
-            <TableHead className="pl-0">{t("customerPortal.hierarchy.name")}</TableHead>
+            <TableHead className="ps-0">{t("customerPortal.hierarchy.name")}</TableHead>
             {showTeam && <TableHead>{t("customerPortal.hierarchy.team")}</TableHead>}
             {childTab === "members" && <TableHead>{t("customerPortal.budgetEditor.group")}</TableHead>}
             <CustomerSpendHeaders>
               <CustomerBudgetSortHeader sort={hierarchy.budgetSort} onSort={hierarchy.toggleBudgetSort} />
             </CustomerSpendHeaders>
-            <TableHead className="pr-0">
+            <TableHead className="pe-0">
               <span className="sr-only">{t("customerPortal.hierarchy.settings")}</span>
             </TableHead>
           </TableRow>
@@ -219,7 +219,7 @@ function HierarchyChildRows(props: ScopeProps & { childLabel: string; showTeam: 
                 router.push(customerHierarchyHref("usage", row.usageScope));
               }}
             >
-              <TableCell className="py-4 pl-0">
+              <TableCell className="py-4 ps-0">
                 <CustomerSpendIdentity entity={row.entity} href={customerHierarchyHref("usage", row.usageScope)} />
               </TableCell>
               {showTeam && (
@@ -256,7 +256,7 @@ function HierarchyChildRows(props: ScopeProps & { childLabel: string; showTeam: 
                   <TableCell colSpan={4} />
                 </>
               )}
-              <TableCell className="pr-0 text-right">
+              <TableCell className="pe-0 text-end">
                 <div className="flex justify-end gap-2">
                   {row.member ? (
                     <DropdownMenu>
@@ -356,7 +356,7 @@ function HierarchyChildTable(props: ScopeProps) {
             onSearch={hierarchy.setMemberSearch}
           />
         )}
-        <div className="ml-auto">
+        <div className="ms-auto">
           <HierarchyCreateAction hierarchy={hierarchy} selected={props.selected} scope={props.scope} />
         </div>
       </div>

@@ -69,9 +69,9 @@ export default function CustomerMemberSpend({
           {t(data.member ? "customerPortal.analytics.memberSpend" : "customerPortal.analytics.topMembers")}
         </h2>
         <div className="relative w-full sm:w-56">
-          <Search aria-hidden="true" className="absolute top-2.5 left-3 size-3.5 text-muted-foreground" />
+          <Search aria-hidden="true" className="absolute top-2.5 start-3 size-3.5 text-muted-foreground" />
           <Input
-            className="h-8 pl-9 text-xs"
+            className="h-8 ps-9 text-xs"
             value={search}
             onChange={(event) => void setTable({ memberSearch: event.target.value, memberPage: null })}
             aria-label={t("customerPortal.analytics.searchMembers")}
@@ -99,7 +99,7 @@ export default function CustomerMemberSpend({
                   }
                 />
               </CustomerSpendHeaders>
-              <TableHead className="px-4 text-right">{t("apps.actions")}</TableHead>
+              <TableHead className="px-4 text-end">{t("apps.actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -118,7 +118,7 @@ export default function CustomerMemberSpend({
                   usageLayout
                   tokenContent={<CustomerTokenTotal usage={tokenTotals.get(member.id) ?? EMPTY_CUSTOMER_USAGE} />}
                 />
-                <TableCell className="px-4 text-right">
+                <TableCell className="px-4 text-end">
                   <Button
                     variant="ghost"
                     size="xs"

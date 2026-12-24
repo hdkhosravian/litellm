@@ -55,7 +55,7 @@ export default function CustomerBudgetPeriodSelect({
     <>
       {customPeriod && (
         <>
-          <span className="pl-1.5 text-muted-foreground" aria-hidden="true">
+          <span className="ps-1.5 text-muted-foreground" aria-hidden="true">
             /
           </span>
           <Input
@@ -66,7 +66,7 @@ export default function CustomerBudgetPeriodSelect({
             value={value}
             disabled={disabled}
             placeholder={t("customerPortal.budgetEditor.customPeriodPlaceholder")}
-            className={`${compact ? "w-12 px-1.5 text-xs md:text-xs" : "w-20"} shrink-0 rounded-none border-0 shadow-none`}
+            className={`${compact ? "w-12 px-1.5 text-xs md:text-xs" : "w-20"} shrink-0 font-mono rounded-none border-0 shadow-none`}
             onChange={(event) => {
               setCustom(true);
               onChange(event.target.value);
@@ -78,7 +78,7 @@ export default function CustomerBudgetPeriodSelect({
         <SelectTrigger
           aria-label={t("customerPortal.hierarchy.budgetDuration")}
           size={compact ? "sm" : "default"}
-          className={`h-full shrink-0 rounded-l-none border-0 shadow-none ${compact ? "px-1.5 text-xs text-muted-foreground" : "border-l bg-muted/30 px-3"} ${compact && !customPeriod ? "[&>svg]:hidden" : ""}`}
+          className={`h-full shrink-0 rounded-s-none border-0 shadow-none ${compact ? "px-1.5 text-xs text-muted-foreground" : "border-s bg-muted/30 px-3"} ${compact && !customPeriod ? "[&>svg]:hidden" : ""}`}
         >
           <SelectValue className={customPeriod ? "sr-only" : undefined}>
             {t((compact && compactPeriodLabels[period]) || periodLabels[period])}

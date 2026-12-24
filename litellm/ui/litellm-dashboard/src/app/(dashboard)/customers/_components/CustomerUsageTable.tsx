@@ -56,7 +56,7 @@ export function CustomerUsageTableHeaders({
     const className = cn(
       "px-4",
       id === "spend" && "w-[30%] min-w-80",
-      rightAligned && "text-right",
+      rightAligned && "text-end",
       id === "tokens" && defaultDescending === undefined && "whitespace-normal",
     );
     return defaultDescending === undefined ? (
@@ -71,7 +71,7 @@ export function CustomerUsageTableHeaders({
         onSort={onSort}
         defaultDescending={defaultDescending}
         className={className}
-        buttonClassName={id === "share" ? "h-auto min-h-8 py-1 text-left whitespace-normal" : undefined}
+        buttonClassName={id === "share" ? "h-auto min-h-8 py-1 text-start whitespace-normal" : undefined}
       >
         {t(label)}
       </SortableTableHead>

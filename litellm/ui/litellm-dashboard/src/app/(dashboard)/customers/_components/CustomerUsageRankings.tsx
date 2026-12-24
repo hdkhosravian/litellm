@@ -61,11 +61,11 @@ export default function CustomerUsageRankings({
     <section className="min-w-0" aria-label={t("customerPortal.analytics.breakdown")}>
       <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-3">
         <div className="relative mb-2 w-full sm:w-52">
-          <Search aria-hidden="true" className="absolute top-2.5 left-3 size-3.5 text-muted-foreground" />
+          <Search aria-hidden="true" className="absolute top-2.5 start-3 size-3.5 text-muted-foreground" />
           <Input
             aria-label={t("customerPortal.analytics.search")}
             placeholder={t("customerPortal.analytics.search")}
-            className="h-8 pl-9 text-xs"
+            className="h-8 ps-9 text-xs"
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
           />
@@ -75,16 +75,16 @@ export default function CustomerUsageRankings({
         <Table aria-label={t(DIMENSION_LABELS[dimension])}>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-10 pl-0">{t("customerPortal.analytics.rank")}</TableHead>
+              <TableHead className="w-10 ps-0">{t("customerPortal.analytics.rank")}</TableHead>
               <TableHead>{t(DIMENSION_LABELS[dimension])}</TableHead>
-              <TableHead className="min-w-28 text-right">{t("customerPortal.analytics.share")}</TableHead>
-              <TableHead className="text-right" aria-sort={metric === "spend" ? "descending" : undefined}>
+              <TableHead className="min-w-28 text-end">{t("customerPortal.analytics.share")}</TableHead>
+              <TableHead className="text-end" aria-sort={metric === "spend" ? "descending" : undefined}>
                 {t("customerPortal.analytics.spend")}
               </TableHead>
-              <TableHead className="text-right" aria-sort={metric === "tokens" ? "descending" : undefined}>
+              <TableHead className="text-end" aria-sort={metric === "tokens" ? "descending" : undefined}>
                 {t("customerPortal.analytics.tokens")}
               </TableHead>
-              <TableHead className="pr-0 text-right" aria-sort={metric === "requests" ? "descending" : undefined}>
+              <TableHead className="pe-0 text-end" aria-sort={metric === "requests" ? "descending" : undefined}>
                 {t("customerPortal.analytics.requests")}
               </TableHead>
             </TableRow>
@@ -92,16 +92,16 @@ export default function CustomerUsageRankings({
           <TableBody>
             {filtered.slice(start, start + PAGE_SIZE).map((row, index) => (
               <TableRow key={row.id}>
-                <TableCell className="pl-0 text-xs tabular-nums text-muted-foreground">{start + index + 1}</TableCell>
+                <TableCell className="ps-0 text-xs tabular-nums text-muted-foreground">{start + index + 1}</TableCell>
                 <TableCell className="max-w-72 py-4">
                   {canDrillDown && row.id ? (
                     <button
                       type="button"
                       onClick={() => onDrillDown?.("teams", row.id)}
-                      className="flex max-w-full items-center gap-2 text-left font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+                      className="flex max-w-full items-center gap-2 text-start font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
                     >
                       <span className="truncate">{row.label}</span>
-                      <ChevronRight aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />
+                      <ChevronRight aria-hidden="true" className="rtl:-scale-x-100 size-3.5 shrink-0 text-muted-foreground" />
                     </button>
                   ) : (
                     <span className="flex min-w-0 items-center gap-3" title={row.label}>
@@ -119,7 +119,7 @@ export default function CustomerUsageRankings({
                     </span>
                   )}
                 </TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   <div className="flex items-center justify-end gap-3">
                     <div
                       aria-hidden="true"
@@ -133,23 +133,23 @@ export default function CustomerUsageRankings({
                         }}
                       />
                     </div>
-                    <span className="w-12 text-xs tabular-nums">
+                    <span className="w-12 text-xs tabular-nums" dir="ltr">
                       {t("format.number", { val: row.share * 100, maximumFractionDigits: 1 })}%
                     </span>
                   </div>
                 </TableCell>
-                <TableCell className={cn("text-right tabular-nums", metric !== "spend" && "text-muted-foreground")}>
-                  {formatUsd(row.spend)}
+                <TableCell className={cn("text-end tabular-nums", metric !== "spend" && "text-muted-foreground")}>
+                  <bdi dir="ltr">{formatUsd(row.spend)}</bdi>
                 </TableCell>
                 <TableCell
                   title={row.tokens.toLocaleString()}
-                  className={cn("text-right tabular-nums", metric !== "tokens" && "text-muted-foreground")}
+                  className={cn("text-end tabular-nums", metric !== "tokens" && "text-muted-foreground")}
                 >
                   {formatCompact(row.tokens)}
                 </TableCell>
                 <TableCell
                   title={row.requests.toLocaleString()}
-                  className={cn("pr-0 text-right tabular-nums", metric !== "requests" && "text-muted-foreground")}
+                  className={cn("pe-0 text-end tabular-nums", metric !== "requests" && "text-muted-foreground")}
                 >
                   {formatCompact(row.requests)}
                 </TableCell>

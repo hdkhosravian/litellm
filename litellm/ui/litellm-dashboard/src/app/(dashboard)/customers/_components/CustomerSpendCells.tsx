@@ -57,7 +57,7 @@ export function CustomerSpendIdentity({
           href={href}
           title={member.label}
           className={cn(
-            "block max-w-52 truncate text-left font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-ring",
+            "block max-w-52 truncate text-start font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-ring",
             nameClassName,
           )}
           onClick={onClick}
@@ -96,12 +96,12 @@ export function CustomerSpendHeaders({
       </TableHead>
       {children}
       {showYearly && (
-        <TableHead className={cn("text-right", usageLayout && "px-4")}>
+        <TableHead className={cn("text-end", usageLayout && "px-4")}>
           {t("customerPortal.analytics.yearlySpend")}
         </TableHead>
       )}
       <CustomerSpendMetricsHeaders usageLayout={usageLayout} shareLabel={shareLabel} />
-      <TableHead className={cn("text-right", usageLayout && "px-4")}>{t("customerPortal.analytics.status")}</TableHead>
+      <TableHead className={cn("text-end", usageLayout && "px-4")}>{t("customerPortal.analytics.status")}</TableHead>
     </>
   );
 }
@@ -151,7 +151,7 @@ export function CustomerSpendCells({
 
   return (
     <>
-      <TableCell className={cn("pr-4", usageLayout && "px-4")}>
+      <TableCell className={cn("pe-4", usageLayout && "px-4")}>
         <div className={cn("space-y-3", spendClassName)}>
           <SelectedPeriodSpend spend={selectedSpend} hasMonthlyBudget={monthlyBudgets.length > 0} />
           {monthlyBudgets.map((budget) => (
@@ -188,7 +188,7 @@ export function CustomerSpendCells({
         <CustomerBudgetLimitCell entity={member} />
       )}
       {showYearly && (
-        <TableCell className={cn("text-right tabular-nums", usageLayout && "px-4")}>
+        <TableCell className={cn("text-end tabular-nums", usageLayout && "px-4")}>
           <div className="space-y-2">
             {yearlyBudgets.map((budget) => (
               <CustomerBudgetWindow
@@ -219,7 +219,7 @@ export function CustomerSpendCells({
         shareLabel={shareLabel}
         tokenContent={tokenContent ?? (tokens === null ? "—" : formatCompact(tokens))}
       />
-      <TableCell className={cn("text-right", usageLayout && "px-4")}>
+      <TableCell className={cn("text-end", usageLayout && "px-4")}>
         <span
           className={cn(
             "inline-flex rounded-full bg-muted px-2 py-0.5 text-xs",
@@ -257,10 +257,10 @@ export function CustomerSpendMetricsHeaders({
   const { t } = useTranslation();
   return (
     <>
-      <TableHead className={cn("min-w-36 whitespace-normal text-right", usageLayout && "px-4 text-left")}>
+      <TableHead className={cn("min-w-36 whitespace-normal text-end", usageLayout && "px-4 text-start")}>
         {shareLabel ?? t("customerPortal.analytics.customerSpendShare")}
       </TableHead>
-      <TableHead className={cn("text-right", usageLayout && "px-4")}>{t("customerPortal.analytics.tokens")}</TableHead>
+      <TableHead className={cn("text-end", usageLayout && "px-4")}>{t("customerPortal.analytics.tokens")}</TableHead>
     </>
   );
 }
@@ -290,7 +290,7 @@ export function CustomerSpendMetricsCells({
       >
         {shareContent}
       </CustomerSpendShare>
-      <TableCell className={cn("text-right tabular-nums", usageLayout && "px-4")}>{tokenContent}</TableCell>
+      <TableCell className={cn("text-end tabular-nums", usageLayout && "px-4")}>{tokenContent}</TableCell>
     </>
   );
 }
@@ -331,8 +331,8 @@ function CustomerSpendShare({
               aria-valuetext={shareLabel}
               title={shareLabel}
               className={cn(
-                "ml-auto h-2.5 w-24 overflow-hidden rounded-full bg-muted",
-                usageLayout && "ml-0 h-2 w-14 shrink-0",
+                "ms-auto h-2.5 w-24 overflow-hidden rounded-full bg-muted",
+                usageLayout && "ms-0 h-2 w-14 shrink-0",
               )}
             >
               <div

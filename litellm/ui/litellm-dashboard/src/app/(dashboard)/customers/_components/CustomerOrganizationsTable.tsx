@@ -94,7 +94,7 @@ export default function CustomerOrganizationsTable({
                 showYearly={false}
                 spendClassName="max-w-lg"
               />
-              <TableCell className="px-4 text-right">
+              <TableCell className="px-4 text-end">
                 <CustomerUsageEditButton
                   type="button"
                   disabled={!canManage}
