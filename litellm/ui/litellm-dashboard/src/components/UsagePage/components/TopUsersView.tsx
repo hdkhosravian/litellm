@@ -75,8 +75,8 @@ const TopUsersView: React.FC<TopUsersViewProps> = ({ fetchUserPage, compact = fa
     <ul>
       <li aria-hidden="true" className={`${rowGrid} border-b pb-1.5 text-xs font-medium text-muted-foreground`}>
         <span>{t("usage.topUsers.columns.user")}</span>
-        <span className="text-right">{t("usage.topUsers.columns.spend")}</span>
-        {!compact && <span className="text-right">{t("usage.topUsers.columns.requests")}</span>}
+        <span className="text-end">{t("usage.topUsers.columns.spend")}</span>
+        {!compact && <span className="text-end">{t("usage.topUsers.columns.requests")}</span>}
       </li>
       {current.rows.map((row) => {
         const secondary = userSecondaryLabel(row);
@@ -95,7 +95,7 @@ const TopUsersView: React.FC<TopUsersViewProps> = ({ fetchUserPage, compact = fa
                 />
               </div>
             </div>
-            <span className="text-right text-sm tabular-nums text-foreground">
+            <span className="text-end text-sm tabular-nums text-foreground">
               {formatUserSpend(row.spend)}
               {compact && (
                 <span className="block text-xs text-muted-foreground">
@@ -107,7 +107,7 @@ const TopUsersView: React.FC<TopUsersViewProps> = ({ fetchUserPage, compact = fa
               )}
             </span>
             {!compact && (
-              <span className="text-right text-sm tabular-nums text-muted-foreground">
+              <span className="text-end text-sm tabular-nums text-muted-foreground">
                 {row.api_requests.toLocaleString()}
               </span>
             )}

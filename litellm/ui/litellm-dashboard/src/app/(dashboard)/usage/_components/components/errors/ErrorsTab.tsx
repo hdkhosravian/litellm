@@ -299,8 +299,8 @@ export default function ErrorsTab({ activity, loading, failed, userScoped = fals
               <TableHeader>
                 <TableRow>
                   <TableHead>{t(ERROR_ENTITY_LABEL[kind].singular)}</TableHead>
-                  <TableHead className="text-right">{t("usage.errors.entities.columns.requests")}</TableHead>
-                  <TableHead className="text-right">{t("usage.errors.entities.columns.failed")}</TableHead>
+                  <TableHead className="text-end">{t("usage.errors.entities.columns.requests")}</TableHead>
+                  <TableHead className="text-end">{t("usage.errors.entities.columns.failed")}</TableHead>
                   <TableHead>{t("usage.errors.entities.columns.errorRate")}</TableHead>
                   <TableHead>{t("usage.errors.entities.columns.topStatus")}</TableHead>
                 </TableRow>
@@ -318,8 +318,8 @@ export default function ErrorsTab({ activity, loading, failed, userScoped = fals
                         </span>
                       )}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">{count(row.requests)}</TableCell>
-                    <TableCell className="text-right tabular-nums text-destructive">{count(row.failed)}</TableCell>
+                    <TableCell className="text-end tabular-nums">{count(row.requests)}</TableCell>
+                    <TableCell className="text-end tabular-nums text-destructive">{count(row.failed)}</TableCell>
                     <TableCell>
                       <RateBar rate={row.rate} />
                     </TableCell>

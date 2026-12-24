@@ -279,10 +279,10 @@ export function ModelDiagnosticDialog({
                       <TableHeader>
                         <TableRow>
                           <TableHead>{t("usage.pageView.promptCaching.columnKeyAlias")}</TableHead>
-                          <TableHead className="text-right">
+                          <TableHead className="text-end">
                             {t("usage.pageView.promptCaching.columnHitRate")}
                           </TableHead>
-                          <TableHead className="text-right">
+                          <TableHead className="text-end">
                             {t("usage.pageView.promptCaching.columnUncached")}
                           </TableHead>
                         </TableRow>
@@ -293,13 +293,13 @@ export function ModelDiagnosticDialog({
                             <TableCell className="font-mono text-xs">{k.keyAlias}</TableCell>
                             <TableCell
                               className={cn(
-                                "text-right text-xs font-medium tabular-nums",
+                                "text-end text-xs font-medium tabular-nums",
                                 k.hitRate < thresholdPct ? "text-destructive" : "text-foreground",
                               )}
                             >
                               {`${k.hitRate.toFixed(1)}%`}
                             </TableCell>
-                            <TableCell className="text-right text-xs tabular-nums">
+                            <TableCell className="text-end text-xs tabular-nums">
                               {formatCompact(k.uncachedTokens)}
                             </TableCell>
                           </TableRow>

@@ -97,7 +97,7 @@ export function ModelMark({ model, color }: { model: string; color: string }) {
       )}
       <span
         aria-hidden="true"
-        className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full ring-2 ring-card"
+        className="absolute -end-0.5 -bottom-0.5 size-2 rounded-full ring-2 ring-card"
         style={{ backgroundColor: color }}
       />
     </span>
@@ -180,7 +180,7 @@ export function Leaderboard({
                   )}
                 </span>
               </span>
-              <span className="text-right">
+              <span className="text-end">
                 <span className="block text-sm tabular-nums text-foreground">{row.share.toFixed(1)}%</span>
                 {!dense && (
                   <span className="block text-xs tabular-nums text-muted-foreground">

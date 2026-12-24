@@ -197,14 +197,14 @@ function ProviderRows({
           const difference = day.provider_spend - day.captured_spend;
           return (
             <TableRow key={day.date} className={cn(pending && "text-muted-foreground")}>
-              <TableCell className="pl-10">
+              <TableCell className="ps-10">
                 {day.date}
-                {pending && <span className="ml-2 text-xs italic">{t("spendCaptureRate.table.notFinal")}</span>}
+                {pending && <span className="ms-2 text-xs italic">{t("spendCaptureRate.table.notFinal")}</span>}
               </TableCell>
               <TableCell className={NUMERIC_CELL_CLASS}>{formatUsd(day.captured_spend)}</TableCell>
               <TableCell className={NUMERIC_CELL_CLASS}>{formatUsd(day.provider_spend)}</TableCell>
               {pending ? (
-                <TableCell colSpan={3} className="text-right italic">
+                <TableCell colSpan={3} className="text-end italic">
                   {t("spendCaptureRate.table.pending")}
                 </TableCell>
               ) : (

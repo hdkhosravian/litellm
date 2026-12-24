@@ -42,12 +42,12 @@ export default function TopTeams({
               <button
                 type="button"
                 onClick={() => onOpen(team.id)}
-                className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-md py-3 text-left hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-ring"
+                className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-md py-3 text-start hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <span className="min-w-0 truncate text-sm" title={team.label}>
                   {team.label}
                 </span>
-                <span className="text-right text-sm tabular-nums">
+                <span className="text-end text-sm tabular-nums">
                   {t("format.usd", { val: team.spend })}
                   <span className="block text-xs text-muted-foreground">
                     {t("usage.overview.requestCount", {

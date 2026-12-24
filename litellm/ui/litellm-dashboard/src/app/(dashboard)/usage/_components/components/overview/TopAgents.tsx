@@ -68,7 +68,7 @@ export function AgentMark({ agent }: { agent: Pick<AgentRow, "id" | "label" | "l
     <span className="relative inline-flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-background">
       <AgentGlyph agent={agent} />
       {Surface && (
-        <span className="absolute top-0 right-0 rounded-bl border-b border-l bg-background p-0.5 text-foreground">
+        <span className="absolute top-0 end-0 rounded-es border-b border-s bg-background p-0.5 text-foreground">
           <Surface aria-hidden="true" className="size-2.5" />
         </span>
       )}
@@ -100,7 +100,7 @@ function AgentItem({
         {color && (
           <span
             aria-hidden="true"
-            className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-card"
+            className="absolute -end-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-card"
             style={{ backgroundColor: color }}
           />
         )}
@@ -116,7 +116,7 @@ function AgentItem({
           <span className="block truncate text-xs text-muted-foreground">{term(agent.description)}</span>
         )}
       </span>
-      <span className="text-right">
+      <span className="text-end">
         <span className="block text-sm tabular-nums text-foreground">
           {t("usage.topAgents.tokens", { tokens: formatCompact(agent.tokens) })}
         </span>
@@ -127,7 +127,7 @@ function AgentItem({
     </>
   );
   const rowClassName =
-    "group grid w-full grid-cols-[1.5rem_auto_minmax(0,1fr)_auto] items-center gap-3 py-2.5 text-left";
+    "group grid w-full grid-cols-[1.5rem_auto_minmax(0,1fr)_auto] items-center gap-3 py-2.5 text-start";
   return (
     <li>
       {openRow ? (

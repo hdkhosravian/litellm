@@ -316,7 +316,7 @@ const TopKeyView: React.FC<TopKeyViewProps> = ({
             {/* Close button */}
             <button
               onClick={handleClose}
-              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground focus:outline-hidden"
+              className="absolute top-4 end-4 text-muted-foreground hover:text-foreground focus:outline-hidden"
               aria-label={t("usage.topKeys.close")}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

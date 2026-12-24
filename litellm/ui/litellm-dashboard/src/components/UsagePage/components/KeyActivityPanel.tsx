@@ -441,8 +441,8 @@ const KeyActivityPanel: React.FC<KeyActivityPanelProps> = ({
                 />
               </div>
             </div>
-            <span className="text-right text-sm tabular-nums text-foreground">{formatUsd(metrics.total_spend)}</span>
-            <span className="text-right text-sm tabular-nums text-muted-foreground">
+            <span className="text-end text-sm tabular-nums text-foreground">{formatUsd(metrics.total_spend)}</span>
+            <span className="text-end text-sm tabular-nums text-muted-foreground">
               {metrics.total_requests.toLocaleString()}{" "}
               <span className="sr-only">{t("usage.keyActivity.requestsSrOnly")}</span>
             </span>
@@ -563,11 +563,11 @@ const KeyActivityPanel: React.FC<KeyActivityPanelProps> = ({
         {showColumnHeaders && (
           <div
             aria-hidden="true"
-            className={`${KEY_ROW_GRID} border-y bg-muted/40 py-2 pr-4 pl-10 text-xs font-medium text-muted-foreground`}
+            className={`${KEY_ROW_GRID} border-y bg-muted/40 py-2 pe-4 ps-10 text-xs font-medium text-muted-foreground`}
           >
             <span>{t("usage.keyActivity.columns.key")}</span>
-            <span className="text-right">{t("usage.keyActivity.columns.spend")}</span>
-            <span className="text-right">{t("usage.keyActivity.columns.requests")}</span>
+            <span className="text-end">{t("usage.keyActivity.columns.spend")}</span>
+            <span className="text-end">{t("usage.keyActivity.columns.requests")}</span>
           </div>
         )}
         <div className={showColumnHeaders ? undefined : "border-t"}>{noMatches ? emptyFilterBody : listBody}</div>

@@ -119,7 +119,8 @@ export function ModelBarChart({
         <div className="w-[176px] shrink-0 text-[11px] font-medium text-muted-foreground">
           {t("usage.pageView.promptCaching.columnModel")}
         </div>
-        <div ref={trackContainerRef} className="relative h-6 flex-1">
+        {/* Keep the numeric scale aligned with clientX and the left-to-right threshold controls. */}
+        <div ref={trackContainerRef} dir="ltr" className="relative h-6 flex-1">
           {barMetric === BarMetric.HitRate ? (
             <div
               role="slider"
@@ -160,13 +161,13 @@ export function ModelBarChart({
             </div>
           )}
         </div>
-        <div className="w-14 shrink-0 text-right text-[11px] font-medium text-muted-foreground">
+        <div className="w-14 shrink-0 text-end text-[11px] font-medium text-muted-foreground">
           {getMetricColumnLabel()}
         </div>
       </div>
 
       <div className="relative">
-        <div className="pointer-events-none absolute inset-y-0 right-[68px] left-[188px]">
+        <div className="pointer-events-none absolute inset-y-0 end-[68px] start-[188px]">
           {barMetric === BarMetric.HitRate && (
             <>
               <div
@@ -196,7 +197,7 @@ export function ModelBarChart({
                 key={row.model}
                 type="button"
                 onClick={() => onInspect(row.model)}
-                className="group flex w-full items-center gap-3 rounded-lg py-1 text-left transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="group flex w-full items-center gap-3 rounded-lg py-1 text-start transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 <div className="flex w-[176px] shrink-0 items-center gap-2 overflow-hidden">
                   <ProviderLogo
@@ -205,13 +206,14 @@ export function ModelBarChart({
                   />
                   <span
                     className="truncate font-mono text-xs font-medium text-foreground group-hover:text-primary"
+                    dir="ltr"
                     title={row.model}
                   >
                     {row.model}
                   </span>
                 </div>
                 <div className="relative flex h-5 flex-1 items-center">
-                  <div className="h-4 w-full overflow-hidden rounded-md bg-muted/40">
+                  <div dir="ltr" className="h-4 w-full overflow-hidden rounded-md bg-muted/40">
                     <div
                       className="h-full rounded-r-md transition-[width,background-color] duration-150"
                       style={{ width: `${widthPct}%`, backgroundColor: fill }}
@@ -220,7 +222,7 @@ export function ModelBarChart({
                 </div>
                 <div
                   className={cn(
-                    "w-14 shrink-0 text-right text-xs font-semibold tabular-nums",
+                    "w-14 shrink-0 text-end text-xs font-semibold tabular-nums",
                     getMetricTextTone(row, barMetric),
                   )}
                 >

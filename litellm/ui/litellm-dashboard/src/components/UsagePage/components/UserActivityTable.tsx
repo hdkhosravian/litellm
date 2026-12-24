@@ -65,32 +65,32 @@ const UserActivityTable: React.FC<UserActivityTableProps> = ({
         <div className="min-w-[40rem]">
           <div
             aria-hidden="true"
-            className={`${USER_ROW_GRID} border-y bg-muted/40 py-2 pl-10 pr-4 text-xs font-medium text-muted-foreground`}
+            className={`${USER_ROW_GRID} border-y bg-muted/40 py-2 ps-10 pe-4 text-xs font-medium text-muted-foreground`}
           >
             <span>{t("usage.userActivity.columns.user")}</span>
-            <span className="text-right">{t("usage.userActivity.columns.spend")}</span>
-            <span className="text-right">{t("usage.userActivity.columns.requests")}</span>
-            <span className="text-right">{t("usage.userActivity.columns.successful")}</span>
-            <span className="text-right">{t("usage.userActivity.columns.failed")}</span>
-            <span className="text-right">{t("usage.userActivity.columns.totalTokens")}</span>
+            <span className="text-end">{t("usage.userActivity.columns.spend")}</span>
+            <span className="text-end">{t("usage.userActivity.columns.requests")}</span>
+            <span className="text-end">{t("usage.userActivity.columns.successful")}</span>
+            <span className="text-end">{t("usage.userActivity.columns.failed")}</span>
+            <span className="text-end">{t("usage.userActivity.columns.totalTokens")}</span>
           </div>
           <ul>
             {rows.map((row) => (
-              <li key={userRowKey(row)} className={`${USER_ROW_GRID} border-b py-2.5 pl-10 pr-4 last:border-b-0`}>
+              <li key={userRowKey(row)} className={`${USER_ROW_GRID} border-b py-2.5 ps-10 pe-4 last:border-b-0`}>
                 <UserCell row={row} />
-                <span className="text-right text-sm tabular-nums text-foreground">{formatUserSpend(row.spend)}</span>
-                <span className="text-right text-sm tabular-nums text-foreground">
+                <span className="text-end text-sm tabular-nums text-foreground">{formatUserSpend(row.spend)}</span>
+                <span className="text-end text-sm tabular-nums text-foreground">
                   {row.api_requests.toLocaleString()}
                 </span>
-                <span className="text-right text-sm tabular-nums text-foreground">
+                <span className="text-end text-sm tabular-nums text-foreground">
                   {row.successful_requests.toLocaleString()}
                 </span>
                 <span
-                  className={`text-right text-sm tabular-nums ${row.failed_requests > 0 ? "text-destructive" : "text-muted-foreground"}`}
+                  className={`text-end text-sm tabular-nums ${row.failed_requests > 0 ? "text-destructive" : "text-muted-foreground"}`}
                 >
                   {row.failed_requests.toLocaleString()}
                 </span>
-                <span className="text-right text-sm tabular-nums text-muted-foreground">
+                <span className="text-end text-sm tabular-nums text-muted-foreground">
                   {formatCompact(row.total_tokens)}
                 </span>
               </li>

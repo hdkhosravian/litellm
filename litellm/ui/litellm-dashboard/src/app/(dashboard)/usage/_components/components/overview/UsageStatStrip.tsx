@@ -60,7 +60,7 @@ export default function UsageStatStrip({
         type="button"
         aria-pressed={metric === value}
         onClick={() => onMetricChange(value)}
-        className="w-full rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="w-full rounded-md text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {children}
       </button>
@@ -163,18 +163,18 @@ export default function UsageStatStrip({
               <PopoverTrigger className="mt-1 text-xs font-medium text-primary underline-offset-4 hover:underline">
                 {t("usage.statStrip.viewTokenBreakdown")}
               </PopoverTrigger>
-              <PopoverContent side="right" align="start" className="w-80 gap-3">
+              <PopoverContent side="inline-end" align="start" className="w-80 gap-3">
                 <PopoverTitle>{t("usage.statStrip.tokenPopover.title")}</PopoverTitle>
                 <dl className="space-y-2 text-sm tabular-nums">
                   <div className="flex justify-between gap-4">
                     <dt>{t("usage.statStrip.tokenPopover.inputTokens")}</dt>
                     <dd>{t("format.number", { val: totals.inputTokens })}</dd>
                   </div>
-                  <div className="flex justify-between gap-4 pl-3 text-xs text-muted-foreground">
+                  <div className="flex justify-between gap-4 ps-3 text-xs text-muted-foreground">
                     <dt>{t("usage.statStrip.tokenPopover.cacheReads")}</dt>
                     <dd>{t("format.number", { val: totals.cacheReadTokens })}</dd>
                   </div>
-                  <div className="flex justify-between gap-4 pl-3 text-xs text-muted-foreground">
+                  <div className="flex justify-between gap-4 ps-3 text-xs text-muted-foreground">
                     <dt>{t("usage.statStrip.tokenPopover.cacheWrites")}</dt>
                     <dd>{t("format.number", { val: totals.cacheWriteTokens })}</dd>
                   </div>
@@ -279,7 +279,7 @@ function UsageAverages({ totals, loading }: Pick<UsageStatStripProps, "totals" |
     <div className="flex flex-wrap gap-x-6 gap-y-2 border-t bg-muted/20 px-5 py-2.5 text-xs text-muted-foreground">
       <span>
         {t("usage.statStrip.avgCostPerRequest")}{" "}
-        <strong className="ml-1 font-medium text-foreground tabular-nums">
+        <strong className="ms-1 font-medium text-foreground tabular-nums">
           {loading
             ? t("usage.overview.notAvailable")
             : t("format.usd", { val: totals.avgCostPerRequest, ...FOUR_DECIMALS })}
@@ -287,11 +287,11 @@ function UsageAverages({ totals, loading }: Pick<UsageStatStripProps, "totals" |
       </span>
       <span>
         {t("usage.statStrip.avgLatency")}{" "}
-        <strong className="ml-1 font-medium text-foreground tabular-nums">
+        <strong className="ms-1 font-medium text-foreground tabular-nums">
           {loading || totals.avgLatencyMs === null ? t("usage.overview.notAvailable") : latency(totals.avgLatencyMs, t)}
         </strong>
       </span>
-      <span className="lg:ml-auto">{t("usage.overview.metricHint")}</span>
+      <span className="lg:ms-auto">{t("usage.overview.metricHint")}</span>
     </div>
   );
 }

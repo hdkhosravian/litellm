@@ -84,7 +84,7 @@ function HitRateBar({ row }: { row: ModelPromptCachingRow }) {
       <div className="h-1.5 w-14 overflow-hidden rounded-full bg-muted" aria-hidden="true">
         <div className={cn("h-full rounded-full", getHitRateBarColor(row))} style={{ width: `${width}%` }} />
       </div>
-      <span className={cn("w-12 text-right font-medium tabular-nums", getHitRateLabelTone(row))}>
+      <span className={cn("w-12 text-end font-medium tabular-nums", getHitRateLabelTone(row))}>
         {`${row.hitRate.toFixed(1)}%`}
       </span>
     </div>
@@ -108,7 +108,7 @@ function SortableHeader({
 }) {
   const active = sortColumn === column;
   return (
-    <TableHead className={align === "right" ? "text-right" : "text-left"}>
+    <TableHead className={align === "right" ? "text-end" : "text-start"}>
       <button
         type="button"
         onClick={() => onSort(column)}
@@ -398,7 +398,7 @@ export default function PromptCachingTab({
                       <span className="min-w-0 flex-1 truncate text-muted-foreground">
                         {trendChartConfig[String(name)]?.label ?? String(name)}
                       </span>
-                      <span className="ml-3 font-medium tabular-nums text-foreground">
+                      <span className="ms-3 font-medium tabular-nums text-foreground">
                         {`${Number(value ?? 0).toFixed(1)}%`}
                       </span>
                     </div>
@@ -638,7 +638,7 @@ export default function PromptCachingTab({
                   sortDir={sortDir}
                   onSort={handleSort}
                 />
-                <TableHead className="text-right">{t("usage.pageView.promptCaching.columnDetails")}</TableHead>
+                <TableHead className="text-end">{t("usage.pageView.promptCaching.columnDetails")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -688,10 +688,10 @@ export default function PromptCachingTab({
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="text-right whitespace-nowrap">
+                  <TableCell className="text-end whitespace-nowrap">
                     <HitRateBar row={row} />
                   </TableCell>
-                  <TableCell className="text-right text-xs tabular-nums whitespace-nowrap">
+                  <TableCell className="text-end text-xs tabular-nums whitespace-nowrap">
                     {row.deltaPct === null ? (
                       <span className="text-muted-foreground">
                         {row.isNew ? t("usage.pageView.promptCaching.newDays", { days: row.activeDays }) : "—"}
@@ -704,20 +704,20 @@ export default function PromptCachingTab({
                       </span>
                     )}
                   </TableCell>
-                  <TableCell className="text-right text-xs tabular-nums">{formatCompact(row.promptTokens)}</TableCell>
-                  <TableCell className="text-right text-xs tabular-nums">
+                  <TableCell className="text-end text-xs tabular-nums">{formatCompact(row.promptTokens)}</TableCell>
+                  <TableCell className="text-end text-xs tabular-nums">
                     {formatCompact(row.cacheReadTokens)}
                   </TableCell>
-                  <TableCell className="text-right text-xs tabular-nums">
+                  <TableCell className="text-end text-xs tabular-nums">
                     {formatCompact(row.cacheWriteTokens)}
                   </TableCell>
-                  <TableCell className="text-right text-xs tabular-nums">{formatCompact(row.uncachedTokens)}</TableCell>
-                  <TableCell className="text-right text-xs font-medium tabular-nums">
+                  <TableCell className="text-end text-xs tabular-nums">{formatCompact(row.uncachedTokens)}</TableCell>
+                  <TableCell className="text-end text-xs font-medium tabular-nums">
                     <span className={(row.estMissedSavings ?? 0) >= 100 ? "text-amber-600" : "text-muted-foreground"}>
                       {row.estMissedSavings === null ? "—" : formatCompactUsd(row.estMissedSavings)}
                     </span>
                   </TableCell>
-                  <TableCell className="text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                  <TableCell className="text-end whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                     <Button
                       size="sm"
                       variant="outline"

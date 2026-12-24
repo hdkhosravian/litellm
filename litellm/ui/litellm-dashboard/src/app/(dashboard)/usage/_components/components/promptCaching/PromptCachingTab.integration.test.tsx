@@ -301,15 +301,17 @@ describe("PromptCachingTab", () => {
     );
   });
 
-  it("should adjust the alert threshold with the chart's keyboard controls", () => {
+  it.each(["ltr", "rtl"])("keeps the threshold scale increasing to the right in %s", (direction) => {
     const onThresholdChange = vi.fn();
     render(
-      <PromptCachingTab
-        analytics={analytics}
-        loading={false}
-        thresholdPct={20}
-        onThresholdChange={onThresholdChange}
-      />,
+      <div dir={direction}>
+        <PromptCachingTab
+          analytics={analytics}
+          loading={false}
+          thresholdPct={20}
+          onThresholdChange={onThresholdChange}
+        />
+      </div>,
     );
 
     const slider = screen.getByRole("slider", { name: "usage.pageView.promptCaching.dragThresholdAria" });
