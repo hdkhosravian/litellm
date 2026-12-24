@@ -18,7 +18,7 @@ export const Message = ({ className, from, ...props }: MessageProps) => (
   <div
     className={cn(
       "group flex w-full max-w-[95%] flex-col gap-2",
-      from === "user" ? "is-user ml-auto justify-end" : "is-assistant",
+      from === "user" ? "is-user ms-auto justify-end" : "is-assistant",
       className,
     )}
     {...props}
@@ -31,7 +31,7 @@ export const MessageContent = ({ children, className, ...props }: MessageContent
   <div
     className={cn(
       "flex w-fit max-w-full min-w-0 flex-col gap-2 overflow-hidden text-sm",
-      "group-[.is-user]:ml-auto group-[.is-user]:rounded-lg group-[.is-user]:bg-secondary group-[.is-user]:px-4 group-[.is-user]:py-3 group-[.is-user]:text-foreground",
+      "group-[.is-user]:ms-auto group-[.is-user]:rounded-lg group-[.is-user]:bg-secondary group-[.is-user]:px-4 group-[.is-user]:py-3 group-[.is-user]:text-foreground",
       "group-[.is-assistant]:text-foreground",
       className,
     )}
@@ -44,10 +44,10 @@ export const MessageContent = ({ children, className, ...props }: MessageContent
 const disallowedElements = ["pre", "code", "img"];
 
 const markdownComponents: ComponentProps<typeof ReactMarkdown>["components"] = {
-  p: ({ children }) => <p className="whitespace-pre-line">{children}</p>,
-  ul: ({ children }) => <ul className="list-disc space-y-1 pl-5">{children}</ul>,
+  p: ({ children }) => <p dir="auto" className="whitespace-pre-line">{children}</p>,
+  ul: ({ children }) => <ul dir="auto" className="list-disc space-y-1 ps-5">{children}</ul>,
   ol: ({ children, start }) => (
-    <ol className="list-decimal space-y-1 pl-[2.25em]" start={start}>
+    <ol dir="auto" className="list-decimal space-y-1 ps-[2.25em]" start={start}>
       {children}
     </ol>
   ),

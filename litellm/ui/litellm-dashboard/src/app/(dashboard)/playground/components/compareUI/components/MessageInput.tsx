@@ -30,7 +30,7 @@ export function MessageInput({ value, onChange, onSend, disabled, hasAttachment,
   return (
     <div className="flex items-center gap-2">
       <div className="flex items-center flex-1 bg-card border border-border rounded-xl px-3 py-1 min-h-[44px]">
-        {uploadComponent && <div className="shrink-0 mr-2">{uploadComponent}</div>}
+        {uploadComponent && <div className="shrink-0 me-2">{uploadComponent}</div>}
         <Textarea
           dir={USER_TEXT_DIRECTION}
           value={value}

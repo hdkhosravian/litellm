@@ -119,7 +119,7 @@ function MCPEventsPanels({ toolsEvent, mcpCallEvents }: MCPEventsPanelsProps) {
 
                 <div className="relative z-raised mb-3 bg-card last:mb-0">
                   <div className="flex items-center text-[13px] text-muted-foreground">
-                    <span className="mr-1.5 font-bold text-success" aria-hidden="true">
+                    <span className="me-1.5 font-bold text-success" aria-hidden="true">
                       ✓
                     </span>
                     {t("chatUi.mcpEvents.approved")}
@@ -156,18 +156,18 @@ interface MCPEventPanelProps {
 function MCPEventPanel({ title, open, onOpenChange, children }: MCPEventPanelProps) {
   return (
     <Collapsible open={open} onOpenChange={onOpenChange}>
-      <CollapsibleTrigger className="relative flex min-h-5 w-full items-center gap-1 pl-5 text-left text-sm font-normal leading-5 text-muted-foreground hover:text-foreground">
+      <CollapsibleTrigger className="relative flex min-h-5 w-full items-center gap-1 ps-5 text-start text-sm font-normal leading-5 text-muted-foreground hover:text-foreground">
         <ChevronRight
           className={cn(
-            "absolute left-0.5 top-0.5 size-4 text-muted-foreground transition-transform",
-            open && "rotate-90",
+            "absolute start-0.5 top-0.5 size-4 text-muted-foreground transition-transform",
+            open ? "rotate-90" : "rtl:-scale-x-100",
           )}
           aria-hidden="true"
         />
         {title}
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className="pt-1 pl-5">{children}</div>
+        <div className="pt-1 ps-5">{children}</div>
       </CollapsibleContent>
     </Collapsible>
   );

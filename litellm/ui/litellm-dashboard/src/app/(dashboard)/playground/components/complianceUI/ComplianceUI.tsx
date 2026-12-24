@@ -784,7 +784,7 @@ export default function ComplianceUI({
                   <ChevronDown className="w-4 h-4 text-muted-foreground" />
                 </button>
                 {showGuardrailDropdown && (
-                  <div className="absolute z-floating top-full left-0 right-0 mt-1 bg-card border border-border rounded-lg shadow-lg py-1 max-h-52 overflow-y-auto">
+                  <div className="absolute z-floating top-full start-0 end-0 mt-1 bg-card border border-border rounded-lg shadow-lg py-1 max-h-52 overflow-y-auto">
                     {guardrailOptions.length === 0 ? (
                       <div className="px-3 py-2 text-xs text-muted-foreground">
                         {t("playground.compliance.config.noGuardrails")}
@@ -892,13 +892,13 @@ export default function ComplianceUI({
                 </div>
 
                 <div className="relative mb-2.5">
-                  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                  <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                   <input
                     type="text"
                     value={searchPrompt}
                     onChange={(e) => setSearchPrompt(e.target.value)}
                     placeholder={t("playground.compliance.library.searchPlaceholder")}
-                    className="w-full border border-border rounded-lg pl-8 pr-3 py-1.5 text-xs placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-info"
+                    className="w-full border border-border rounded-lg ps-8 pe-3 py-1.5 text-xs placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-info"
                   />
                 </div>
 
@@ -948,6 +948,7 @@ export default function ComplianceUI({
               {showAddPrompt && (
                 <div className="mx-4 mb-2 border border-info/20 bg-info/5 rounded-lg p-3">
                   <textarea
+                    dir="auto"
                     value={newPromptText}
                     onChange={(e) => setNewPromptText(e.target.value)}
                     placeholder={t("playground.compliance.addPrompt.placeholder")}
@@ -1085,14 +1086,14 @@ export default function ComplianceUI({
                         {isExpanded ? (
                           <ChevronDown className="w-4 h-4 text-muted-foreground shrink-0" />
                         ) : (
-                          <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
+                          <ChevronRight className="rtl:-scale-x-100 w-4 h-4 text-muted-foreground shrink-0" />
                         )}
                         <CategoryIcon iconKey={fw.icon} className="w-4 h-4 text-muted-foreground shrink-0" />
                         <div className="flex-1 min-w-0">
                           <span className="text-xs font-semibold text-foreground">
                             {labelFor(FRAMEWORK_LABEL_KEYS, fw.name, t)}
                           </span>
-                          <span className="text-[10px] text-muted-foreground ml-1.5">
+                          <span className="text-[10px] text-muted-foreground ms-1.5">
                             {t("playground.compliance.library.promptCount", { total: fwPromptCount })}
                           </span>
                         </div>
@@ -1134,7 +1135,7 @@ export default function ComplianceUI({
                                   {isCatExpanded ? (
                                     <ChevronDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                                   ) : (
-                                    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                                    <ChevronRight className="rtl:-scale-x-100 w-3.5 h-3.5 text-muted-foreground shrink-0" />
                                   )}
                                   <span className="text-sm shrink-0">
                                     <CategoryIcon
@@ -1158,7 +1159,7 @@ export default function ComplianceUI({
                                 {isCatExpanded && (
                                   <div>
                                     <div className="px-2.5 py-1 flex items-center justify-between">
-                                      <p className="text-[10px] text-muted-foreground leading-relaxed flex-1 mr-2 line-clamp-2">
+                                      <p className="text-[10px] text-muted-foreground leading-relaxed flex-1 me-2 line-clamp-2">
                                         {category.descriptionKey
                                           ? term(t(category.descriptionKey))
                                           : category.description}
@@ -1235,7 +1236,7 @@ export default function ComplianceUI({
                 >
                   <MessageSquare className="w-3.5 h-3.5" /> {t("playground.compliance.tabs.quickTest")}
                   {rightTab === "quick-test" && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-info rounded-t" />
+                    <span className="absolute bottom-0 start-0 end-0 h-0.5 bg-info rounded-t" />
                   )}
                 </button>
                 <button
@@ -1250,7 +1251,7 @@ export default function ComplianceUI({
                     </span>
                   )}
                   {rightTab === "batch-results" && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-info rounded-t" />
+                    <span className="absolute bottom-0 start-0 end-0 h-0.5 bg-info rounded-t" />
                   )}
                 </button>
               </div>
@@ -1308,7 +1309,7 @@ export default function ComplianceUI({
                           className={`text-xs leading-relaxed ${msg.type === "user" ? "text-info-foreground" : msg.result === "blocked" ? "text-destructive" : "text-success"}`}
                         >
                           {msg.type === "system" && (
-                            <span className="inline-flex items-center gap-1 font-semibold mr-1">
+                            <span className="inline-flex items-center gap-1 font-semibold me-1">
                               {msg.result === "blocked" ? (
                                 <X className="w-3 h-3 inline" />
                               ) : (
@@ -1346,6 +1347,7 @@ export default function ComplianceUI({
                 <div className="shrink-0 px-5 pb-4">
                   <div className="border border-border rounded-lg bg-card overflow-hidden focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-info">
                     <textarea
+                      dir="auto"
                       ref={textareaRef}
                       value={quickTestInput}
                       onChange={(e) => setQuickTestInput(e.target.value)}
@@ -1573,7 +1575,7 @@ export default function ComplianceUI({
                                     {isExpanded ? (
                                       <ChevronDown className="w-3.5 h-3.5" />
                                     ) : (
-                                      <ChevronRight className="w-3.5 h-3.5" />
+                                      <ChevronRight className="rtl:-scale-x-100 w-3.5 h-3.5" />
                                     )}
                                   </button>
                                 )}

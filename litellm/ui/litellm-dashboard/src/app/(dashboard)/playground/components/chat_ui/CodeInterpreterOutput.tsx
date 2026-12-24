@@ -173,7 +173,7 @@ const CodeInterpreterOutput: React.FC<CodeInterpreterOutputProps> = ({ code, ann
           {loadingImages[annotation.file_id] ? (
             <div className="flex items-center justify-center bg-muted p-8">
               <Loader2 className="size-4 animate-spin text-muted-foreground" aria-hidden="true" />
-              <span className="ml-2 text-sm text-muted-foreground">
+              <span className="ms-2 text-sm text-muted-foreground">
                 {t("playground.chatUi.codeInterpreterOutput.loadingImage")}
               </span>
             </div>

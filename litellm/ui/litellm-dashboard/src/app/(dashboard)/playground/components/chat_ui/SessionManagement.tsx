@@ -111,7 +111,7 @@ const SessionManagement: React.FC<SessionManagementProps> = ({
                     size="icon-xs"
                     onClick={handleCopySessionId}
                     aria-label={t("playground.chatUi.sessionManagement.copyResponseId")}
-                    className="ml-2 hover:bg-success/15"
+                    className="ms-2 hover:bg-success/15"
                   />
                 }
               >

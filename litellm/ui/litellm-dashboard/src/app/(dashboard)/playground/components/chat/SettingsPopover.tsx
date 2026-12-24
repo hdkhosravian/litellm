@@ -202,7 +202,7 @@ function TemperatureInput({ value, onChange }: { value: number | null; onChange:
       value={draft ?? value?.toString() ?? ""}
       onChange={(event) => edit(event.target.value)}
       onBlur={() => setDraft(null)}
-      className="h-8 w-16 shrink-0 text-right text-xs tabular-nums"
+      className="h-8 w-16 shrink-0 text-end text-xs tabular-nums"
     />
   );
 }

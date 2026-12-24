@@ -70,9 +70,9 @@ export function LiteAdminConversation({ entries, thinking, open, reviewRef, onAn
                   ) : (
                     <article
                       aria-label={t("aria.conversation.yourQuestion")}
-                      className="ml-auto w-fit max-w-[90%] whitespace-pre-wrap break-words rounded-xl bg-muted px-4 py-3 text-sm leading-relaxed"
+                      className="ms-auto w-fit max-w-[90%] whitespace-pre-wrap break-words rounded-xl bg-muted px-4 py-3 text-sm leading-relaxed"
                     >
-                      {entry.message.content}
+                      <bdi>{entry.message.content}</bdi>
                     </article>
                   ))}
                 {entry.kind === "action" && (

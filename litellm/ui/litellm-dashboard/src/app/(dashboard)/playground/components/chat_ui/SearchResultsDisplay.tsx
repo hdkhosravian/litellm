@@ -75,7 +75,7 @@ export function SearchResultsDisplay({ searchResults }: SearchResultsDisplayProp
                           onOpenChange={() => toggleResult(pageIndex, resultIndex)}
                           className="overflow-hidden rounded-md border border-border bg-card"
                         >
-                          <CollapsibleTrigger className="flex w-full items-center justify-between p-2 text-left transition-colors hover:bg-accent">
+                          <CollapsibleTrigger className="flex w-full items-center justify-between p-2 text-start transition-colors hover:bg-accent">
                             <div className="flex items-center gap-2 flex-1 min-w-0">
                               <ChevronRight
                                 className={`size-4 shrink-0 text-muted-foreground transition-transform ${isResultExpanded ? "rotate-90" : ""}`}

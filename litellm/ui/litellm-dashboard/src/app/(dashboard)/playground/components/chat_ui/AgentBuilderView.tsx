@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { Textarea } from "@/components/ui/textarea";
 import { UiLoadingSpinner } from "@/components/ui/ui-loading-spinner";
 import { MultiSelect } from "@/components/shared/MultiSelect";
@@ -539,7 +540,7 @@ export default function AgentBuilderView({
                   onClick={handleAddAgent}
                   className="mb-1 w-full rounded-md border border-dashed border-border px-3 py-2 text-start text-sm text-muted-foreground hover:border-info hover:bg-info/10 hover:text-foreground"
                 >
-                  <Plus className="mr-1 inline size-4" /> {t("playground.chatUi.agentBuilderView.newAgent")}
+                  <Plus className="me-1 inline size-4" /> {t("playground.chatUi.agentBuilderView.newAgent")}
                 </button>
               </>
             )}
@@ -560,7 +561,7 @@ export default function AgentBuilderView({
                 onValueChange={(value) => goToTab(value as AgentTab)}
                 className="flex min-w-0 flex-1 flex-col overflow-hidden"
               >
-                <TabsList variant="line" className="h-auto w-full justify-start rounded-none border-b p-0 pl-4">
+                <TabsList variant="line" className="h-auto w-full justify-start rounded-none border-b p-0 ps-4">
                   <TabsTrigger value="configure" className="flex-none rounded-none px-4 py-2">
                     <Bot />
                     {t("playground.chatUi.agentBuilderView.tabs.configure")}
@@ -607,6 +608,7 @@ export default function AgentBuilderView({
                             {t("playground.chatUi.agentBuilderView.systemPrompt")}
                           </label>
                           <Textarea
+                            dir={USER_TEXT_DIRECTION}
                             value={draftSystemPrompt}
                             onChange={(e) => setDraftSystemPrompt(e.target.value)}
                             placeholder={modelPrompts.helpfulAssistant}

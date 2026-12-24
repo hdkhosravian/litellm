@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { Textarea } from "@/components/ui/textarea";
 import type { ParseKeys, TFunction } from "i18next";
 import { useId, useMemo, useState } from "react";
@@ -182,7 +183,7 @@ function ScoreLevels({ question, onChange }: QuestionEditorProps<ScoreQuestion>)
       <span className="text-sm font-medium">{t("playground.systemOne.systemOneForm.levels")}</span>
       {question.criteria.map((level, index) => (
         <div key={index} className="flex items-center gap-2">
-          <span className="w-6 shrink-0 text-right text-xs text-muted-foreground tabular-nums">{index}</span>
+          <span className="w-6 shrink-0 text-end text-xs text-muted-foreground tabular-nums">{index}</span>
           <Input
             aria-label={t("playground.systemOne.systemOneForm.level", { number: index })}
             value={level}
@@ -270,6 +271,7 @@ function QuestionCard({ name, index, question, taken, onChange, onRename, onRemo
       <div className="grid gap-1.5">
         <Label htmlFor={instructionsId}>{t("playground.systemOne.systemOneForm.instructions")}</Label>
         <Textarea
+          dir={USER_TEXT_DIRECTION}
           id={instructionsId}
           rows={2}
           value={question.instructions ?? ""}
@@ -309,6 +311,7 @@ export default function SystemOneForm({ value, onChange, validation, onReset }: 
         <Label htmlFor={stateId}>{t("playground.systemOne.systemOneForm.input")}</Label>
         <p className="text-xs text-muted-foreground">{t("playground.systemOne.systemOneForm.inputHint")}</p>
         <Textarea
+          dir={USER_TEXT_DIRECTION}
           id={stateId}
           rows={4}
           value={form.state ?? ""}

@@ -316,7 +316,7 @@ export default function ResponseView({
             <CollapsibleTrigger
               render={
                 <Button variant="ghost" className="w-full justify-start rounded-none px-4 text-muted-foreground">
-                  <ChevronRight className={`size-4 transition-transform ${showRaw ? "rotate-90" : ""}`} />
+                  <ChevronRight className={`size-4 transition-transform ${showRaw ? "rotate-90" : "rtl:-scale-x-100"}`} />
                   {t("playground.systemOne.responseView.rawResponse")}
                 </Button>
               }

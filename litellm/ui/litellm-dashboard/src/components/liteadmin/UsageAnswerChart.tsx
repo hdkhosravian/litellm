@@ -48,7 +48,7 @@ export function UsageAnswerChart({ chart }: { chart: UsageChart }) {
           <p className="text-xl font-semibold tracking-tight tabular-nums">
             {formatUsageChartValue(chart.total, chart.unit)}
             {chart.unit !== "usd" && (
-              <span className="ml-1.5 text-sm font-normal text-muted-foreground">{unitLabel}</span>
+              <span className="ms-1.5 text-sm font-normal text-muted-foreground">{unitLabel}</span>
             )}
           </p>
         </div>

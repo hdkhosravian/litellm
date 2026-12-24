@@ -96,19 +96,19 @@ const A2AMetrics: React.FC<A2AMetricsProps> = ({ a2aMetadata, timeToFirstToken, 
     <div className="a2a-metrics mt-3 pt-2 border-t border-border text-xs">
       {/* A2A Metadata Header */}
       <div className="flex items-center mb-2 text-muted-foreground">
-        <Bot className="mr-1.5 size-4 text-info" />
+        <Bot className="me-1.5 size-4 text-info" />
         <span className="font-medium text-foreground">{t("playground.chatUi.a2aMetrics.header")}</span>
       </div>
 
       {/* Main metrics row */}
-      <div className="flex flex-wrap items-center gap-2 text-muted-foreground ml-4">
+      <div className="flex flex-wrap items-center gap-2 text-muted-foreground ms-4">
         {/* Status badge */}
         {status?.state && (
           <span
             className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${getStatusColor(status.state)}`}
           >
             {getStatusIcon(status.state)}
-            <span className="ml-1 capitalize">{status.state}</span>
+            <span className="ms-1 capitalize">{status.state}</span>
           </span>
         )}
 
@@ -116,7 +116,7 @@ const A2AMetrics: React.FC<A2AMetricsProps> = ({ a2aMetadata, timeToFirstToken, 
         {formattedTime && (
           <Tooltip>
             <TooltipTrigger render={<span className="flex items-center" />}>
-              <Clock className="mr-1 size-3" />
+              <Clock className="me-1 size-3" />
               {formattedTime}
             </TooltipTrigger>
             <TooltipContent>{status?.timestamp}</TooltipContent>
@@ -127,7 +127,7 @@ const A2AMetrics: React.FC<A2AMetricsProps> = ({ a2aMetadata, timeToFirstToken, 
         {totalLatency !== undefined && (
           <Tooltip>
             <TooltipTrigger render={<span className="flex items-center text-info" />}>
-              <Clock className="mr-1 size-3" />
+              <Clock className="me-1 size-3" />
               {(totalLatency / 1000).toFixed(2)}
               {t("playground.chatUi.a2aMetrics.secondsSuffix")}
             </TooltipTrigger>
@@ -147,7 +147,7 @@ const A2AMetrics: React.FC<A2AMetricsProps> = ({ a2aMetadata, timeToFirstToken, 
       </div>
 
       {/* IDs row */}
-      <div className="flex flex-wrap items-center gap-3 text-muted-foreground ml-4 mt-1.5">
+      <div className="flex flex-wrap items-center gap-3 text-muted-foreground ms-4 mt-1.5">
         {/* Task ID */}
         {taskId && (
           <Tooltip>
@@ -207,7 +207,7 @@ const A2AMetrics: React.FC<A2AMetricsProps> = ({ a2aMetadata, timeToFirstToken, 
                 />
               }
             >
-              {showDetails ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3" />}
+              {showDetails ? <ChevronDown className="size-3" /> : <ChevronRight className="rtl:-scale-x-100 size-3" />}
               {t("playground.chatUi.a2aMetrics.details")}
             </CollapsibleTrigger>
           </Collapsible>
@@ -217,27 +217,27 @@ const A2AMetrics: React.FC<A2AMetricsProps> = ({ a2aMetadata, timeToFirstToken, 
       {/* Expandable details panel */}
       <Collapsible open={showDetails} onOpenChange={setShowDetails}>
         <CollapsibleContent>
-          <div className="mt-2 ml-4 p-3 bg-muted rounded-md text-muted-foreground border border-border">
+          <div className="mt-2 ms-4 p-3 bg-muted rounded-md text-muted-foreground border border-border">
             {/* Status message */}
             {status?.message && (
               <div className="mb-2">
                 <span className="font-medium text-foreground">{t("playground.chatUi.a2aMetrics.statusMessage")}</span>
-                <span className="ml-2">{status.message}</span>
+                <span className="ms-2">{status.message}</span>
               </div>
             )}
 
             {/* Full IDs */}
             {taskId && (
-              <div className="mb-1.5 flex items-center">
+              <div className="mb-1.5 flex items-center gap-2">
                 <span className="font-medium text-foreground w-24">{t("playground.chatUi.a2aMetrics.taskId")}</span>
-                <code className="ml-2 px-2 py-1 bg-card border border-border rounded-sm text-xs font-mono">
+                <code className="px-2 py-1 bg-card border border-border rounded-sm text-xs font-mono">
                   {taskId}
                 </code>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon-xs"
-                  className="ml-2 text-muted-foreground hover:text-info"
+                  className="text-muted-foreground hover:text-info"
                   onClick={() => copyToClipboard(taskId)}
                   aria-label={t("playground.chatUi.a2aMetrics.copyTaskId", { taskId })}
                 >
@@ -247,16 +247,16 @@ const A2AMetrics: React.FC<A2AMetricsProps> = ({ a2aMetadata, timeToFirstToken, 
             )}
 
             {contextId && (
-              <div className="mb-1.5 flex items-center">
+              <div className="mb-1.5 flex items-center gap-2">
                 <span className="font-medium text-foreground w-24">{t("playground.chatUi.a2aMetrics.sessionId")}</span>
-                <code className="ml-2 px-2 py-1 bg-card border border-border rounded-sm text-xs font-mono">
+                <code className="px-2 py-1 bg-card border border-border rounded-sm text-xs font-mono">
                   {contextId}
                 </code>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon-xs"
-                  className="ml-2 text-muted-foreground hover:text-info"
+                  className="text-muted-foreground hover:text-info"
                   onClick={() => copyToClipboard(contextId)}
                   aria-label={t("playground.chatUi.a2aMetrics.copySessionId", { sessionId: contextId })}
                 >
