@@ -65,11 +65,11 @@ export function VectorStoreViewer({ data }: VectorStoreViewerProps) {
   return (
     <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden mb-6">
       <Collapsible open={open} onOpenChange={setOpen}>
-        <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-left">
+        <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-start">
           {open ? (
             <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
           ) : (
-            <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
+            <ChevronRight className="rtl:-scale-x-100 size-3.5 shrink-0 text-muted-foreground" />
           )}
           <h3 className="text-lg font-medium text-foreground">{t("logs.detail.vectorStore.title")}</h3>
         </CollapsibleTrigger>
@@ -99,7 +99,7 @@ export function VectorStoreViewer({ data }: VectorStoreViewerProps) {
                                   <img
                                     src={logo}
                                     alt={t("logs.detail.vectorStore.logoAlt", { name: displayName })}
-                                    className="h-5 w-5 mr-2"
+                                    className="h-5 w-5 me-2"
                                   />
                                 )}
                                 {displayName}
@@ -138,7 +138,7 @@ export function VectorStoreViewer({ data }: VectorStoreViewerProps) {
                           onClick={() => toggleResult(index, resultIndex)}
                         >
                           <svg
-                            className={`w-5 h-5 mr-2 transition-transform ${isExpanded ? "transform rotate-90" : ""}`}
+                            className={`w-5 h-5 me-2 transition-transform ${isExpanded ? "transform rotate-90" : ""}`}
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -146,7 +146,7 @@ export function VectorStoreViewer({ data }: VectorStoreViewerProps) {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                           </svg>
                           <div className="flex items-center">
-                            <span className="font-medium mr-2">
+                            <span className="font-medium me-2">
                               {t("logs.detail.vectorStore.result", { index: resultIndex + 1 })}
                             </span>
                             <span className="text-muted-foreground text-sm">

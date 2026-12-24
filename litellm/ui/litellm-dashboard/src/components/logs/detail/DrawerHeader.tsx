@@ -152,7 +152,7 @@ function CopyableId({ value, label, muted }: { value: string; label: string; mut
             type="button"
             aria-label={copied ? t("logs.detail.header.copied") : t("logs.detail.header.copyLabel", { label })}
             onClick={handleCopy}
-            className="ml-1 align-middle text-muted-foreground hover:text-foreground"
+            className="ms-1 align-middle text-muted-foreground hover:text-foreground"
           >
             {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
           </button>
@@ -182,14 +182,14 @@ function NavigationSection({
     <div className="flex items-center gap-1">
       <Button variant="ghost" size="sm" onClick={onPrevious}>
         <ChevronUp className="size-4" />
-        <span className="ml-1 rounded-[4px] border border-border bg-muted px-1 text-[12px] [font-family:monospace]">
+        <span className="ms-1 rounded-[4px] border border-border bg-muted px-1 text-[12px] [font-family:monospace]">
           K
         </span>
       </Button>
       <div className="h-5 w-px bg-border" />
       <Button variant="ghost" size="sm" onClick={onNext}>
         <ChevronDown className="size-4" />
-        <span className="ml-1 rounded-[4px] border border-border bg-muted px-1 text-[12px] [font-family:monospace]">
+        <span className="ms-1 rounded-[4px] border border-border bg-muted px-1 text-[12px] [font-family:monospace]">
           J
         </span>
       </Button>

@@ -22,16 +22,16 @@ export function SimpleToolCallBlock({ tool, compact = false }: SimpleToolCallBlo
       )}
     >
       {/* Function badge */}
-      <div className="absolute -top-2 left-3 rounded-[3px] border border-border bg-background px-1.5 text-[10px] text-muted-foreground">
+      <div className="absolute -top-2 start-3 rounded-[3px] border border-border bg-background px-1.5 text-[10px] text-muted-foreground">
         {t("logs.detail.toolCall.badge")}
       </div>
 
-      <span className="mb-1.5 block text-[13px] font-semibold">{tool.name}</span>
+      <span className="mb-1.5 block text-[13px] font-semibold"><bdi dir="ltr">{tool.name}</bdi></span>
 
       {Object.keys(tool.arguments).length > 0 && (
         <div>
           {Object.entries(tool.arguments).map(([key, value]) => (
-            <div key={key} className="mb-0.5">
+            <div key={key} dir="ltr" className="mb-0.5">
               <span className="text-xs text-muted-foreground">{key}: </span>
               <span className="text-xs">{JSON.stringify(value)}</span>
             </div>

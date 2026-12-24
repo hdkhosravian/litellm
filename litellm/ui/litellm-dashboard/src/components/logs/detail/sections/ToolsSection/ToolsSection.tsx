@@ -40,11 +40,11 @@ export function ToolsSection({ log }: ToolsSectionProps) {
   return (
     <div className="mb-6 w-full max-w-full overflow-hidden rounded-lg bg-background shadow-sm">
       <Collapsible open={open} onOpenChange={setOpen}>
-        <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted">
+        <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-muted">
           {open ? (
             <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
           ) : (
-            <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
+            <ChevronRight className="rtl:-scale-x-100 size-3.5 shrink-0 text-muted-foreground" />
           )}
           <div className="flex flex-wrap items-center gap-3">
             <h3 className="text-lg font-medium text-foreground">{t("logs.detail.tools.title")}</h3>

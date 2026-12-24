@@ -24,18 +24,18 @@ export function HistoryTree({ messages }: HistoryTreeProps) {
 
   return (
     <Collapsible open={isExpanded} onOpenChange={setIsExpanded} className="mb-2">
-      <CollapsibleTrigger className="flex w-full items-center gap-1.5 rounded py-1 text-left transition-colors hover:bg-muted">
+      <CollapsibleTrigger className="flex w-full items-center gap-1.5 rounded py-1 text-start transition-colors hover:bg-muted">
         {isExpanded ? (
           <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
         ) : (
-          <ChevronRight className="size-3 shrink-0 text-muted-foreground" />
+          <ChevronRight className="rtl:-scale-x-100 size-3 shrink-0 text-muted-foreground" />
         )}
         <span className="text-[10px] uppercase tracking-[0.5px] text-muted-foreground">
           {t("logs.detail.historyTree.label", { count: messages.length })}
         </span>
       </CollapsibleTrigger>
 
-      <CollapsibleContent keepMounted className="mt-1 border-l border-border pl-4">
+      <CollapsibleContent keepMounted className="mt-1 border-s border-border ps-4">
         {messages.map((msg, index) => (
           <SimpleMessageBlock
             key={index}

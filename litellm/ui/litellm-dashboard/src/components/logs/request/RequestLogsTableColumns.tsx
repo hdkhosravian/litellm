@@ -415,7 +415,7 @@ export const getRequestLogsTableColumns = (
         <div className="flex flex-col items-end">
           <span className="text-sm">
             {String(total || "0")}
-            <span className="text-muted-foreground text-xs ml-1">
+            <span className="text-muted-foreground text-xs ms-1">
               ({String(prompt || "0")}+{String(completion || "0")})
             </span>
           </span>

@@ -310,23 +310,23 @@ const MatchDetailsTable = ({ matchDetails }: { matchDetails: MatchDetail[] }) =>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b text-left text-muted-foreground">
-              <th className="pb-2 pr-4 font-medium">{t("logs.detail.guardrails.matchDetails.type")}</th>
-              <th className="pb-2 pr-4 font-medium">{t("logs.detail.guardrails.matchDetails.method")}</th>
-              <th className="pb-2 pr-4 font-medium">{t("logs.detail.guardrails.matchDetails.action")}</th>
+            <tr className="border-b text-start text-muted-foreground">
+              <th className="pb-2 pe-4 font-medium">{t("logs.detail.guardrails.matchDetails.type")}</th>
+              <th className="pb-2 pe-4 font-medium">{t("logs.detail.guardrails.matchDetails.method")}</th>
+              <th className="pb-2 pe-4 font-medium">{t("logs.detail.guardrails.matchDetails.action")}</th>
               <th className="pb-2 font-medium">{t("logs.detail.guardrails.matchDetails.detail")}</th>
             </tr>
           </thead>
           <tbody>
             {matchDetails.map((match, idx) => (
               <tr key={idx} className="border-b border-border">
-                <td className="py-2 pr-4">{match.type}</td>
-                <td className="py-2 pr-4">
+                <td className="py-2 pe-4">{match.type}</td>
+                <td className="py-2 pe-4">
                   <span className="px-2 py-0.5 bg-muted text-foreground rounded-sm text-xs">
                     {match.detection_method ?? "-"}
                   </span>
                 </td>
-                <td className="py-2 pr-4">
+                <td className="py-2 pe-4">
                   <span
                     className={`px-2 py-0.5 rounded text-xs font-medium ${
                       match.action_taken === "BLOCK" ? "bg-destructive/15 text-destructive" : "bg-info/10 text-info"
@@ -360,7 +360,7 @@ const GenericGuardrailResponse = ({ response }: { response: any }) => {
         >
           <div className="flex items-center">
             <ChevronIcon expanded={showRaw} />
-            <h5 className="font-medium text-sm ml-1">{t("logs.detail.guardrails.rawResponse")}</h5>
+            <h5 className="font-medium text-sm ms-1">{t("logs.detail.guardrails.rawResponse")}</h5>
           </div>
         </div>
         {showRaw && (
@@ -515,7 +515,7 @@ const RequestLifecycle = ({ entries }: { entries: GuardrailInformation[] }) => {
                     {t(OUTCOME_LABEL[item.outcome])}
                   </span>
                 )}
-                <span className="text-xs text-muted-foreground font-mono ml-auto shrink-0">
+                <span className="text-xs text-muted-foreground font-mono ms-auto shrink-0">
                   {item.offsetMs === null ? "—" : t("logs.detail.guardrails.lifecycle.offset", { ms: item.offsetMs })}
                 </span>
               </div>
@@ -849,7 +849,7 @@ const GuardrailViewer = ({ data, accessToken, logEntry }: GuardrailViewerProps) 
         </div>
 
         <div className="flex items-center gap-6">
-          <div className="text-right">
+          <div className="text-end">
             <div className="text-sm font-medium text-foreground">
               {t("logs.detail.guardrails.totalOverhead", { ms: totalOverheadMs })}
             </div>

@@ -137,7 +137,7 @@ const Section: React.FC<SectionProps> = ({ title, count, defaultOpen = true, rig
       >
         <div className="flex items-center">
           <svg
-            className={`w-5 h-5 mr-2 transition-transform ${open ? "transform rotate-90" : ""}`}
+            className={`w-5 h-5 me-2 transition-transform ${open ? "transform rotate-90" : ""}`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -333,22 +333,22 @@ export const BedrockGuardrailDetails: React.FC<{ response: BedrockGuardrailRespo
                     <div className="overflow-x-auto">
                       <table className="min-w-full text-sm">
                         <thead>
-                          <tr className="text-left text-muted-foreground">
-                            <th className="py-1 pr-4">{t("logs.detail.bedrock.columns.type")}</th>
-                            <th className="py-1 pr-4">{t("logs.detail.bedrock.columns.action")}</th>
-                            <th className="py-1 pr-4">{t("logs.detail.bedrock.columns.detected")}</th>
-                            <th className="py-1 pr-4">{t("logs.detail.bedrock.columns.strength")}</th>
-                            <th className="py-1 pr-4">{t("logs.detail.bedrock.columns.confidence")}</th>
+                          <tr className="text-start text-muted-foreground">
+                            <th className="py-1 pe-4">{t("logs.detail.bedrock.columns.type")}</th>
+                            <th className="py-1 pe-4">{t("logs.detail.bedrock.columns.action")}</th>
+                            <th className="py-1 pe-4">{t("logs.detail.bedrock.columns.detected")}</th>
+                            <th className="py-1 pe-4">{t("logs.detail.bedrock.columns.strength")}</th>
+                            <th className="py-1 pe-4">{t("logs.detail.bedrock.columns.confidence")}</th>
                           </tr>
                         </thead>
                         <tbody>
                           {assess.contentPolicy.filters!.map((f, i) => (
                             <tr key={i} className="border-t">
-                              <td className="py-1 pr-4">{f.type ?? "—"}</td>
-                              <td className="py-1 pr-4">{chip(f.action ?? "—", f.detected ? "red" : "slate")}</td>
-                              <td className="py-1 pr-4">{boolPill(f.detected)}</td>
-                              <td className="py-1 pr-4">{f.filterStrength ?? "—"}</td>
-                              <td className="py-1 pr-4">{f.confidence ?? "—"}</td>
+                              <td className="py-1 pe-4">{f.type ?? "—"}</td>
+                              <td className="py-1 pe-4">{chip(f.action ?? "—", f.detected ? "red" : "slate")}</td>
+                              <td className="py-1 pe-4">{boolPill(f.detected)}</td>
+                              <td className="py-1 pe-4">{f.filterStrength ?? "—"}</td>
+                              <td className="py-1 pe-4">{f.confidence ?? "—"}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -364,22 +364,22 @@ export const BedrockGuardrailDetails: React.FC<{ response: BedrockGuardrailRespo
                     <div className="overflow-x-auto">
                       <table className="min-w-full text-sm">
                         <thead>
-                          <tr className="text-left text-muted-foreground">
-                            <th className="py-1 pr-4">{t("logs.detail.bedrock.columns.type")}</th>
-                            <th className="py-1 pr-4">{t("logs.detail.bedrock.columns.action")}</th>
-                            <th className="py-1 pr-4">{t("logs.detail.bedrock.columns.detected")}</th>
-                            <th className="py-1 pr-4">{t("logs.detail.bedrock.columns.score")}</th>
-                            <th className="py-1 pr-4">{t("logs.detail.bedrock.columns.threshold")}</th>
+                          <tr className="text-start text-muted-foreground">
+                            <th className="py-1 pe-4">{t("logs.detail.bedrock.columns.type")}</th>
+                            <th className="py-1 pe-4">{t("logs.detail.bedrock.columns.action")}</th>
+                            <th className="py-1 pe-4">{t("logs.detail.bedrock.columns.detected")}</th>
+                            <th className="py-1 pe-4">{t("logs.detail.bedrock.columns.score")}</th>
+                            <th className="py-1 pe-4">{t("logs.detail.bedrock.columns.threshold")}</th>
                           </tr>
                         </thead>
                         <tbody>
                           {assess.contextualGroundingPolicy.filters!.map((f, i) => (
                             <tr key={i} className="border-t">
-                              <td className="py-1 pr-4">{f.type ?? "—"}</td>
-                              <td className="py-1 pr-4">{chip(f.action ?? "—", f.detected ? "red" : "slate")}</td>
-                              <td className="py-1 pr-4">{boolPill(f.detected)}</td>
-                              <td className="py-1 pr-4">{f.score ?? "—"}</td>
-                              <td className="py-1 pr-4">{f.threshold ?? "—"}</td>
+                              <td className="py-1 pe-4">{f.type ?? "—"}</td>
+                              <td className="py-1 pe-4">{chip(f.action ?? "—", f.detected ? "red" : "slate")}</td>
+                              <td className="py-1 pe-4">{boolPill(f.detected)}</td>
+                              <td className="py-1 pe-4">{f.score ?? "—"}</td>
+                              <td className="py-1 pe-4">{f.threshold ?? "—"}</td>
                             </tr>
                           ))}
                         </tbody>

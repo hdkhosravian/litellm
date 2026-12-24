@@ -80,7 +80,7 @@ export function SectionHeader({
           type="button"
           onClick={onToggleCollapse}
           aria-expanded={!isCollapsed}
-          className="flex flex-1 items-center gap-4 -mx-2 cursor-pointer rounded-md px-2 py-1 text-left hover:bg-accent"
+          className="flex flex-1 items-center gap-4 -mx-2 cursor-pointer rounded-md px-2 py-1 text-start hover:bg-accent"
         >
           {summary}
         </button>

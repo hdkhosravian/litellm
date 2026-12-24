@@ -349,7 +349,7 @@ export function RoutingDecisionCard({
         {score !== undefined && (
           <Row label={t("logs.detail.routing.score")}>
             <span className="tabular-nums">{score.toFixed(2)}</span>
-            {scoreExplanation && <span className="ml-2 text-muted-foreground">({scoreExplanation})</span>}
+            {scoreExplanation && <span className="ms-2 text-muted-foreground">({scoreExplanation})</span>}
           </Row>
         )}
 

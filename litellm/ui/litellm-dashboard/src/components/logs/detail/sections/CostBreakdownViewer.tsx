@@ -95,7 +95,7 @@ export const CostBreakdownViewer: React.FC<CostBreakdownViewerProps> = ({
   return (
     <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden mb-6">
       <Collapsible open={open} onOpenChange={setOpen}>
-        <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-left">
+        <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-start">
           {open ? (
             <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
           ) : (
@@ -103,7 +103,7 @@ export const CostBreakdownViewer: React.FC<CostBreakdownViewerProps> = ({
           )}
           <div className="flex items-center justify-between w-full">
             <h3 className="text-lg font-medium text-foreground">{t("logs.detail.costBreakdown.title")}</h3>
-            <div className="flex items-center space-x-2 mr-4">
+            <div className="flex items-center space-x-2 me-4">
               <span className="text-sm text-muted-foreground">{t("logs.detail.costBreakdown.total")}</span>
               <span className="text-sm font-semibold text-foreground">
                 {formatCost(totalSpend)}
@@ -135,7 +135,7 @@ export const CostBreakdownViewer: React.FC<CostBreakdownViewerProps> = ({
                         <span className="text-foreground">
                           {formatCost(rawCost)}
                           {rawInputTokens !== undefined && rawInputTokens !== null && (
-                            <span className="text-muted-foreground font-normal ml-1">
+                            <span className="text-muted-foreground font-normal ms-1">
                               {t("logs.detail.costBreakdown.tokens", {
                                 count: rawInputTokens,
                                 value: rawInputTokens.toLocaleString(),
@@ -152,7 +152,7 @@ export const CostBreakdownViewer: React.FC<CostBreakdownViewerProps> = ({
                           <span className="text-foreground">
                             {formatCost(isCached ? 0 : costBreakdown?.cache_read_cost)}
                             {(cacheReadTokens ?? 0) > 0 && (
-                              <span className="text-muted-foreground font-normal ml-1">
+                              <span className="text-muted-foreground font-normal ms-1">
                                 {t("logs.detail.costBreakdown.tokens", {
                                   count: cacheReadTokens ?? 0,
                                   value: (cacheReadTokens ?? 0).toLocaleString(),
@@ -170,7 +170,7 @@ export const CostBreakdownViewer: React.FC<CostBreakdownViewerProps> = ({
                           <span className="text-foreground">
                             {formatCost(isCached ? 0 : costBreakdown?.cache_creation_cost)}
                             {(cacheCreationTokens ?? 0) > 0 && (
-                              <span className="text-muted-foreground font-normal ml-1">
+                              <span className="text-muted-foreground font-normal ms-1">
                                 {t("logs.detail.costBreakdown.tokens", {
                                   count: cacheCreationTokens ?? 0,
                                   value: (cacheCreationTokens ?? 0).toLocaleString(),
@@ -191,7 +191,7 @@ export const CostBreakdownViewer: React.FC<CostBreakdownViewerProps> = ({
                     <span className="text-foreground">
                       {formatCost(inputCost)}
                       {promptTokens !== undefined && (
-                        <span className="text-muted-foreground font-normal ml-1">
+                        <span className="text-muted-foreground font-normal ms-1">
                           {t("logs.detail.costBreakdown.promptTokens", {
                             count: promptTokens,
                             value: promptTokens.toLocaleString(),
@@ -209,7 +209,7 @@ export const CostBreakdownViewer: React.FC<CostBreakdownViewerProps> = ({
                 <span className="text-foreground">
                   {formatCost(outputCost)}
                   {completionTokens !== undefined && (
-                    <span className="text-muted-foreground font-normal ml-1">
+                    <span className="text-muted-foreground font-normal ms-1">
                       {t("logs.detail.costBreakdown.completionTokens", {
                         count: completionTokens,
                         value: completionTokens.toLocaleString(),

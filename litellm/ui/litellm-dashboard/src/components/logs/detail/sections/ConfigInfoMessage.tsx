@@ -11,7 +11,7 @@ export const ConfigInfoMessage: React.FC<ConfigInfoMessageProps> = ({ show }) =>
 
   return (
     <div className="bg-info/10 border border-info/20 rounded-lg p-4 flex items-start">
-      <div className="text-info mr-3 shrink-0 mt-0.5">
+      <div className="text-info me-3 shrink-0 mt-0.5">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="20"

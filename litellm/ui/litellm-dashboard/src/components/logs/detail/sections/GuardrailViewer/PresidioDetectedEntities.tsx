@@ -42,7 +42,7 @@ const PresidioDetectedEntities = ({ entities }: PresidioDetectedEntitiesProps) =
     <div className="mt-4">
       <div className="flex items-center mb-2 cursor-pointer" onClick={() => setEntityListExpanded(!entityListExpanded)}>
         <svg
-          className={`w-5 h-5 mr-2 transition-transform ${entityListExpanded ? "transform rotate-90" : ""}`}
+          className={`w-5 h-5 me-2 transition-transform ${entityListExpanded ? "transform rotate-90" : ""}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -65,14 +65,14 @@ const PresidioDetectedEntities = ({ entities }: PresidioDetectedEntitiesProps) =
                 >
                   <div className="flex items-center">
                     <svg
-                      className={`w-5 h-5 mr-2 transition-transform ${isExpanded ? "transform rotate-90" : ""}`}
+                      className={`w-5 h-5 me-2 transition-transform ${isExpanded ? "transform rotate-90" : ""}`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
                     >
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
-                    <span className="font-medium mr-2">{entity.entity_type}</span>
+                    <span className="font-medium me-2">{entity.entity_type}</span>
                     <span className={`font-mono ${getScoreColor(entity.score)}`}>
                       {t("logs.detail.presidio.score", { value: entity.score.toFixed(2) })}
                     </span>
