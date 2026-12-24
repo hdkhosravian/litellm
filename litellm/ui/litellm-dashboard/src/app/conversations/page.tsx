@@ -572,7 +572,7 @@ function Conversations() {
             </Button>
           )}
           <a className="chat-back mt-auto" href={uiHref("")}>
-            <ArrowLeft size={16} />
+            <ArrowLeft className="rtl:-scale-x-100" size={16} />
             {t("conversationChat.backToDashboard")}
           </a>
         </aside>
@@ -709,7 +709,7 @@ function Conversations() {
                     !error && <Skeleton className="h-9 w-48" />
                   )}
                   <PromptInputSubmit
-                    className="chat-send ml-auto"
+                    className="chat-send ms-auto"
                     aria-label={t("conversationChat.start")}
                     title={t("conversationChat.start")}
                     disabled={!choice || saving || !prompt.trim()}

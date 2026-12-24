@@ -40,7 +40,7 @@ export default function MoyaiConnected({
         </h1>
         <p className="mb-0 mt-3 max-w-md text-[16px] text-[#c2c6d0]">{t("moyai.connected.description")}</p>
 
-        <div className="mt-8 w-full max-w-md space-y-2 text-left">
+        <div className="mt-8 w-full max-w-md space-y-2 text-start">
           {rows.map((row) =>
             row.value ? (
               <div

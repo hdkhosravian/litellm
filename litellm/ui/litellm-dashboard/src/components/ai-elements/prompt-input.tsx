@@ -6,6 +6,7 @@ import type { ComponentProps, FormEvent, FormEventHandler, HTMLAttributes, Keybo
 import { useState } from "react";
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from "@/components/ui/input-group";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { cn } from "@/lib/cva.config";
 
 // Adapted from AI Elements (https://ai-sdk.dev/elements/components/prompt-input), text only: no attachments,
@@ -55,6 +56,7 @@ export const PromptInputTextarea = ({ className, onKeyDown, ...props }: PromptIn
 
   return (
     <InputGroupTextarea
+      dir={USER_TEXT_DIRECTION}
       className={cn("field-sizing-content max-h-48 min-h-16", className)}
       name="message"
       onCompositionEnd={() => setIsComposing(false)}

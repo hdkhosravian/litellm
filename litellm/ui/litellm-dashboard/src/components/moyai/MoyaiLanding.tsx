@@ -142,7 +142,7 @@ function Orbit({
       {items.map((item) => (
         <div
           key={item.name}
-          className="absolute left-0 top-0 flex w-max items-center gap-2 whitespace-nowrap rounded-full bg-[rgba(14,18,32,0.72)] py-1.5 pl-1.5 pr-3 text-[13.5px] text-[rgba(236,240,255,0.9)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] backdrop-blur-sm transition-opacity duration-300"
+          className="absolute left-0 top-0 flex w-max items-center gap-2 whitespace-nowrap rounded-full bg-[rgba(14,18,32,0.72)] py-1.5 ps-1.5 pe-3 text-[13.5px] text-[rgba(236,240,255,0.9)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] backdrop-blur-sm transition-opacity duration-300"
         >
           <img src={item.logo.src} alt="" className="size-6 flex-none rounded-full bg-[#f4f5fa] object-contain p-1" />
           <span className="max-sm:hidden">{item.name}</span>
@@ -215,7 +215,7 @@ function DemoPreview() {
         <span className="size-2.5 rounded-full bg-[#ff5f57]" />
         <span className="size-2.5 rounded-full bg-[#febc2e]" />
         <span className="size-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-3 truncate text-xs text-[#a6a4c6]">{productNames.moyaiRepository}</span>
+        <span className="ms-3 truncate text-xs text-[#a6a4c6]">{productNames.moyaiRepository}</span>
       </div>
       {failed ? (
         <div className="flex aspect-[1196/720] flex-col items-center justify-center gap-3 text-[#c2c6d0]">
@@ -231,7 +231,7 @@ function DemoPreview() {
           onError={() => setFailed(true)}
         />
       )}
-      <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-[#05070d]/80 px-3 py-1.5 text-xs font-medium text-white opacity-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)] transition-opacity group-hover:opacity-100">
+      <span className="absolute bottom-4 end-4 inline-flex items-center gap-1.5 rounded-full bg-[#05070d]/80 px-3 py-1.5 text-xs font-medium text-white opacity-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)] transition-opacity group-hover:opacity-100">
         {t("moyai.landing.fullWalkthrough")} <ArrowUpRight className="size-3.5" />
       </span>
     </a>
@@ -273,7 +273,7 @@ function QuickConnectDialog({ onQuickConnect }: { onQuickConnect: (url: string) 
       >
         <Plug aria-hidden className="size-4 text-[#cfe3ff]" />
         {t("moyai.landing.quickConnect.trigger")}
-        <ArrowRight aria-hidden className="size-4" />
+        <ArrowRight aria-hidden className="rtl:-scale-x-100 size-4" />
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -373,7 +373,7 @@ export default function MoyaiLanding({
             style={{ animationDelay: "0.34s" }}
           >
             {canQuickConnect && onQuickConnect ? (
-              <span className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white/[0.05] py-1.5 pl-5 pr-1.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] backdrop-blur">
+              <span className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white/[0.05] py-1.5 ps-5 pe-1.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] backdrop-blur">
                 {t("moyai.landing.alreadyDeployed")}
                 <QuickConnectDialog onQuickConnect={onQuickConnect} />
               </span>

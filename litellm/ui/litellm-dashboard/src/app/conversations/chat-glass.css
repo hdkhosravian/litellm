@@ -204,7 +204,7 @@
   box-shadow: 0 0 0 1px var(--chat-line);
 }
 .chat-avatar + .chat-avatar {
-  margin-left: -6px;
+  margin-inline-start: -6px;
 }
 button.chat-picker-trigger:hover,
 button.chat-picker-trigger[data-popup-open] {

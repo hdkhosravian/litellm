@@ -72,7 +72,7 @@ export function ToolActivity({
           </span>
         }
       />
-      <ToolContent className="flex flex-col gap-1 pl-2">
+      <ToolContent className="flex flex-col gap-1 ps-2">
         {tools.map((tool) => (
           <ToolCallRow key={tool.toolCallId} tool={tool} servers={servers} />
         ))}
