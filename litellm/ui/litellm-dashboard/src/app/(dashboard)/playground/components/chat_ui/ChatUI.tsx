@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import { suggestionLabel } from "../../suggestionLabel";
 import { messageRoleLabels, modelPrompts } from "@/i18n/untranslated/modelText";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { coy } from "react-syntax-highlighter/dist/esm/styles/prism";
@@ -2079,7 +2080,7 @@ const ChatUI: React.FC<ChatUIProps> = ({
                               className="rounded-full border border-border bg-card px-3 py-1.5 text-xs transition-colors hover:border-info/30 hover:bg-info/10 hover:text-info"
                               onClick={() => setInputMessage(prompt)} // lgtm[js/xss-through-dom]
                             >
-                              {prompt}
+                              {suggestionLabel(prompt, t)}
                             </button>
                           ))}
                         </div>

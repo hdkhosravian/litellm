@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { suggestionLabel } from "../../suggestionLabel";
 import { v4 as uuidv4 } from "uuid";
 import ChatImageUpload from "../chat_ui/ChatImageUpload";
 import { createChatDisplayMessage, createChatMultimodalMessage } from "../chat_ui/ChatImageUtils";
@@ -795,7 +796,7 @@ export default function CompareUI({ accessToken, disabledPersonalKeyCreation }: 
                         onClick={() => handleFollowUpSelect(prompt)}
                         className="shrink-0 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent cursor-pointer"
                       >
-                        {prompt}
+                        {suggestionLabel(prompt, t)}
                       </button>
                     ))}
                   </div>
@@ -808,7 +809,7 @@ export default function CompareUI({ accessToken, disabledPersonalKeyCreation }: 
                         onClick={() => handleFollowUpSelect(question)}
                         className="shrink-0 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent cursor-pointer"
                       >
-                        {question}
+                        {suggestionLabel(question, t)}
                       </button>
                     ))}
                   </div>
