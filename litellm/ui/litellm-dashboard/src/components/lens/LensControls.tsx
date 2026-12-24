@@ -200,7 +200,7 @@ function DataplaneLensControls(props: LensControlsProps) {
       <div className="flex flex-wrap items-center gap-3">
         <LensSymbol size={28} />
         <h2 className="text-lg font-semibold">{t("lensControls.title")}</h2>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ms-auto flex items-center gap-3">
           <span className="text-sm text-muted-foreground">{t(status)}</span>
           <Switch
             aria-label={t("lensControls.title")}
@@ -210,17 +210,17 @@ function DataplaneLensControls(props: LensControlsProps) {
             disabled={disabled}
           />
           {href ? (
-            <Button nativeButton={false} role="link" render={<Link href={href} />} className="ml-3">
+            <Button nativeButton={false} role="link" render={<Link href={href} />} className="ms-3">
               {openLensContent}
             </Button>
           ) : (
-            <Button disabled className="ml-3">
+            <Button disabled className="ms-3">
               {openLensContent}
             </Button>
           )}
         </div>
       </div>
-      <div className="ml-10 mt-3 flex items-center gap-3 text-xs text-muted-foreground">
+      <div className="ms-10 mt-3 flex items-center gap-3 text-xs text-muted-foreground">
         <span>
           {gateway.decision ? t(`lensCollection.reasons.${gateway.decision.source}`) : t(helperKey(kind, inherited))}
         </span>
@@ -237,11 +237,11 @@ function DataplaneLensControls(props: LensControlsProps) {
         )}
       </div>
       {inherited && teamPolicyStatus === "error" && (
-        <p className="ml-10 mt-2 text-xs text-muted-foreground">{t("lensControls.teamUnavailable")}</p>
+        <p className="ms-10 mt-2 text-xs text-muted-foreground">{t("lensControls.teamUnavailable")}</p>
       )}
-      {isError && <p className="ml-10 mt-2 text-xs text-muted-foreground">{t("lensControls.statusUnavailable")}</p>}
+      {isError && <p className="ms-10 mt-2 text-xs text-muted-foreground">{t("lensControls.statusUnavailable")}</p>}
       {service && !service.configured && (
-        <p className="ml-10 mt-2 text-xs text-muted-foreground">{t("lensControls.notConfigured")}</p>
+        <p className="ms-10 mt-2 text-xs text-muted-foreground">{t("lensControls.notConfigured")}</p>
       )}
     </Card>
   );
@@ -333,7 +333,7 @@ function DataplaneLensCreateField({ policy, teamPolicy = null, onChange }: LensC
         <p className="text-xs text-muted-foreground">{t("lensControls.tracing")}</p>
         {isError && <p className="text-xs text-muted-foreground">{t("lensControls.statusUnavailable")}</p>}
       </div>
-      <span className="ml-auto text-xs text-muted-foreground">{t(status)}</span>
+      <span className="ms-auto text-xs text-muted-foreground">{t(status)}</span>
       <Switch
         aria-label={t("lensControls.title")}
         checked={enabled}

@@ -187,7 +187,7 @@ export function GatewayLensNavigation({ collapsed }: { collapsed: boolean }) {
                       aria-hidden
                       className={cn(
                         "inline-flex min-w-5 items-center justify-center rounded-full bg-primary/15 px-1 text-xs font-semibold tabular-nums text-primary",
-                        collapsed ? "absolute right-0 top-0 h-4" : "ml-auto h-5",
+                        collapsed ? "absolute end-0 top-0 h-4" : "ms-auto h-5",
                       )}
                     >
                       {badge}

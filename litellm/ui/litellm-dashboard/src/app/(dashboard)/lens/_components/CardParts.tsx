@@ -76,7 +76,7 @@ function Kpi({ label, measure, format, hint, tinted = false }: KpiItem) {
       role="group"
       aria-label={label}
       className={cn(
-        "min-w-0 flex-[1_1_9rem] px-5 py-4 xl:flex-auto xl:px-3.5 xl:first:pl-5 2xl:px-5",
+        "min-w-0 flex-[1_1_9rem] px-5 py-4 xl:flex-auto xl:px-3.5 xl:first:ps-5 2xl:px-5",
         tinted ? "bg-muted" : "bg-card",
       )}
     >
@@ -107,7 +107,7 @@ export function CardColumns({ main, side }: { main: ReactNode; side: ReactNode }
   return (
     <div className="grid min-w-0 lg:grid-cols-[minmax(0,8fr)_minmax(0,5fr)]">
       <div className="min-w-0 px-5 py-5">{main}</div>
-      <div className="min-w-0 border-t px-5 py-5 lg:border-t-0 lg:border-l">{side}</div>
+      <div className="min-w-0 border-t px-5 py-5 lg:border-t-0 lg:border-s">{side}</div>
     </div>
   );
 }
@@ -117,7 +117,7 @@ export function SectionTitle({ children }: { children: ReactNode }) {
 }
 
 const TASK_ROW =
-  "grid min-h-9 w-full grid-cols-[8.75rem_minmax(0,1fr)_3.75rem_1rem] items-center gap-3 px-2 text-left text-sm";
+  "grid min-h-9 w-full grid-cols-[8.75rem_minmax(0,1fr)_3.75rem_1rem] items-center gap-3 px-2 text-start text-sm";
 
 export function TaskBars({
   tasks,
@@ -160,8 +160,8 @@ export function TaskBars({
                 }}
               />
             </span>
-            <span className="text-right font-bold">{wholeUsd(spend)}</span>
-            <ChevronRight aria-hidden="true" className="size-4 text-foreground" />
+            <span className="text-end font-bold">{wholeUsd(spend)}</span>
+            <ChevronRight aria-hidden="true" className="rtl:-scale-x-100 size-4 text-foreground" />
           </button>
         </li>
       ))}

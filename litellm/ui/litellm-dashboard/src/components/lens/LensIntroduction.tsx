@@ -37,15 +37,15 @@ function TraceExample({ highlighted, onHighlight }: EvidenceProps) {
         {traceSteps.map((item, index) => {
           const linked = item.failed || item.name === "answer";
           const rowClass = cn(
-            "grid w-full grid-cols-[minmax(0,1fr)_minmax(48px,1fr)_2.5rem] items-center gap-2 text-left sm:gap-3",
+            "grid w-full grid-cols-[minmax(0,1fr)_minmax(48px,1fr)_2.5rem] items-center gap-2 text-start sm:gap-3",
           );
           const content = (
             <>
-              <span className={cn("flex min-w-0 items-center gap-1", index > 0 && "pl-2")}>
+              <span className={cn("flex min-w-0 items-center gap-1", index > 0 && "ps-2")}>
                 {index === 0 ? (
                   <ChevronDown aria-hidden="true" className="size-3 shrink-0" />
                 ) : (
-                  <ChevronRight aria-hidden="true" className="size-3 shrink-0" />
+                  <ChevronRight aria-hidden="true" className="rtl:-scale-x-100 size-3 shrink-0" />
                 )}
                 <span className="truncate" title={item.name}>
                   {item.name}
@@ -65,7 +65,7 @@ function TraceExample({ highlighted, onHighlight }: EvidenceProps) {
                   }}
                 />
               </span>
-              <span className="text-right tabular-nums text-muted-foreground">
+              <span className="text-end tabular-nums text-muted-foreground">
                 {t("lensWorkspace.introduction.duration", { duration: item.duration })}
               </span>
             </>
@@ -125,7 +125,7 @@ function FindingExamples({ highlighted, onHighlight }: EvidenceProps) {
           <h4 className="text-sm font-semibold">
             <button
               type="button"
-              className={cn(styles.evidenceLink, "flex w-full items-start gap-2 text-left")}
+              className={cn(styles.evidenceLink, "flex w-full items-start gap-2 text-start")}
               data-evidence-link=""
               aria-controls="lens-benchmark-output lens-answer-output"
               aria-pressed={highlighted}
@@ -135,9 +135,9 @@ function FindingExamples({ highlighted, onHighlight }: EvidenceProps) {
               {t("lensWorkspace.introduction.claimTitle")}
             </button>
           </h4>
-          <div className="ml-4 mt-1.5 space-y-1.5 text-sm leading-4.5">
+          <div className="ms-4 mt-1.5 space-y-1.5 text-sm leading-4.5">
             <p className="text-muted-foreground">{t("lensWorkspace.introduction.claimBody")}</p>
-            <blockquote className="border-l-2 pl-3 italic">{t("lensWorkspace.introduction.claimQuote")}</blockquote>
+            <blockquote className="border-s-2 ps-3 italic">{t("lensWorkspace.introduction.claimQuote")}</blockquote>
             <p>
               <span className="text-muted-foreground">{t("lensWorkspace.introduction.nextStep")} </span>
               {t("lensWorkspace.introduction.claimAction")}
@@ -150,7 +150,7 @@ function FindingExamples({ highlighted, onHighlight }: EvidenceProps) {
             <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-amber-500" />
             {t("lensWorkspace.introduction.followupTitle")}
           </h4>
-          <div className="ml-4 mt-1.5 space-y-1.5 text-sm leading-4.5 text-muted-foreground">
+          <div className="ms-4 mt-1.5 space-y-1.5 text-sm leading-4.5 text-muted-foreground">
             <p>{t("lensWorkspace.introduction.followupBody")}</p>
             <p className="text-xs">{t("lensWorkspace.introduction.followupPriority")}</p>
           </div>

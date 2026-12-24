@@ -87,7 +87,7 @@ const peopleNoteKey = (status: TeamRow["people"]["status"]) =>
   `lensSpendInsights.teams.people.${status === "ready" ? "empty" : status}` as const;
 
 const NAME_BUTTON =
-  "flex w-full items-center gap-1.5 rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "flex w-full items-center gap-1.5 rounded-sm text-start outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 function TeamTable({
   teams,
@@ -128,19 +128,19 @@ function TeamTable({
         <table className="w-full min-w-[37rem] table-fixed border-separate border-spacing-x-0 border-spacing-y-1 text-sm">
           <thead>
             <tr className="text-muted-foreground">
-              <th scope="col" className="h-9 px-2 text-left font-normal">
+              <th scope="col" className="h-9 px-2 text-start font-normal">
                 {t("lensSpendInsights.teams.teamOrPerson")}
               </th>
-              <th scope="col" className="w-28 px-3.5 text-right font-normal xl:w-32">
+              <th scope="col" className="w-28 px-3.5 text-end font-normal xl:w-32">
                 {t("lensSpendInsights.kpis.aiSpend")}
               </th>
-              <th scope="col" className="w-28 px-3.5 text-right font-normal xl:w-32">
+              <th scope="col" className="w-28 px-3.5 text-end font-normal xl:w-32">
                 {t("lensSpendInsights.kpis.mergedPrs")}
               </th>
-              <th scope="col" className="w-22 px-3 text-right font-normal whitespace-nowrap">
+              <th scope="col" className="w-22 px-3 text-end font-normal whitespace-nowrap">
                 {t("lensSpendInsights.teams.costPerPr")}
               </th>
-              <th scope="col" className="w-22 px-3 text-right font-normal whitespace-nowrap">
+              <th scope="col" className="w-22 px-3 text-end font-normal whitespace-nowrap">
                 {t("lensSpendInsights.teams.sessions")}
               </th>
             </tr>
@@ -161,7 +161,7 @@ function TeamTable({
                           aria-hidden="true"
                           className={cn(
                             "size-4 shrink-0 transition-transform motion-reduce:transition-none",
-                            isOpen && "rotate-90",
+                            isOpen ? "rotate-90" : "rtl:-scale-x-100",
                           )}
                         />
                         <span className="truncate" title={team.name}>
@@ -182,7 +182,7 @@ function TeamTable({
                           <button
                             type="button"
                             aria-pressed={person.id === row.person?.id}
-                            className={cn(NAME_BUTTON, "pl-9")}
+                            className={cn(NAME_BUTTON, "ps-9")}
                           >
                             <span className="truncate" title={person.name}>
                               {person.name}
@@ -195,7 +195,7 @@ function TeamTable({
                     ))}
                   {showsPeopleNote && (
                     <tr>
-                      <td colSpan={5} className="py-2 pl-9 text-sm text-muted-foreground">
+                      <td colSpan={5} className="py-2 ps-9 text-sm text-muted-foreground">
                         {t(peopleNoteKey(status))}
                       </td>
                     </tr>
@@ -234,7 +234,7 @@ function TableRow({
           : "[&>td]:bg-card hover:[&>td]:bg-muted/60",
       )}
     >
-      <td className="sticky left-0 z-raised px-2">{name}</td>
+      <td className="sticky start-0 z-raised px-2">{name}</td>
       {children}
     </tr>
   );
@@ -286,8 +286,8 @@ function RowCells({ row, maxSpend, maxPrs }: { row: SpendRow; maxSpend: number; 
           <span className={cn(prStep === 3 && "dark:text-background")}>{formatCount(prs)}</span>
         </HeatCell>
       )}
-      <td className="px-3 text-right">{prs ? formatUsd(row.spend / prs) : "—"}</td>
-      <td className="px-3 text-right">{row.sessions === null ? "—" : formatCount(row.sessions)}</td>
+      <td className="px-3 text-end">{prs ? formatUsd(row.spend / prs) : "—"}</td>
+      <td className="px-3 text-end">{row.sessions === null ? "—" : formatCount(row.sessions)}</td>
     </>
   );
 }

@@ -135,7 +135,7 @@ function ActivityCard({
           yAxisWidth={isSpend ? 52 : 28}
           evenXTicks
           totalFor={(day) => totals.get(day)}
-          className="-ml-2 h-52"
+          className="-ms-2 h-52"
         />
       </div>
       <ChartTable
@@ -170,7 +170,7 @@ function ActivityCard({
                   aria-pressed={focused === key}
                   onClick={() => onSelect(key)}
                   className={cn(
-                    "flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
+                    "flex h-8 w-full items-center gap-2 rounded-md px-2 text-start text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
                     focused === key && "bg-muted",
                   )}
                 >

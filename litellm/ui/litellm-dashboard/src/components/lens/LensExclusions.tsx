@@ -106,7 +106,7 @@ export function LensExclusions({ adminId }: { adminId: string }) {
             <TableHeader>
               <TableRow>
                 <TableHead>{t("lensPrivacy.userId")}</TableHead>
-                <TableHead className="text-right">{t("lensPrivacy.actions")}</TableHead>
+                <TableHead className="text-end">{t("lensPrivacy.actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -120,7 +120,7 @@ export function LensExclusions({ adminId }: { adminId: string }) {
               {excludedIds.map((id) => (
                 <TableRow key={id}>
                   <TableCell className="font-mono">{id}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <Button
                       variant="outline"
                       size="sm"

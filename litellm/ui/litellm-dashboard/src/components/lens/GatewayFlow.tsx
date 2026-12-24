@@ -27,7 +27,7 @@ export const GatewayFlow = memo(function GatewayFlow({ gatewaySetup = false }: {
   const id = useId();
   return (
     <div className={gatewaySetup ? "" : "mt-5 sm:mt-6"}>
-      <div className="grid grid-cols-3 gap-3 text-left text-xs">
+      <div className="grid grid-cols-3 gap-3 text-start text-xs">
         <div>
           <p className="font-semibold">
             {gatewaySetup ? t("lensCollection.yourApps") : t("lensWorkspace.introduction.agents")}
@@ -50,7 +50,7 @@ export const GatewayFlow = memo(function GatewayFlow({ gatewaySetup = false }: {
             {t("lensWorkspace.introduction.infrastructure")}
           </p>
         </div>
-        <div className="text-right">
+        <div className="text-end">
           <p className="font-semibold">{t("lensWorkspace.frameTitle")}</p>
           <p
             hidden={gatewaySetup}
@@ -63,7 +63,7 @@ export const GatewayFlow = memo(function GatewayFlow({ gatewaySetup = false }: {
       <svg
         aria-hidden="true"
         viewBox="0 0 1000 200"
-        className={cn(styles.flowGraphic, "mt-2 h-auto w-full text-indigo-700 dark:text-indigo-300")}
+        className={cn(styles.flowGraphic, "rtl:-scale-x-100 mt-2 h-auto w-full text-indigo-700 dark:text-indigo-300")}
         focusable="false"
       >
         <defs>
@@ -182,7 +182,7 @@ export const GatewayFlow = memo(function GatewayFlow({ gatewaySetup = false }: {
       </svg>
       <p
         className={
-          gatewaySetup ? "hidden" : "ml-auto w-1/2 text-center font-mono text-xs text-indigo-700 dark:text-indigo-300"
+          gatewaySetup ? "hidden" : "ms-auto w-1/2 text-center font-mono text-xs text-indigo-700 dark:text-indigo-300"
         }
       >
         {t("lensWorkspace.introduction.nextRun")}
