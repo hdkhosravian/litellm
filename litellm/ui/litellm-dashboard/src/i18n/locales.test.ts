@@ -113,6 +113,18 @@ describe("fa.json", () => {
     expect(fa.adminPanel.ssoSettings.roles.proxyAdminViewer).toBe(viewer);
   });
 
+  it("keeps the blocking prerequisite and the logging warning for disabled callbacks", () => {
+    const hint = fa.customerPortal.common.blockHint;
+    expect(hint).toContain("فقط زمانی");
+    expect(hint).toContain("blocked_user_check");
+    expect(hint).toContain("litellm_settings.callbacks");
+    const callbacks = fa.teams.loggingSettings.disabledCallbacks;
+    expect(callbacks.label).toBe(fa.loggingSettingsView.disabledCallbacks);
+    for (const warning of [callbacks.help, callbacks.tooltip]) {
+      expect(warning).toContain("هیچ داده‌ای از گزارش‌های این کلید به آن‌ها ارسال نمی‌شود");
+    }
+  });
+
   it("keeps the warning about secrets in exported metadata", () => {
     expect(fa.usage.export.modal.includeMetadataNote).toContain("شناسایی همهٔ اطلاعات محرمانه تضمین‌شده نیست");
   });
