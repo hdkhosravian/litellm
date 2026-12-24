@@ -14,12 +14,12 @@ const columns: SimpleTableColumn<Row>[] = [
 ];
 
 describe("SimpleTable numeric columns", () => {
-  it("right-aligns the header and cells of a numeric column only", () => {
+  it("aligns only numeric headers and cells to the reading end", () => {
     render(<SimpleTable data={[{ name: "Alice", spend: 42 }]} columns={columns} />);
 
-    expect(screen.getByRole("columnheader", { name: "Spend" })).toHaveClass("text-right", "tabular-nums");
-    expect(screen.getByRole("cell", { name: "42" })).toHaveClass("text-right", "tabular-nums");
-    expect(screen.getByRole("columnheader", { name: "Name" })).not.toHaveClass("text-right");
-    expect(screen.getByRole("cell", { name: "Alice" })).not.toHaveClass("text-right");
+    expect(screen.getByRole("columnheader", { name: "Spend" })).toHaveClass("text-end", "tabular-nums");
+    expect(screen.getByRole("cell", { name: "42" })).toHaveClass("text-end", "tabular-nums");
+    expect(screen.getByRole("columnheader", { name: "Name" })).not.toHaveClass("text-end");
+    expect(screen.getByRole("cell", { name: "Alice" })).not.toHaveClass("text-end");
   });
 });

@@ -181,10 +181,10 @@ describe("sort contract – only backend-sortable columns are sortable", () => {
     });
   });
 
-  it("right-aligns Spend / Budget but not Team", () => {
+  it("aligns only Spend / Budget to the reading end", () => {
     renderTable();
-    expect(screen.getByRole("columnheader", { name: /Spend\s*\/\s*Budget/ })).toHaveClass("text-right");
-    expect(screen.getByRole("columnheader", { name: "Team" })).not.toHaveClass("text-right");
+    expect(screen.getByRole("columnheader", { name: /Spend\s*\/\s*Budget/ })).toHaveClass("text-end");
+    expect(screen.getByRole("columnheader", { name: "Team" })).not.toHaveClass("text-end");
   });
 
   it.each([

@@ -153,12 +153,12 @@ describe("TeamVirtualKeysTable", () => {
     });
   });
 
-  it("right-aligns the Spend (USD) and Budget (USD) columns", async () => {
+  it("aligns Spend (USD) and Budget (USD) to the reading end", async () => {
     renderWithProviders(<TeamVirtualKeysTable {...defaultProps} />);
 
-    expect(await screen.findByRole("columnheader", { name: "Spend (USD)" })).toHaveClass("text-right");
-    expect(screen.getByRole("columnheader", { name: "Budget (USD)" })).toHaveClass("text-right");
-    expect(screen.getByRole("columnheader", { name: "Key ID" })).not.toHaveClass("text-right");
+    expect(await screen.findByRole("columnheader", { name: "Spend (USD)" })).toHaveClass("text-end");
+    expect(screen.getByRole("columnheader", { name: "Budget (USD)" })).toHaveClass("text-end");
+    expect(screen.getByRole("columnheader", { name: "Key ID" })).not.toHaveClass("text-end");
   });
 
   it("should display keys in table when data is loaded", async () => {

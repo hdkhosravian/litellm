@@ -307,7 +307,7 @@ describe("MemberTable actions", () => {
 });
 
 describe("MemberTable numeric columns", () => {
-  it("right-aligns the header and cells of a numeric extra column only", () => {
+  it("aligns numeric extra columns to the reading end", () => {
     renderTable({
       members: [MEMBERS[0]],
       extraColumns: [
@@ -316,9 +316,9 @@ describe("MemberTable numeric columns", () => {
       ],
     });
 
-    expect(screen.getByRole("columnheader", { name: "Spend (USD)" })).toHaveClass("text-right", "tabular-nums");
-    expect(screen.getByRole("cell", { name: "$1.50" })).toHaveClass("text-right", "tabular-nums");
-    expect(screen.getByRole("columnheader", { name: "Joined" })).not.toHaveClass("text-right");
-    expect(screen.getByRole("cell", { name: "Aug 1" })).not.toHaveClass("text-right");
+    expect(screen.getByRole("columnheader", { name: "Spend (USD)" })).toHaveClass("text-end", "tabular-nums");
+    expect(screen.getByRole("cell", { name: "$1.50" })).toHaveClass("text-end", "tabular-nums");
+    expect(screen.getByRole("columnheader", { name: "Joined" })).not.toHaveClass("text-end");
+    expect(screen.getByRole("cell", { name: "Aug 1" })).not.toHaveClass("text-end");
   });
 });

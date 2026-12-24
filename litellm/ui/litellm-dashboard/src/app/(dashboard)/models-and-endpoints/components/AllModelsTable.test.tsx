@@ -300,8 +300,8 @@ describe("AllModelsTable", () => {
     const { rerender } = render(<AllModelsTable {...baseProps} />);
     expect(screen.getByText("$30")).toBeInTheDocument();
     expect(screen.getByText("$60")).toBeInTheDocument();
-    expect(screen.getByRole("cell", { name: /\$30/ })).toHaveClass("text-right");
-    expect(screen.getByRole("columnheader", { name: /costs/i })).toHaveClass("text-right");
+    expect(screen.getByRole("cell", { name: /\$30/ })).toHaveClass("text-end");
+    expect(screen.getByRole("columnheader", { name: /costs/i })).toHaveClass("text-end");
 
     rerender(<AllModelsTable {...baseProps} data={[makeModel({ input_cost: null, output_cost: null })]} />);
     expect(screen.queryByText(/^\$/)).not.toBeInTheDocument();

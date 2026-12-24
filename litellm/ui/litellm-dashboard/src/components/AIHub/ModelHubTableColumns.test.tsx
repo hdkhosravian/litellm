@@ -65,9 +65,9 @@ describe("getModelHubTableColumns", () => {
     expect(screen.getByText("128.0K / 16.4K")).toBeInTheDocument();
     expect(screen.getByText("$2.50")).toBeInTheDocument();
     expect(screen.getByText("$10.00")).toBeInTheDocument();
-    expect(screen.getByRole("cell", { name: "128.0K / 16.4K" })).toHaveClass("text-right");
-    expect(screen.getByRole("cell", { name: /\$2\.50/ })).toHaveClass("text-right");
-    expect(screen.getByRole("cell", { name: "gpt-4o" })).not.toHaveClass("text-right");
+    expect(screen.getByRole("cell", { name: "128.0K / 16.4K" })).toHaveClass("text-end");
+    expect(screen.getByRole("cell", { name: /\$2\.50/ })).toHaveClass("text-end");
+    expect(screen.getByRole("cell", { name: "gpt-4o" })).not.toHaveClass("text-end");
   });
 
   it("shows each custom tag as a badge and a dash when the model has none", () => {

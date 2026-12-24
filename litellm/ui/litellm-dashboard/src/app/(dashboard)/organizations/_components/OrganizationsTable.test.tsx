@@ -160,13 +160,13 @@ describe("OrganizationsTable", () => {
     }
   });
 
-  it("right-aligns the money and count columns only", () => {
+  it("aligns only money and count columns to the reading end", () => {
     renderWithProviders(<OrganizationsTable {...baseProps} organizations={[]} />);
     for (const header of ["Spend (USD)", "Budget (USD)", "Members"]) {
-      expect(screen.getByRole("columnheader", { name: header })).toHaveClass("text-right");
+      expect(screen.getByRole("columnheader", { name: header })).toHaveClass("text-end");
     }
     for (const header of ["Organization Name"]) {
-      expect(screen.getByRole("columnheader", { name: header })).not.toHaveClass("text-right");
+      expect(screen.getByRole("columnheader", { name: header })).not.toHaveClass("text-end");
     }
   });
 

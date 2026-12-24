@@ -33,10 +33,10 @@ describe("AgentsTable", () => {
     }
   });
 
-  it("right-aligns the Spend (USD) column", () => {
+  it("aligns Spend (USD) to the reading end", () => {
     render(<AgentsTable agents={[]} {...baseProps} />);
-    expect(screen.getByRole("columnheader", { name: "Spend (USD)" })).toHaveClass("text-right");
-    expect(screen.getByRole("columnheader", { name: "Agent Name" })).not.toHaveClass("text-right");
+    expect(screen.getByRole("columnheader", { name: "Spend (USD)" })).toHaveClass("text-end");
+    expect(screen.getByRole("columnheader", { name: "Agent Name" })).not.toHaveClass("text-end");
   });
 
   it("renders the agent's model and opens the detail view when the ID cell is clicked", async () => {
