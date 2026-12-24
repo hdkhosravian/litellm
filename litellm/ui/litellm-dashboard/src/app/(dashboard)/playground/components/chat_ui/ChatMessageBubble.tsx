@@ -2,6 +2,7 @@ import { Bot, User } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
+import { messageBlocks } from "@/components/chat_ui/messageBlocks";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { coy } from "react-syntax-highlighter/dist/esm/styles/prism";
 
@@ -46,10 +47,10 @@ function ChatMessageBubble({
   const isUser = message.role === "user";
 
   return (
-    <div className={`mb-4 min-w-0 ${isUser ? "text-right" : "text-left"}`}>
+    <div className={`mb-4 min-w-0 ${isUser ? "text-end" : "text-start"}`}>
       <div
         data-testid="message-surface"
-        className={`inline-block min-w-0 max-w-[92%] overflow-hidden rounded-lg border p-3 text-left text-card-foreground shadow-xs sm:max-w-[85%] sm:px-4 ${
+        className={`inline-block min-w-0 max-w-[92%] overflow-hidden rounded-lg border p-3 text-start text-card-foreground shadow-xs sm:max-w-[85%] sm:px-4 ${
           isUser ? "border-info/20 bg-info/10" : "border-border bg-card"
         }`}
       >
@@ -57,7 +58,7 @@ function ChatMessageBubble({
         <div className="mb-1.5 flex min-w-0 items-center gap-2">
           <div
             data-testid="message-avatar"
-            className={`flex items-center justify-center w-6 h-6 rounded-full mr-1 ${
+            className={`flex items-center justify-center w-6 h-6 rounded-full me-1 ${
               isUser ? "bg-info/20" : "bg-muted"
             }`}
           >
@@ -133,6 +134,7 @@ function ChatMessageBubble({
 
               <ReactMarkdown
                 components={{
+                  ...messageBlocks,
                   code({
                     node,
                     inline,
@@ -158,6 +160,7 @@ function ChatMessageBubble({
                       </SyntaxHighlighter>
                     ) : (
                       <code
+                        dir="ltr"
                         className={`${className} px-1.5 py-0.5 rounded-sm bg-muted text-sm font-mono`}
                         style={{ wordBreak: "break-word" }}
                         {...props}
@@ -166,7 +169,6 @@ function ChatMessageBubble({
                       </code>
                     );
                   },
-                  pre: ({ node, ...props }) => <pre style={{ overflowX: "auto", maxWidth: "100%" }} {...props} />,
                 }}
               >
                 {typeof message.content === "string" ? message.content : ""}

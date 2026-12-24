@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
+import { messageBlocks } from "@/components/chat_ui/messageBlocks";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { coy } from "react-syntax-highlighter/dist/esm/styles/prism";
 
@@ -45,8 +46,7 @@ const ReasoningContent: React.FC<ReasoningContentProps> = ({ reasoningContent })
           >
             <ReactMarkdown
               components={{
-                p: ({ node: _node, ...props }) => <p dir="auto" className="text-start" {...props} />,
-                li: ({ node: _node, ...props }) => <li dir="auto" className="text-start" {...props} />,
+                ...messageBlocks,
                 code({
                   node,
                   inline,
@@ -81,9 +81,6 @@ const ReasoningContent: React.FC<ReasoningContentProps> = ({ reasoningContent })
                     </code>
                   );
                 },
-                pre: ({ node, ...props }) => (
-                  <pre dir="ltr" style={{ overflowX: "auto", maxWidth: "100%" }} {...props} />
-                ),
               }}
             >
               {reasoningContent}

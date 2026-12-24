@@ -5,10 +5,6 @@ import { EndpointType } from "@/components/chat_ui/mode_endpoint_mapping";
 import { MessageType } from "@/components/chat_ui/types";
 
 // Mock child components to isolate bubble rendering logic
-vi.mock("react-markdown", () => ({
-  default: ({ children }: { children: string }) => <div data-testid="react-markdown">{children}</div>,
-}));
-
 vi.mock("react-syntax-highlighter", () => ({
   Prism: ({ children }: { children: string }) => <pre data-testid="syntax-highlighter">{children}</pre>,
 }));
@@ -73,14 +69,14 @@ const defaultProps = {
 };
 
 describe("ChatMessageBubble", () => {
-  it("should render a user message with right-aligned text", () => {
+  it("renders the user label and message", () => {
     render(<ChatMessageBubble {...defaultProps} message={{ role: "user", content: "Hello" }} />);
 
     expect(screen.getByText("user")).toBeInTheDocument();
     expect(screen.getByText("Hello")).toBeInTheDocument();
   });
 
-  it("should render an assistant message with left-aligned text", () => {
+  it("renders the assistant label and message", () => {
     render(<ChatMessageBubble {...defaultProps} message={{ role: "assistant", content: "Hi there" }} />);
 
     expect(screen.getByText("assistant")).toBeInTheDocument();
@@ -117,7 +113,17 @@ describe("ChatMessageBubble", () => {
   it("should render markdown content via ReactMarkdown", () => {
     render(<ChatMessageBubble {...defaultProps} message={{ role: "assistant", content: "**bold text**" }} />);
 
-    expect(screen.getByTestId("react-markdown")).toHaveTextContent("**bold text**");
+    expect(screen.getByText("bold text")).toBeInTheDocument();
+  });
+
+  it("isolates technical content from neighboring Persian and English blocks", () => {
+    const content = "وضعیت درخواست\n\n- Completed\n- پاسخ آماده است\n\n`req-123/abc`";
+    render(<ChatMessageBubble {...defaultProps} message={{ role: "assistant", content }} />);
+
+    expect(screen.getByText("وضعیت درخواست")).toHaveAttribute("dir", "auto");
+    expect(screen.getByText("Completed")).toHaveAttribute("dir", "auto");
+    expect(screen.getByText("پاسخ آماده است")).toHaveAttribute("dir", "auto");
+    expect(screen.getByText("req-123/abc")).toHaveAttribute("dir", "ltr");
   });
 
   it("should render an image when isImage is true", () => {

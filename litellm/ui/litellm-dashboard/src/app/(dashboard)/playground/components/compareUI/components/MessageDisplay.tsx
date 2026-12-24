@@ -1,6 +1,7 @@
 import { Bot, Loader2, UserRound } from "lucide-react";
 import React from "react";
 import ReactMarkdown from "react-markdown";
+import { messageBlocks } from "@/components/chat_ui/messageBlocks";
 import { useTranslation } from "react-i18next";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { coy } from "react-syntax-highlighter/dist/esm/styles/prism";
@@ -66,6 +67,7 @@ export function MessageDisplay({ messages, isLoading }: MessageDisplayProps) {
       <ChatImageRenderer message={message} />
       <ReactMarkdown
         components={{
+          ...messageBlocks,
           code({
             node,
             inline,
@@ -74,7 +76,7 @@ export function MessageDisplay({ messages, isLoading }: MessageDisplayProps) {
             ...props
           }: React.ComponentPropsWithoutRef<"code"> & {
             inline?: boolean;
-            node?: any;
+            node?: unknown;
           }) {
             const match = /language-(\w+)/.exec(className || "");
             return !inline && match ? (
@@ -90,12 +92,11 @@ export function MessageDisplay({ messages, isLoading }: MessageDisplayProps) {
                 {String(children).replace(/\n$/, "")}
               </SyntaxHighlighter>
             ) : (
-              <code className={`${className} px-1.5 py-0.5 rounded-sm bg-muted text-sm font-mono`} {...props}>
+              <code dir="ltr" className={`${className} px-1.5 py-0.5 rounded-sm bg-muted text-sm font-mono`} {...props}>
                 {children}
               </code>
             );
           },
-          pre: ({ node, ...props }) => <pre style={{ overflowX: "auto", maxWidth: "100%" }} {...props} />,
         }}
       >
         {typeof message.content === "string" ? message.content : ""}
@@ -131,10 +132,10 @@ export function MessageDisplay({ messages, isLoading }: MessageDisplayProps) {
                     <Bot size={16} />
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-foreground">{displayModel}</span>
+                    <bdi className="text-sm font-semibold text-foreground">{displayModel}</bdi>
                     {assistantMessage.toolName && (
                       <span className="rounded-sm bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-                        {assistantMessage.toolName}
+                        <bdi dir="ltr">{assistantMessage.toolName}</bdi>
                       </span>
                     )}
                   </div>
