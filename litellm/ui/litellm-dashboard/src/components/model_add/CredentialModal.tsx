@@ -333,7 +333,7 @@ function CredentialModalForm({
                 </SimpleTooltip>
 
                 <div>
-                  <Button variant="outline" className="mr-2.5" onClick={closeAndReset}>
+                  <Button variant="outline" className="me-2.5" onClick={closeAndReset}>
                     {t("modelAdd.credentialModal.cancel")}
                   </Button>
                   <Button type="submit">

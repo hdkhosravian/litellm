@@ -73,7 +73,7 @@ const UtteranceInput = ({ value, onChange }: UtteranceInputProps) => {
   return (
     <div className="flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent px-2.5 py-1.5 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30">
       {value.map((utterance) => (
-        <Badge key={utterance} variant="secondary" className="max-w-full gap-1 pr-1">
+        <Badge key={utterance} variant="secondary" className="max-w-full gap-1 pe-1">
           <span className="truncate">{utterance}</span>
           <button
             type="button"
@@ -242,7 +242,7 @@ const RouterConfigBuilder: React.FC<RouterConfigBuilderProps> = ({ modelInfo, va
                 >
                   <div className="flex items-center gap-2 px-4 py-3">
                     <CollapsibleTrigger
-                      render={<button type="button" className="flex min-w-0 flex-1 items-center gap-2 text-left" />}
+                      render={<button type="button" className="flex min-w-0 flex-1 items-center gap-2 text-start" />}
                     >
                       <ChevronDown
                         className={`size-4 shrink-0 text-muted-foreground transition-transform ${isExpanded ? "rotate-180" : ""}`}

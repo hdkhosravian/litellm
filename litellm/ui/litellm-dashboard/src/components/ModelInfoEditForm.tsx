@@ -126,7 +126,7 @@ const FieldLabel: React.FC<{ htmlFor?: string; children: React.ReactNode }> = ({
 const Hint: React.FC<{ text: string }> = ({ text }) => (
   <Tooltip>
     <TooltipTrigger
-      render={<CircleHelp className="ml-1 inline size-3.5 shrink-0 cursor-help text-muted-foreground" />}
+      render={<CircleHelp className="ms-1 inline size-3.5 shrink-0 cursor-help text-muted-foreground" />}
     />
     <TooltipContent className="max-w-xs">{text}</TooltipContent>
   </Tooltip>

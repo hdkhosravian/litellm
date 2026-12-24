@@ -88,7 +88,7 @@ function ModelInformationCell({
           <button
             type="button"
             onClick={() => onOpen(model.model_info.id)}
-            className="max-w-72 truncate rounded-sm text-left text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+            className="max-w-72 truncate rounded-sm text-start text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
             title={displayName}
           >
             {displayName}

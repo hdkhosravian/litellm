@@ -138,7 +138,7 @@ const ModelRetrySettingsTab = ({
                 <td className="text-sm">
                   <span>{exceptionType}</span>
                   {!isGlobalScope && (
-                    <span className="ml-2 text-xs text-muted-foreground">
+                    <span className="ms-2 text-xs text-muted-foreground">
                       {t("modelsAndEndpoints.modelRetrySettingsTab.inheritedValue", { value: inheritedValue })}
                     </span>
                   )}

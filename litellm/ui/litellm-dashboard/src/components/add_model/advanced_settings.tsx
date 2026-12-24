@@ -122,7 +122,7 @@ const AdvancedSettings: React.FC<AdvancedSettingsProps> = ({
   return (
     <>
       <Collapsible className="mt-2 mb-4 overflow-hidden rounded-lg border">
-        <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-left">
+        <CollapsibleTrigger className="group/section flex w-full items-center justify-between px-4 py-3 text-start">
           <b>{t("addModel.advancedSettings.title")}</b>
           <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/section:rotate-180" />
         </CollapsibleTrigger>
@@ -151,7 +151,7 @@ const AdvancedSettings: React.FC<AdvancedSettingsProps> = ({
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                      <Info className="ms-1 inline size-3.5 align-text-bottom" />
                     </a>
                   </SimpleTooltip>
                 </span>
@@ -181,7 +181,7 @@ const AdvancedSettings: React.FC<AdvancedSettingsProps> = ({
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
                     >
-                      <Info className="ml-1 inline size-3.5 align-text-bottom" />
+                      <Info className="ms-1 inline size-3.5 align-text-bottom" />
                     </a>
                   </SimpleTooltip>
                 </span>
@@ -326,7 +326,7 @@ const AdvancedSettings: React.FC<AdvancedSettingsProps> = ({
             )}
 
             {customPricing && (
-              <div className="ml-6 pl-4 border-l-2 border-border">
+              <div className="ms-6 ps-4 border-s-2 border-border">
                 <MountedFormField
                   name="pricing_model"
                   label={t("addModel.advancedSettings.pricingModel")}

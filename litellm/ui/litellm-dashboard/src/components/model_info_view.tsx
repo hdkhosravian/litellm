@@ -401,7 +401,7 @@ export default function ModelInfoView({
     return (
       <div className="p-4">
         <Button variant="ghost" onClick={onClose} className="mb-4">
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="size-4 rtl:-scale-x-100" />
           {t("modelInfoView.backToModels")}
         </Button>
         <p className="text-sm">{t("modelInfoView.loading")}</p>
@@ -414,7 +414,7 @@ export default function ModelInfoView({
     return (
       <div className="p-4">
         <Button variant="ghost" onClick={onClose} className="mb-4">
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="size-4 rtl:-scale-x-100" />
           {t("modelInfoView.backToModels")}
         </Button>
         <p className="text-sm">{t("modelInfoView.notFound")}</p>
@@ -523,20 +523,20 @@ export default function ModelInfoView({
       <div className="flex justify-between items-center mb-6">
         <div>
           <Button variant="ghost" onClick={onClose} className="mb-4">
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="size-4 rtl:-scale-x-100" />
             {t("modelInfoView.backToModels")}
           </Button>
           <h2 className="text-xl font-semibold">
             {t("modelInfoView.header.publicModelName", { name: getDisplayModelName(modelData) })}
           </h2>
           <div className="flex items-center cursor-pointer">
-            <span className="text-sm text-muted-foreground font-mono">{modelData.model_info.id}</span>
+            <span dir="ltr" className="text-sm text-muted-foreground font-mono">{modelData.model_info.id}</span>
             <Button
               variant="ghost"
               size="icon-xs"
               aria-label={t("modelInfoView.header.copyModelId")}
               onClick={() => copyToClipboard(modelData.model_info.id, "model-id")}
-              className={`left-2 z-raised transition-all duration-200 ${
+              className={`ms-2 z-raised transition-all duration-200 ${
                 copiedStates["model-id"]
                   ? "text-success bg-success/10 border-success/20"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"

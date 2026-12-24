@@ -38,7 +38,7 @@ export default function CustomDimensionRows({ rows, disabled, onChange, onWeight
     <div className="space-y-4">
       {rows.map((row, index) => (
         <fieldset key={row.id} className="min-w-0 space-y-3 rounded-md border p-3">
-          <legend className="float-left text-sm font-semibold">
+          <legend className="float-start text-sm font-semibold">
             {t("addModel.customDimensionRows.legend", { number: index + 1 })}
           </legend>
           <div className="flex items-center gap-2">

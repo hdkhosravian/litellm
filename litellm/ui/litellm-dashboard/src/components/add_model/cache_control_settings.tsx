@@ -51,7 +51,7 @@ const LabelWithHint: React.FC<{ label: string; hint: string }> = ({ label, hint 
               <button
                 type="button"
                 aria-label={t("addModel.cacheControlSettings.labelHelp", { label })}
-                className="ml-1 inline-flex cursor-help items-center rounded-sm text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="ms-1 inline-flex cursor-help items-center rounded-sm text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             }
           >
@@ -82,7 +82,7 @@ const CacheControlInjectionPoints: React.FC<CacheControlInjectionPointsProps> = 
     onChange?.(points.map((existing, position) => (position === index ? point : existing)));
 
   return (
-    <div className="ml-6 border-l-2 border-border pl-4">
+    <div className="ms-6 border-s-2 border-border ps-4">
       <p className="mb-4 block text-sm text-muted-foreground">{t(CACHE_CONTROL_DESCRIPTION)}</p>
 
       {points.map((point, index) => (
@@ -167,7 +167,7 @@ const CacheControlInjectionPoints: React.FC<CacheControlInjectionPointsProps> = 
         className="w-full border-dashed"
         onClick={() => onChange?.([...points, NEW_CACHE_CONTROL_POINT])}
       >
-        <Plus className="mr-2 size-4" />
+        <Plus className="me-2 size-4" />
         {t("addModel.cacheControlSettings.addPoint")}
       </Button>
     </div>

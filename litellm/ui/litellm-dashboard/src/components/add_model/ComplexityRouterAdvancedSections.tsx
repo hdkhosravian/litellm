@@ -374,8 +374,8 @@ const ComplexityRouterAdvancedSections: React.FC<ComplexityRouterAdvancedSection
           }
           className="border-b border-border last:border-b-0"
         >
-          <CollapsibleTrigger className="group flex w-full items-center gap-2 px-4 py-3 text-left font-medium">
-            <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-data-panel-open:rotate-90" />
+          <CollapsibleTrigger className="group flex w-full items-center gap-2 px-4 py-3 text-start font-medium">
+            <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform rtl:-scale-x-100 group-data-panel-open:rotate-90 group-data-panel-open:rtl:scale-x-100" />
             {group.label}
           </CollapsibleTrigger>
           <CollapsibleContent className="space-y-6 px-4 pb-4">

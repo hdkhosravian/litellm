@@ -308,7 +308,7 @@ const ModelGroupAliasSettings: React.FC<ModelGroupAliasSettingsProps> = ({
                   disabled={addDisabled}
                   className={`flex items-center px-4 py-2 rounded-md text-sm ${addDisabled ? "bg-border text-muted-foreground cursor-not-allowed" : "bg-success text-success-foreground hover:bg-success/80"}`}
                 >
-                  <PlusCircleIcon className="w-4 h-4 mr-1" />
+                  <PlusCircleIcon className="w-4 h-4 me-1" />
                   {t("modelGroupAliasSettings.add.submit")}
                 </button>
               </div>

@@ -24,8 +24,8 @@ const RoutingOptions = ({
   }
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="rounded-lg border bg-muted/40">
-      <CollapsibleTrigger className="group flex w-full flex-wrap items-center gap-2 px-4 py-3 text-left font-medium">
-        <ChevronRight className="size-4 transition-transform group-data-panel-open:rotate-90" />
+      <CollapsibleTrigger className="group flex w-full flex-wrap items-center gap-2 px-4 py-3 text-start font-medium">
+        <ChevronRight className="size-4 transition-transform rtl:-scale-x-100 group-data-panel-open:rotate-90 group-data-panel-open:rtl:scale-x-100" />
         {label}
         {summary && <span className="text-xs font-normal text-muted-foreground">{summary}</span>}
       </CollapsibleTrigger>

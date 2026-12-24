@@ -118,7 +118,7 @@ const HowClassificationWorks: React.FC<{ value: ComplexityRouterConfigValue }> =
               : t("addModel.classificationMethodConfig.howItWorks.selectsReasoning"))}
         </span>
         {scorerRuns && ranges && (
-          <ul className="mt-2 pl-5 text-[13px] text-muted-foreground">
+          <ul className="mt-2 ps-5 text-[13px] text-muted-foreground">
             <li>
               <strong>{effectiveTierDisplayLabel("SIMPLE", value.tier_labels, t)}</strong>:{" "}
               {t("addModel.classificationMethodConfig.howItWorks.scoreBelow", { max: ranges.simpleMedium })}

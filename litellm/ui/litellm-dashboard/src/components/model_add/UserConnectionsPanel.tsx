@@ -78,7 +78,7 @@ export default function UserConnectionsPanel() {
             <TableHead>{t("modelAdd.userConnectionsPanel.credential")}</TableHead>
             <TableHead>{t("modelAdd.userConnectionsPanel.provider")}</TableHead>
             <TableHead>{t("modelAdd.userConnectionsPanel.status")}</TableHead>
-            <TableHead className="text-right">{t("modelAdd.userConnectionsPanel.actions")}</TableHead>
+            <TableHead className="text-end">{t("modelAdd.userConnectionsPanel.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -123,7 +123,7 @@ export default function UserConnectionsPanel() {
                   <Badge variant="outline">{t("modelAdd.userConnectionsPanel.notConnected")}</Badge>
                 )}
               </TableCell>
-              <TableCell className="text-right">{renderAction(connection)}</TableCell>
+              <TableCell className="text-end">{renderAction(connection)}</TableCell>
             </TableRow>
           ))}
         </TableBody>

@@ -72,14 +72,14 @@ export function ClassifierOption({
               )
             )}
           </span>
-          <span className={`text-xs leading-5 text-muted-foreground ${exhausted ? "pr-28" : ""}`}>{description}</span>
+          <span className={`text-xs leading-5 text-muted-foreground ${exhausted ? "pe-28" : ""}`}>{description}</span>
         </span>
       </DropdownMenuRadioItem>
       {fresh && exhausted && (
         <DropdownMenuItem
           render={<a href={AUTO_ROUTER_CONTACT_URL} target="_blank" rel="noopener noreferrer" />}
           aria-label={t("addModel.autoRouterClassifierTabs.option.talkToTeamAriaLabel", { label })}
-          className="absolute top-9 right-8 cursor-pointer px-0 py-0 text-xs leading-5 font-medium text-blue-600 focus:text-blue-600 hover:underline dark:text-blue-400 dark:focus:text-blue-400"
+          className="absolute top-9 end-8 cursor-pointer px-0 py-0 text-xs leading-5 font-medium text-blue-600 focus:text-blue-600 hover:underline dark:text-blue-400 dark:focus:text-blue-400"
         >
           {t("addModel.autoRouterClassifierTabs.option.talkToTeam")}
         </DropdownMenuItem>
@@ -113,7 +113,7 @@ export function ClassifierMenu({
         aria-label={label}
         render={<Button variant="outline" className="w-full justify-between font-normal" />}
       >
-        <span className="flex-1 text-left">{selectedLabel}</span>
+        <span className="flex-1 text-start">{selectedLabel}</span>
         {feature ? (
           <AutoRouterAllowanceLabel feature={feature} />
         ) : (

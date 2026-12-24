@@ -287,8 +287,8 @@ const ForecastClassifierConfig = ({ value, onChange, modelOptions, effortOptions
           className={section === "advanced" ? undefined : "rounded-lg border"}
         >
           {section === "all" && (
-            <CollapsibleTrigger className="group flex w-full items-center gap-2 px-4 py-3 text-left font-medium">
-              <ChevronRight className="size-4 transition-transform group-data-panel-open:rotate-90" />
+            <CollapsibleTrigger className="group flex w-full items-center gap-2 px-4 py-3 text-start font-medium">
+              <ChevronRight className="size-4 transition-transform rtl:-scale-x-100 group-data-panel-open:rotate-90 group-data-panel-open:rtl:scale-x-100" />
               {t("addModel.forecastClassifierConfig.options.title")}
             </CollapsibleTrigger>
           )}

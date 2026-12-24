@@ -149,7 +149,7 @@ const HeuristicScoringConfig: React.FC<HeuristicScoringConfigProps> = ({ value, 
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen} className="mt-4">
-      <CollapsibleTrigger render={<button type="button" className="flex w-full items-center gap-2 text-left" />}>
+      <CollapsibleTrigger render={<button type="button" className="flex w-full items-center gap-2 text-start" />}>
         <ChevronDown
           className={`size-4 shrink-0 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`}
         />
@@ -165,7 +165,7 @@ const HeuristicScoringConfig: React.FC<HeuristicScoringConfigProps> = ({ value, 
       </CollapsibleTrigger>
 
       <CollapsibleContent>
-        <div className="mt-3 space-y-6 pl-6">
+        <div className="mt-3 space-y-6 ps-6">
           <p className="text-xs text-muted-foreground">{t("addModel.heuristicScoringConfig.description")}</p>
 
           {isPending ? (

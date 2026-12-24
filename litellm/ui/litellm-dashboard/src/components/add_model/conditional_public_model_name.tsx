@@ -41,7 +41,7 @@ const tooltipCodeClassName = "rounded-sm bg-background/20 px-1 py-0.5 font-mono 
 const ANTHROPIC_1M_HEADERS = JSON.stringify({ extra_headers: { "anthropic-beta": "context-1m-2025-08-07" } }, null, 2);
 
 const publicNameTooltipContent = (
-  <div className="flex flex-col gap-2 text-left font-normal">
+  <div className="flex flex-col gap-2 text-start font-normal">
     <div>
       <Trans i18nKey="addModel.conditionalPublicModelName.publicNameDescription" />
     </div>
