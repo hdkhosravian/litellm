@@ -1,3 +1,4 @@
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { HotkeysProvider } from "react-hotkeys-hook";
 import { useState } from "react";
@@ -209,6 +210,21 @@ describe("Inspector", () => {
     expect(onSelectedChange).not.toHaveBeenCalled();
     fireEvent.mouseDown(screen.getByText("outside"));
     expect(onSelectedChange).toHaveBeenCalledExactlyOnceWith(null);
+  });
+
+  it("moves the resize handle in the arrow direction when the panel opens on the left", () => {
+    window.localStorage.setItem(STORAGE_KEY, "800");
+    render(
+      <DirectionProvider direction="rtl">
+        <Notes initial={notes[0]} />
+      </DirectionProvider>,
+    );
+
+    const handle = screen.getByRole("separator", { name: "Resize note panel" });
+    fireEvent.keyDown(handle, { key: "ArrowRight" });
+    expect(panel()).toHaveStyle({ width: "832px" });
+    fireEvent.keyDown(handle, { key: "ArrowLeft" });
+    expect(panel()).toHaveStyle({ width: "800px" });
   });
 
   it("remembers a resized width per storage key and restores it after full screen", () => {

@@ -14,9 +14,9 @@ import { TableBody, TableCell, TableHead, TableHeader } from "@/components/ui/ta
 import { cn } from "@/lib/cva.config";
 
 const OVERSCAN_ROWS = 12;
-const NUMERIC = "text-right tabular-nums";
+const NUMERIC = "text-end tabular-nums";
 const ROW =
-  "cursor-pointer border-b border-border/60 transition-colors duration-150 hover:bg-trace-row-hover focus-visible:outline-2 focus-visible:outline-ring data-[state=selected]:bg-trace-row-selected data-[state=selected]:shadow-[inset_2px_0_0_var(--trace-brand)] data-[state=selected]:hover:bg-trace-row-selected motion-reduce:transition-none";
+  "cursor-pointer border-b border-border/60 transition-colors duration-150 hover:bg-trace-row-hover focus-visible:outline-2 focus-visible:outline-ring data-[state=selected]:bg-trace-row-selected data-[state=selected]:shadow-[inset_2px_0_0_var(--trace-brand)] rtl:data-[state=selected]:shadow-[inset_-2px_0_0_var(--trace-brand)] data-[state=selected]:hover:bg-trace-row-selected motion-reduce:transition-none";
 
 interface InspectorTableState<T> {
   readonly table: TanStackTable<T>;
@@ -53,7 +53,7 @@ function Root<T>({ table, className, children, ...props }: RootProps<T>) {
 function Grid({ className, children, ...props }: ComponentProps<"table">) {
   const { table } = useInspectorTable();
   return (
-    <table data-slot="table" className={cn("w-full table-fixed border-collapse text-left", className)} {...props}>
+    <table data-slot="table" className={cn("w-full table-fixed border-collapse text-start", className)} {...props}>
       <colgroup>
         {table.getVisibleLeafColumns().map((column) => (
           <col key={column.id} style={{ width: column.columnDef.size }} />
@@ -144,7 +144,7 @@ const SKELETON_WIDTHS = ["w-[58%]", "w-[44%]", "w-[70%]", "w-[50%]", "w-[64%]", 
 
 type SkeletonRowProps = ComponentProps<"tr"> & { readonly index: number };
 
-/** One placeholder row shaped by the visible columns: `meta.renderSkeleton` wins, numeric cells right-align. */
+/** One placeholder row shaped by the visible columns: `meta.renderSkeleton` wins, numeric cells align to the inline end. */
 function SkeletonRow({ index, className, ...props }: SkeletonRowProps) {
   const { table } = useInspectorTable();
   return (
@@ -160,7 +160,7 @@ function SkeletonRow({ index, className, ...props }: SkeletonRowProps) {
                 className={cn(
                   "h-3",
                   SKELETON_WIDTHS[(index + position) % SKELETON_WIDTHS.length],
-                  meta?.numeric && "ml-auto",
+                  meta?.numeric && "ms-auto",
                 )}
               />
             )}
@@ -187,8 +187,8 @@ function Indent<T>({
     const last = row.getParentRow()?.subRows.at(-1)?.id === row.id;
     return (
       <span aria-hidden="true" className={cn("relative w-6 shrink-0", className)}>
-        <span className={cn("absolute top-0 left-3 w-px bg-border", last ? "h-1/2" : "h-full")} />
-        <span className="absolute top-1/2 left-3 h-px w-3 bg-border" />
+        <span className={cn("absolute top-0 start-3 w-px bg-border", last ? "h-1/2" : "h-full")} />
+        <span className="absolute top-1/2 start-3 h-px w-3 bg-border" />
       </span>
     );
   }
@@ -208,7 +208,7 @@ function Indent<T>({
       <ChevronRight
         className={cn(
           "size-3.5 transition-transform duration-150 motion-reduce:transition-none",
-          expanded && "rotate-90",
+          expanded ? "rotate-90" : "rtl:-scale-x-100",
         )}
       />
     </button>

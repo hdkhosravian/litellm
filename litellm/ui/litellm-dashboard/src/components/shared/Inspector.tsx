@@ -1,5 +1,6 @@
 "use client";
 
+import { useDirection } from "@base-ui/react/direction-provider";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { ArrowLeft, ChevronDown, ChevronsRight, ChevronUp, Maximize2, Minimize2, X } from "lucide-react";
@@ -23,7 +24,7 @@ import { useShortcut } from "@/components/shared/useShortcut";
 import { cn } from "@/lib/cva.config";
 
 const MIN_WIDTH = 700;
-const MIN_LEFT_GAP = 100;
+const MIN_LIST_GAP = 100;
 const DEFAULT_FRACTION = 0.56;
 const KEY_STEP = 32;
 const ROW_SLOT = "inspector-row";
@@ -31,7 +32,7 @@ const OVERLAYS = "[data-slot='sheet-overlay'], [data-slot='dialog-overlay'], [da
 const KEEPS_PANEL_OPEN = `[data-slot='${ROW_SLOT}'], [role='dialog'], [role='menu'], [role='listbox'], [data-radix-popper-content-wrapper], ${OVERLAYS}`;
 
 export const clampPanelWidth = (width: number, viewport: number): number => {
-  const max = Math.max(Math.min(MIN_WIDTH, viewport), viewport - MIN_LEFT_GAP);
+  const max = Math.max(Math.min(MIN_WIDTH, viewport), viewport - MIN_LIST_GAP);
   return Math.round(Math.min(Math.max(width, Math.min(MIN_WIDTH, max)), max));
 };
 
@@ -188,6 +189,7 @@ function useExitPresence<T>(item: T | null, itemKey: (item: T) => string) {
 
 function ResizeHandle({ noun, width, onResize }: { noun: string; width: number; onResize: (width: number) => void }) {
   const { t } = useTranslation();
+  const rtl = useDirection() === "rtl";
   const [dragging, setDragging] = useState(false);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -196,12 +198,12 @@ function ResizeHandle({ noun, width, onResize }: { noun: string; width: number; 
     setDragging(true);
   };
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (dragging) onResize(window.innerWidth - event.clientX);
+    if (dragging) onResize(rtl ? event.clientX : window.innerWidth - event.clientX);
   };
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowLeft") onResize(width + KEY_STEP);
-    else if (event.key === "ArrowRight") onResize(width - KEY_STEP);
-    else return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const expandKey = rtl ? "ArrowRight" : "ArrowLeft";
+    onResize(width + (event.key === expandKey ? KEY_STEP : -KEY_STEP));
     event.preventDefault();
     event.stopPropagation();
   };
@@ -219,7 +221,7 @@ function ResizeHandle({ noun, width, onResize }: { noun: string; width: number; 
       onPointerUp={() => setDragging(false)}
       onPointerCancel={() => setDragging(false)}
       onKeyDown={onKeyDown}
-      className="group/handle absolute inset-y-0 -left-2.5 z-raised flex w-5 cursor-col-resize justify-center outline-none"
+      className="group/handle absolute inset-y-0 -start-2.5 z-raised flex w-5 cursor-col-resize justify-center outline-none"
     >
       <span
         className={cn(
@@ -262,7 +264,7 @@ function Header() {
   return (
     <div data-slot="inspector-header" className="flex h-[37px] shrink-0 items-center gap-1 border-b border-border px-2">
       <HeaderButton label={t("shared.inspector.close")} onClick={close}>
-        <ChevronsRight className="size-4" />
+        <ChevronsRight className="size-4 rtl:-scale-x-100" />
       </HeaderButton>
       <span className="mx-1 h-4 w-px bg-border" />
       <HeaderButton
@@ -276,11 +278,11 @@ function Header() {
         <ChevronUp className="size-4" />
       </HeaderButton>
       {index >= 0 && (
-        <span className="ml-1 font-mono text-[11px] text-muted-foreground tabular-nums">
+        <span className="ms-1 font-mono text-[11px] text-muted-foreground tabular-nums">
           {index + 1} / {total}
         </span>
       )}
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ms-auto flex items-center gap-1">
         <HeaderButton
           label={fullScreen ? t("shared.inspector.exitFullScreen") : t("shared.inspector.enterFullScreen")}
           onClick={() => setFullScreen(!fullScreen)}
@@ -301,7 +303,7 @@ export interface InspectorPanelProps<T> {
   readonly children: (item: T) => ReactNode;
 }
 
-/** Resizable right-hand panel showing the open item; the list stays clickable beside it. */
+/** Resizable panel at the inline end showing the open item; the list stays clickable beside it. */
 function Panel<T>({ label, testId, children }: InspectorPanelProps<T>) {
   const { selected, itemKey, noun, storageKey, fullScreen, close } = useInspector<T>();
   const [width, setWidth] = usePanelWidth(storageKey);
@@ -327,7 +329,7 @@ function Panel<T>({ label, testId, children }: InspectorPanelProps<T>) {
         if (event.target === event.currentTarget) onExited();
       }}
       className={cn(
-        "fixed inset-y-0 right-0 z-overlay flex origin-right flex-col bg-background shadow-[0_10px_15px_-3px_rgba(16,24,40,0.1),0_4px_6px_-4px_rgba(16,24,40,0.1)] motion-reduce:animate-none",
+        "fixed inset-y-0 end-0 z-overlay flex origin-right rtl:origin-left rtl:[--trace-drawer-offset:-2rem] flex-col bg-background shadow-[0_10px_15px_-3px_rgba(16,24,40,0.1),0_4px_6px_-4px_rgba(16,24,40,0.1)] motion-reduce:animate-none",
         closing ? "animate-trace-drawer-out" : "animate-trace-drawer-in",
       )}
     >
@@ -346,9 +348,9 @@ function BackLink({ label, onClick }: { label: string; onClick: () => void }) {
       type="button"
       onClick={onClick}
       data-slot="inspector-back"
-      className="-ml-1 inline-flex max-w-full items-center gap-1 rounded px-1 text-xs text-muted-foreground hover:text-foreground"
+      className="-ms-1 inline-flex max-w-full items-center gap-1 rounded px-1 text-xs text-muted-foreground hover:text-foreground"
     >
-      <ArrowLeft aria-hidden="true" className="size-3 shrink-0" />
+      <ArrowLeft aria-hidden="true" className="size-3 shrink-0 rtl:-scale-x-100" />
       <span className="truncate">{label}</span>
     </button>
   );
