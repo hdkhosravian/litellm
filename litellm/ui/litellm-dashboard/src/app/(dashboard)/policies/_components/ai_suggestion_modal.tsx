@@ -760,7 +760,7 @@ const AiSuggestionModal: React.FC<AiSuggestionModalProps> = ({
                         >
                           <div className="flex items-center space-x-1.5">
                             {isCollapsed ? (
-                              <ChevronRight className="size-3 text-muted-foreground" />
+                              <ChevronRight className="rtl:-scale-x-100 size-3 text-muted-foreground" />
                             ) : (
                               <ChevronDown className="size-3 text-muted-foreground" />
                             )}
@@ -866,7 +866,7 @@ const AiSuggestionModal: React.FC<AiSuggestionModalProps> = ({
             <div>
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 {t("policies.aiSuggestionModal.input.modelLabel")}
-                <span className="text-destructive ml-0.5">*</span>
+                <span className="text-destructive ms-0.5">*</span>
               </label>
               <SearchSelect
                 options={availableModels.map((m) => ({ label: m, value: m }))}
@@ -891,7 +891,7 @@ const AiSuggestionModal: React.FC<AiSuggestionModalProps> = ({
                 {attackExamples.map((example, index) => (
                   <div key={index} className="relative group">
                     <textarea
-                      className="w-full rounded-lg border border-border px-3.5 py-2.5 pr-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-info focus:ring-1 focus:ring-ring overflow-hidden"
+                      className="w-full rounded-lg border border-border px-3.5 py-2.5 pe-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-info focus:ring-1 focus:ring-ring overflow-hidden"
                       rows={1}
                       style={{ minHeight: "40px", resize: "none" }}
                       placeholder={t("policies.aiSuggestionModal.input.examplePlaceholder", {
@@ -911,7 +911,7 @@ const AiSuggestionModal: React.FC<AiSuggestionModalProps> = ({
                     {attackExamples.length > 1 && (
                       <button
                         onClick={() => handleRemoveExample(index)}
-                        className="absolute top-2.5 right-2.5 text-muted-foreground hover:text-destructive transition-colors opacity-0 group-hover:opacity-100"
+                        className="absolute top-2.5 end-2.5 text-muted-foreground hover:text-destructive transition-colors opacity-0 group-hover:opacity-100"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -990,13 +990,13 @@ const AiSuggestionModal: React.FC<AiSuggestionModalProps> = ({
               /* Side-by-side layout: suggestions left, test panel right */
               <div className="flex gap-6" style={{ minHeight: "500px", maxHeight: "70vh" }}>
                 {/* Left: suggestions */}
-                <div className="w-1/2 overflow-y-auto pr-2">{renderSuggestionsList()}</div>
+                <div className="w-1/2 overflow-y-auto pe-2">{renderSuggestionsList()}</div>
                 {/* Right: test panel */}
-                <div className="w-1/2 border-l border-border pl-6 overflow-y-auto">{renderTestPanel()}</div>
+                <div className="w-1/2 border-s border-border ps-6 overflow-y-auto">{renderTestPanel()}</div>
               </div>
             ) : (
               /* Normal single-column layout */
-              <div className="max-h-[520px] overflow-y-auto pr-1">{renderSuggestionsList()}</div>
+              <div className="max-h-[520px] overflow-y-auto pe-1">{renderSuggestionsList()}</div>
             )}
 
             {/* Footer */}

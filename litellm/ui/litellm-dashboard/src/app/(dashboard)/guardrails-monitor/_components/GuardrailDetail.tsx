@@ -133,7 +133,7 @@ export function GuardrailDetail({ guardrailId, onBack, accessToken = null, start
   if (detailError && !detailData) {
     return (
       <div>
-        <Button variant="link" onClick={onBack} className="mb-4 pl-0">
+        <Button variant="link" onClick={onBack} className="mb-4 ps-0">
           <ArrowLeft className="size-4" />
           {t("guardrailsMonitor.detail.back")}
         </Button>
@@ -170,7 +170,7 @@ export function GuardrailDetail({ guardrailId, onBack, accessToken = null, start
   return (
     <div>
       <div className="mb-6">
-        <Button variant="link" onClick={onBack} className="mb-4 pl-0">
+        <Button variant="link" onClick={onBack} className="mb-4 ps-0">
           <ArrowLeft className="size-4" />
           {t("guardrailsMonitor.detail.back")}
         </Button>
@@ -185,7 +185,7 @@ export function GuardrailDetail({ guardrailId, onBack, accessToken = null, start
                 label={data.status.charAt(0).toUpperCase() + data.status.slice(1)}
               />
             </div>
-            <p className="ml-8 text-sm text-muted-foreground">{data.description}</p>
+            <p className="ms-8 text-sm text-muted-foreground">{data.description}</p>
           </div>
           <div className="flex items-center gap-2">
             <Badge variant="outline">{data.provider}</Badge>

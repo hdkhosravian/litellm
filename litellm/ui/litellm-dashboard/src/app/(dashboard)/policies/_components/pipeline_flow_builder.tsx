@@ -1696,7 +1696,7 @@ export const FlowBuilderPage: React.FC<FlowBuilderPageProps> = ({
               alignItems: "center",
             }}
           >
-            <ArrowLeft style={{ width: 18, height: 18, color: "var(--color-muted-foreground)" }} />
+            <ArrowLeft className="rtl:-scale-x-100" style={{ width: 18, height: 18, color: "var(--color-muted-foreground)" }} />
           </button>
           <span style={{ fontSize: 14, color: "var(--color-muted-foreground)" }}>
             {t("policies.flowBuilder.page.breadcrumb")}

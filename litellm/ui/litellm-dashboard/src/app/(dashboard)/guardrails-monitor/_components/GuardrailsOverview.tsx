@@ -194,7 +194,7 @@ export function GuardrailsOverview({
       cell: ({ row }) => (
         <button
           type="button"
-          className="text-sm font-medium text-foreground hover:text-indigo-600 text-left"
+          className="text-sm font-medium text-foreground hover:text-indigo-600 text-start"
           onClick={() => onSelectGuardrail(row.original.id)}
         >
           {row.original.name}
@@ -242,8 +242,8 @@ export function GuardrailsOverview({
           }
         >
           {row.original.failRate}%
-          {row.original.trend === "up" && <span className="ml-1 text-xs text-destructive">↑</span>}
-          {row.original.trend === "down" && <span className="ml-1 text-xs text-success">↓</span>}
+          {row.original.trend === "up" && <span className="ms-1 text-xs text-destructive">↑</span>}
+          {row.original.trend === "down" && <span className="ms-1 text-xs text-success">↓</span>}
         </span>
       ),
     },

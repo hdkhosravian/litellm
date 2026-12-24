@@ -228,7 +228,7 @@ const TemplateParameterModal: React.FC<TemplateParameterModalProps> = ({
     <div key={param.name}>
       <label className="mb-1 block text-sm font-medium">
         {param.label}
-        {param.required && <span className="ml-1 text-destructive">*</span>}
+        {param.required && <span className="ms-1 text-destructive">*</span>}
       </label>
       <Input
         placeholder={param.placeholder || ""}
@@ -279,7 +279,7 @@ const TemplateParameterModal: React.FC<TemplateParameterModalProps> = ({
               <div>
                 <label className="mb-1 block text-sm font-medium">
                   {t("policies.templateParameters.brandName")}
-                  <span className="ml-1 text-destructive">*</span>
+                  <span className="ms-1 text-destructive">*</span>
                 </label>
                 <Input
                   placeholder={t("policies.templateParameters.brandNamePlaceholder")}
@@ -298,7 +298,7 @@ const TemplateParameterModal: React.FC<TemplateParameterModalProps> = ({
                   <div>
                     <label className="mb-1 block text-sm font-medium">
                       {t("policies.templateParameters.selectModel")}
-                      <span className="ml-1 text-destructive">*</span>
+                      <span className="ms-1 text-destructive">*</span>
                     </label>
                     <SearchSelect
                       options={availableModels.map((m) => ({ label: m, value: m }))}
@@ -331,7 +331,7 @@ const TemplateParameterModal: React.FC<TemplateParameterModalProps> = ({
                 <label className="mb-1 block text-sm font-medium">
                   {t("policies.templateParameters.competitorNames")}
                   {competitorTags.length > 0 && (
-                    <span className="ml-2 font-normal text-muted-foreground">({competitorTags.length})</span>
+                    <span className="ms-2 font-normal text-muted-foreground">({competitorTags.length})</span>
                   )}
                 </label>
                 <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-input p-2">

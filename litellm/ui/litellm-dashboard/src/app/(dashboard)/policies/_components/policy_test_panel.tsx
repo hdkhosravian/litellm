@@ -284,16 +284,16 @@ const PolicyTestPanel: React.FC<PolicyTestPanelProps> = ({ accessToken }) => {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border">
-                      <th className="text-left py-2 pr-4">{t("policies.testPanel.columns.policy")}</th>
-                      <th className="text-left py-2 pr-4">{t("policies.testPanel.columns.matchedVia")}</th>
-                      <th className="text-left py-2">{t("policies.testPanel.columns.guardrailsAdded")}</th>
+                      <th className="text-start py-2 pe-4">{t("policies.testPanel.columns.policy")}</th>
+                      <th className="text-start py-2 pe-4">{t("policies.testPanel.columns.matchedVia")}</th>
+                      <th className="text-start py-2">{t("policies.testPanel.columns.guardrailsAdded")}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {result.matched_policies.map((p) => (
                       <tr key={p.policy_name} className="border-b border-border last:border-0">
-                        <td className="py-2 pr-4 font-medium">{p.policy_name}</td>
-                        <td className="py-2 pr-4">
+                        <td className="py-2 pe-4 font-medium">{p.policy_name}</td>
+                        <td className="py-2 pe-4">
                           <Badge className="border-info/20 bg-info/10 text-info">{p.matched_via}</Badge>
                         </td>
                         <td className="py-2">

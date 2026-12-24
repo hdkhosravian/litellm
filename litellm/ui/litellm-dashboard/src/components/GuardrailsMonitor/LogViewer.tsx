@@ -161,7 +161,7 @@ export function LogViewer({
                 <>
                   <div className="h-4 w-px bg-border" />
                   <div className="flex items-center gap-1">
-                    <span className="text-xs text-muted-foreground mr-1">
+                    <span className="text-xs text-muted-foreground me-1">
                       {t("guardrailsMonitor.logViewer.sample")}
                     </span>
                     {sampleSizes.map((size) => (
@@ -202,7 +202,7 @@ export function LogViewer({
                 key={log.id}
                 type="button"
                 onClick={() => handleLogClick(log)}
-                className="w-full text-left px-4 py-3 hover:bg-accent transition-colors flex items-start gap-3"
+                className="w-full text-start px-4 py-3 hover:bg-accent transition-colors flex items-start gap-3"
               >
                 <ActionIcon className={`w-4 h-4 mt-0.5 shrink-0 ${config.color}`} />
                 <div className="flex-1 min-w-0">

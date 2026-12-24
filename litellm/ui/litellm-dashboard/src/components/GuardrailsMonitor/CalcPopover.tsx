@@ -15,7 +15,7 @@ export function CalcPopover({ title, formula, children }: { title: string; formu
         render={
           <button
             type="button"
-            className="mt-2 inline-flex w-fit cursor-help items-start gap-1 text-left text-xs text-muted-foreground hover:text-foreground"
+            className="mt-2 inline-flex w-fit cursor-help items-start gap-1 text-start text-xs text-muted-foreground hover:text-foreground"
           />
         }
       >
@@ -40,9 +40,9 @@ export function MathTable({ rows, total }: { rows: readonly MathRow[]; total: st
         {rows.map((row) => (
           <React.Fragment key={row.label}>
             <tr>
-              <td className="py-0.5 pr-3">{row.label}</td>
+              <td className="py-0.5 pe-3">{row.label}</td>
               {row.parts.map((part, i) => (
-                <td key={i} className="py-0.5 pl-3 text-right whitespace-nowrap tabular-nums">
+                <td key={i} className="py-0.5 ps-3 text-end whitespace-nowrap tabular-nums">
                   {part}
                 </td>
               ))}
@@ -59,10 +59,10 @@ export function MathTable({ rows, total }: { rows: readonly MathRow[]; total: st
       </tbody>
       <tfoot>
         <tr className="border-t border-border font-medium">
-          <td className="pt-1.5 pr-3" colSpan={width - 1}>
+          <td className="pt-1.5 pe-3" colSpan={width - 1}>
             {t("guardrailsMonitor.mathTable.total")}
           </td>
-          <td className="pt-1.5 pl-3 text-right whitespace-nowrap tabular-nums">{total}</td>
+          <td className="pt-1.5 ps-3 text-end whitespace-nowrap tabular-nums">{total}</td>
         </tr>
       </tfoot>
     </table>

@@ -111,7 +111,7 @@ const PolicyInfoView: React.FC<PolicyInfoViewProps> = ({
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <Button variant="secondary" onClick={onClose}>
-              <ArrowLeft />
+              <ArrowLeft className="rtl:-scale-x-100" />
               {t("policies.policyInfo.back")}
             </Button>
             {isAdmin && (

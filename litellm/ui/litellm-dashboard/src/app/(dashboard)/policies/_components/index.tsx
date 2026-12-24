@@ -74,7 +74,7 @@ const AboutPoliciesAlert = () => {
     <DismissibleAlert title={t("policies.panel.aboutPolicies.title")} icon={<Info />}>
       <p className="mb-3">{t("policies.panel.aboutPolicies.description")}</p>
       <p className="mb-2 font-semibold">{t("policies.panel.aboutPolicies.whyTitle")}</p>
-      <ul className="mb-3 ml-2 list-inside list-disc space-y-1">
+      <ul className="mb-3 ms-2 list-inside list-disc space-y-1">
         <li>{t("policies.panel.aboutPolicies.benefits.toggle")}</li>
         <li>{t("policies.panel.aboutPolicies.benefits.group")}</li>
         <li>{t("policies.panel.aboutPolicies.benefits.inherit")}</li>
@@ -554,7 +554,7 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({ accessToken, userRole }) 
             <DismissibleAlert title={t("policies.panel.aboutAttachments.title")} icon={<Info />}>
               <p className="mb-3">{t("policies.panel.aboutAttachments.description")}</p>
               <p className="mb-2 font-semibold">{t("policies.panel.aboutAttachments.scopesTitle")}</p>
-              <ul className="mb-3 ml-2 list-inside list-disc space-y-1">
+              <ul className="mb-3 ms-2 list-inside list-disc space-y-1">
                 <li>
                   <Trans i18nKey="policies.panel.aboutAttachments.scopes.global" components={{ strong: <strong /> }} />
                 </li>

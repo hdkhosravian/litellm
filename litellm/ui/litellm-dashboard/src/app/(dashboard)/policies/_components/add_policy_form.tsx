@@ -170,7 +170,7 @@ const ModePicker: React.FC<ModePickerProps> = ({ selected, onSelect }) => {
       </div>
 
       <div onClick={() => onSelect("flow_builder")} className={modeCardClass(selected === "flow_builder")}>
-        <Badge variant="secondary" className="absolute top-3 right-3 text-[10px] font-semibold">
+        <Badge variant="secondary" className="absolute top-3 end-3 text-[10px] font-semibold">
           {t("policies.addPolicyForm.modes.builder.badge")}
         </Badge>
         <div className={modeIconClass(selected === "flow_builder")}>
