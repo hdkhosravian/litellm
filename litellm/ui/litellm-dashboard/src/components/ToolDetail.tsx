@@ -232,8 +232,8 @@ export function ToolDetail({ toolName, onBack, accessToken }: ToolDetailProps) {
   if (detailError && !detail) {
     return (
       <div>
-        <Button variant="link" onClick={onBack} className="mb-4 pl-0">
-          <ArrowLeft />
+        <Button variant="link" onClick={onBack} className="mb-4 ps-0">
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t("toolPolicies.detail.back")}
         </Button>
         <p className="text-destructive">{t("toolPolicies.detail.loadFailed")}</p>
@@ -253,8 +253,8 @@ export function ToolDetail({ toolName, onBack, accessToken }: ToolDetailProps) {
   return (
     <div>
       <div className="mb-6">
-        <Button variant="link" onClick={onBack} className="mb-4 pl-0">
-          <ArrowLeft />
+        <Button variant="link" onClick={onBack} className="mb-4 ps-0">
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t("toolPolicies.detail.back")}
         </Button>
 

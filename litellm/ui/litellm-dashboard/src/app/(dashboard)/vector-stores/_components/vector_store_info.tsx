@@ -175,7 +175,7 @@ const VectorStoreInfoView: React.FC<VectorStoreInfoViewProps> = ({
     return (
       <div className="max-w-full">
         <Button variant="ghost" className="mb-4" onClick={onClose}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t("vectorStores.info.back")}
         </Button>
         <h1 className="text-xl font-semibold">{t("vectorStores.info.notFound.title")}</h1>
@@ -198,7 +198,7 @@ const VectorStoreInfoView: React.FC<VectorStoreInfoViewProps> = ({
       <div className="flex justify-between items-center mb-6">
         <div>
           <Button variant="ghost" className="mb-4" onClick={onClose}>
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("vectorStores.info.back")}
           </Button>
           <div className="flex items-center gap-2">

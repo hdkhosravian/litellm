@@ -69,7 +69,7 @@ export function ProjectDetail({ projectId, onBack }: ProjectDetailProps) {
     return (
       <div>
         <Button variant="ghost" size="icon" aria-label={t("projects.detail.back")} onClick={onBack} className="mb-4">
-          <ArrowLeftIcon className="size-4" />
+          <ArrowLeftIcon className="rtl:-scale-x-100 size-4" />
         </Button>
         <p className="py-8 text-center text-sm text-muted-foreground">{t("projects.detail.notFound")}</p>
       </div>
@@ -81,7 +81,7 @@ export function ProjectDetail({ projectId, onBack }: ProjectDetailProps) {
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" aria-label={t("projects.detail.back")} onClick={onBack}>
-            <ArrowLeftIcon className="size-4" />
+            <ArrowLeftIcon className="rtl:-scale-x-100 size-4" />
           </Button>
           <div>
             <div className="flex items-center gap-2">

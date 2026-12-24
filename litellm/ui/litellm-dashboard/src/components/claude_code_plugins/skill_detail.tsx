@@ -350,13 +350,13 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
   ];
 
   return (
-    <Tabs value={visibleTab} onValueChange={setActiveTab} className="block py-6 pl-0 pr-8">
+    <Tabs value={visibleTab} onValueChange={setActiveTab} className="block py-6 ps-0 pe-8">
       {/* Back link */}
       <div
         onClick={onBack}
         className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm text-muted-foreground"
       >
-        <ArrowLeft className="size-3" />
+        <ArrowLeft className="rtl:-scale-x-100 size-3" />
         <span>{t("claudeCodePlugins.skillDetail.back")}</span>
       </div>
 
@@ -385,7 +385,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
           </div>
         </div>
         {skill.description && (
-          <p className="mb-0 ml-0 mr-0 mt-2 text-sm leading-relaxed text-muted-foreground">{skill.description}</p>
+          <p className="mb-0 ms-0 me-0 mt-2 text-sm leading-relaxed text-muted-foreground">{skill.description}</p>
         )}
       </div>
 
@@ -455,10 +455,10 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="w-40 py-3 text-left font-medium text-muted-foreground">
+                  <th className="w-40 py-3 text-start font-medium text-muted-foreground">
                     {t("claudeCodePlugins.skillDetail.overview.propertyHeader")}
                   </th>
-                  <th className="py-3 text-left font-medium text-muted-foreground">{skill.name}</th>
+                  <th className="py-3 text-start font-medium text-muted-foreground">{skill.name}</th>
                 </tr>
               </thead>
               <tbody>

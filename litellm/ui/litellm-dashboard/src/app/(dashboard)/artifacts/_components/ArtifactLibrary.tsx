@@ -206,7 +206,7 @@ export function LibraryGallery({
                   {artifact.title}
                 </a>
               </h2>
-              <div className="relative -mr-1">
+              <div className="relative -me-1">
                 <ArtifactActions artifact={artifact} onShareClick={onShareClick} onDeleteClick={onDeleteClick} />
               </div>
             </div>

@@ -45,8 +45,8 @@ export const SearchToolView: React.FC<SearchToolViewProps> = ({
     <div className="p-4 max-w-full">
       <div className="flex justify-between items-center mb-6">
         <div>
-          <Button variant="ghost" size="sm" className="mb-4 -ml-2 text-muted-foreground" onClick={onBack}>
-            <ArrowLeft className="mr-2 size-4" />
+          <Button variant="ghost" size="sm" className="mb-4 -ms-2 text-muted-foreground" onClick={onBack}>
+            <ArrowLeft className="rtl:-scale-x-100 me-2 size-4" />
             {t("searchTools.view.back")}
           </Button>
           <div className="flex items-center gap-1">

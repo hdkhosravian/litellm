@@ -290,7 +290,7 @@ function Suggestions({ className, children, ...props }: SearchBoxSuggestionsProp
     <div
       data-slot="search-box-suggestions"
       className={cn(
-        "absolute top-full left-0 z-floating mt-1 w-full max-w-xl overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md",
+        "absolute top-full start-0 z-floating mt-1 w-full max-w-xl overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md",
         className,
       )}
       {...props}
@@ -381,7 +381,7 @@ function CopyCommand<F extends string>({ title, command }: SearchBoxCopyCommandP
       size="xs"
       title={title}
       data-slot="search-box-copy-command"
-      className="ml-auto shrink-0"
+      className="ms-auto shrink-0"
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => void copy()}
     >

@@ -64,7 +64,7 @@ function ArtifactHeader({
   return (
     <>
       <a href={uiHref("artifacts")} className={styles.back}>
-        <ArrowLeft size={14} />
+        <ArrowLeft className="rtl:-scale-x-100" size={14} />
         {t("artifacts.view.title")}
       </a>
       <div className={section === "explore" ? styles.galleryHeading : styles.heading}>

@@ -110,7 +110,7 @@ export const VectorStoreTester: React.FC<VectorStoreTesterProps> = ({ vectorStor
         {/* Header */}
         <div className="flex items-center justify-between border-b p-4">
           <div className="flex items-center">
-            <Database className="mr-2 size-4 text-primary" />
+            <Database className="me-2 size-4 text-primary" />
             <h4 className="text-base font-medium text-foreground">{t("vectorStores.tester.title")}</h4>
           </div>
           {searchHistory.length > 0 && (
@@ -132,18 +132,18 @@ export const VectorStoreTester: React.FC<VectorStoreTesterProps> = ({ vectorStor
               {searchHistory.map((entry, index) => (
                 <div key={index} className="space-y-2">
                   {/* User Query */}
-                  <div className="text-right">
+                  <div className="text-end">
                     <div className="inline-block max-w-[80%] rounded-lg bg-muted p-3 shadow-xs ring-1 ring-foreground/10">
                       <div className="mb-1 flex items-center gap-2">
                         <strong className="text-sm">{t("vectorStores.tester.query")}</strong>
                         <span className="text-xs text-muted-foreground">{formatTimestamp(entry.timestamp)}</span>
                       </div>
-                      <div className="text-left">{entry.query}</div>
+                      <div className="text-start">{entry.query}</div>
                     </div>
                   </div>
 
                   {/* Vector Store Response */}
-                  <div className="text-left">
+                  <div className="text-start">
                     <div className="inline-block max-w-[80%] rounded-lg bg-card p-3 shadow-xs ring-1 ring-foreground/10">
                       <div className="mb-2 flex items-center gap-2">
                         <Database className="size-4 text-primary" />
@@ -169,16 +169,16 @@ export const VectorStoreTester: React.FC<VectorStoreTesterProps> = ({ vectorStor
                                 >
                                   <div className="flex items-center">
                                     {isExpanded ? (
-                                      <ChevronDown className="mr-2 size-4 text-muted-foreground" />
+                                      <ChevronDown className="me-2 size-4 text-muted-foreground" />
                                     ) : (
-                                      <ChevronRight className="mr-2 size-4 text-muted-foreground" />
+                                      <ChevronRight className="rtl:-scale-x-100 me-2 size-4 text-muted-foreground" />
                                     )}
                                     <span className="text-sm font-medium">
                                       {t("vectorStores.tester.result", { number: resultIndex + 1 })}
                                     </span>
                                     {/* Show preview of content when collapsed */}
                                     {!isExpanded && result.content && result.content[0] && (
-                                      <span className="ml-2 max-w-md truncate text-xs text-muted-foreground">
+                                      <span className="ms-2 max-w-md truncate text-xs text-muted-foreground">
                                         - {result.content[0].text.substring(0, 100)}...
                                       </span>
                                     )}

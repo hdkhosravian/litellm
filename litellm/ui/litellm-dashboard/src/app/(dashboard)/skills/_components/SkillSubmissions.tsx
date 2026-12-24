@@ -135,15 +135,15 @@ function SubmissionComparison({
         <table className="w-full table-fixed border-collapse text-sm">
           <thead>
             <tr className="border-b">
-              <th className="w-1/5 p-2 text-left">{t("skills.submissions.field")}</th>
-              <th className="p-2 text-left">{t("skills.submissions.current")}</th>
-              <th className="p-2 text-left">{t("skills.submissions.proposed")}</th>
+              <th className="w-1/5 p-2 text-start">{t("skills.submissions.field")}</th>
+              <th className="p-2 text-start">{t("skills.submissions.current")}</th>
+              <th className="p-2 text-start">{t("skills.submissions.proposed")}</th>
             </tr>
           </thead>
           <tbody>
             {METADATA_FIELDS.map((field) => (
               <tr key={field} className="border-b align-top">
-                <th className="p-2 text-left font-medium">{t(`skills.submissions.fields.${field}`)}</th>
+                <th className="p-2 text-start font-medium">{t(`skills.submissions.fields.${field}`)}</th>
                 <td className="p-2">
                   <pre className="whitespace-pre-wrap break-words font-mono text-xs">
                     {displayValue(current?.[field]) || t("skills.submissions.notSet")}
@@ -159,7 +159,7 @@ function SubmissionComparison({
               </tr>
             ))}
             <tr className="border-b align-top">
-              <th className="p-2 text-left font-medium">{t("skills.submissions.fields.agent_skill")}</th>
+              <th className="p-2 text-start font-medium">{t("skills.submissions.fields.agent_skill")}</th>
               <td className="p-2 text-muted-foreground">{t("skills.submissions.descriptorUnavailable")}</td>
               <td className="p-2">
                 <pre className="whitespace-pre-wrap break-words font-mono text-xs">

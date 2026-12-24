@@ -107,7 +107,7 @@ const SearchConnectionTest: React.FC<SearchConnectionTestProps> = ({ litellmPara
       {testResult.status === "success" ? (
         <div className="flex items-center justify-center px-5 py-8">
           <CheckCircle2 className="size-6 text-success" />
-          <div className="ml-3">
+          <div className="ms-3">
             <p className="text-lg font-medium text-success">
               {t("searchTools.connectionTest.success", { provider: litellmParams.search_provider })}
             </p>
@@ -131,7 +131,7 @@ const SearchConnectionTest: React.FC<SearchConnectionTestProps> = ({ litellmPara
       ) : (
         <div>
           <div className="mb-5 flex items-center">
-            <AlertTriangle className="mr-3 size-6 text-destructive" />
+            <AlertTriangle className="me-3 size-6 text-destructive" />
             <p className="text-lg font-medium text-destructive">
               {t("searchTools.connectionTest.failed", {
                 provider: litellmParams.search_provider || t("searchTools.connectionTest.fallbackProvider"),
@@ -176,9 +176,9 @@ const SearchConnectionTest: React.FC<SearchConnectionTestProps> = ({ litellmPara
             </div>
           )}
 
-          <div className="rounded-lg border border-warning/20 border-l-4 border-l-amber-500 bg-warning/10 p-4">
+          <div className="rounded-lg border border-warning/20 border-s-4 border-s-amber-500 bg-warning/10 p-4">
             <p className="mb-2 font-semibold text-warning">{t("searchTools.connectionTest.troubleshooting.title")}</p>
-            <ul className="my-2 list-disc pl-5 text-warning">
+            <ul className="my-2 list-disc ps-5 text-warning">
               <li className="mb-1.5">{t("searchTools.connectionTest.troubleshooting.apiKey")}</li>
               <li className="mb-1.5">{t("searchTools.connectionTest.troubleshooting.serviceStatus")}</li>
               <li className="mb-1.5">{t("searchTools.connectionTest.troubleshooting.quota")}</li>

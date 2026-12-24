@@ -99,7 +99,7 @@ export const SearchToolTester: React.FC<SearchToolTesterProps> = ({ searchToolNa
         <div className="mb-6">
           <div className="flex items-stretch gap-3">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-[18px] -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute top-1/2 start-3 size-[18px] -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -111,7 +111,7 @@ export const SearchToolTester: React.FC<SearchToolTesterProps> = ({ searchToolNa
                 }}
                 placeholder={t("searchTools.tester.placeholder")}
                 disabled={isLoading}
-                className="h-12 pl-11 text-[15px]"
+                className="h-12 ps-11 text-[15px]"
               />
             </div>
             <Button onClick={handleSearch} disabled={isLoading || !query.trim()} className="h-12 px-6 text-[15px]">
@@ -149,7 +149,7 @@ export const SearchToolTester: React.FC<SearchToolTesterProps> = ({ searchToolNa
                         </p>
                         <div className="mt-1.5 text-base font-semibold text-foreground">{latestResults.query}</div>
                       </div>
-                      <div className="ml-4 text-right">
+                      <div className="ms-4 text-end">
                         <p className="text-xs text-muted-foreground">{formatTimestamp(latestResults.timestamp)}</p>
                         <div className="mt-1 flex items-center gap-3">
                           <div className="text-sm font-semibold text-primary">

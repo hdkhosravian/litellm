@@ -115,7 +115,7 @@ const SkillSelector: React.FC<SkillSelectorProps> = ({
                 >
                   {skill}
                   {isPrivate && (
-                    <span className="ml-2 text-xs text-muted-foreground">{t("skillSelector.privateBadge")}</span>
+                    <span className="ms-2 text-xs text-muted-foreground">{t("skillSelector.privateBadge")}</span>
                   )}
                 </ComboboxItem>
               );

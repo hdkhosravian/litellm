@@ -231,7 +231,7 @@ export function ProjectBaseForm({ form, advancedOpen, onAdvancedOpenChange }: Pr
       >
         <CollapsibleTrigger
           render={
-            <button type="button" className="flex w-full items-center gap-2 px-4 py-3 text-left">
+            <button type="button" className="flex w-full items-center gap-2 px-4 py-3 text-start">
               <ChevronDown
                 className={`size-4 text-muted-foreground transition-transform ${advancedOpen ? "" : "-rotate-90"}`}
               />
