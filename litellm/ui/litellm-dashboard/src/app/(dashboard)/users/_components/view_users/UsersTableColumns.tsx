@@ -312,7 +312,7 @@ export const getUsersTableColumns = ({
     },
     {
       id: "actions",
-      meta: { title: t("users.table.columns.actions"), className: "text-right", headerClassName: "text-right" },
+      meta: { title: t("users.table.columns.actions"), className: "text-end", headerClassName: "text-end" },
       header: () => <span className="sr-only">{t("users.table.columns.actions")}</span>,
       size: 60,
       enableSorting: false,

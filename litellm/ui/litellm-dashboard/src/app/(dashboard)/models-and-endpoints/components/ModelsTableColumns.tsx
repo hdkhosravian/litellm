@@ -596,8 +596,8 @@ export const getModelsTableColumns = (
     id: "actions",
     meta: {
       title: t("modelsAndEndpoints.modelsTableColumns.columns.actions"),
-      className: "text-right",
-      headerClassName: "text-right",
+      className: "text-end",
+      headerClassName: "text-end",
     },
     header: t("modelsAndEndpoints.modelsTableColumns.columns.actions"),
     enableSorting: false,

@@ -222,7 +222,7 @@ export const getAttachmentTableColumns = ({
   },
   {
     id: "actions",
-    meta: { className: "text-right", headerClassName: "text-right" },
+    meta: { className: "text-end", headerClassName: "text-end" },
     header: () => <span className="sr-only">{t("policies.attachmentTable.columns.actions")}</span>,
     size: 88,
     enableSorting: false,

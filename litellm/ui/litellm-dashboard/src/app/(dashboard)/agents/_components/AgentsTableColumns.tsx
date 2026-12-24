@@ -152,7 +152,7 @@ export const getAgentsTableColumns = ({
     ? [
         {
           id: "actions",
-          meta: { className: "text-right", headerClassName: "text-right" },
+          meta: { className: "text-end", headerClassName: "text-end" },
           header: () => <span className="sr-only">{i18n.t("agents.table.columns.actions")}</span>,
           size: 64,
           enableSorting: false,

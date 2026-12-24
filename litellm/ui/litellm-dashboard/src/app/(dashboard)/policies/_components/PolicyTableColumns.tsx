@@ -219,7 +219,7 @@ export const getPolicyTableColumns = ({
     ? [
         {
           id: "actions",
-          meta: { className: "text-right", headerClassName: "text-right" },
+          meta: { className: "text-end", headerClassName: "text-end" },
           header: () => <span className="sr-only">{t("policies.policyTable.columns.actions")}</span>,
           size: 64,
           enableSorting: false,

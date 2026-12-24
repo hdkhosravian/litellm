@@ -169,7 +169,7 @@ export const getGuardrailTableColumns = ({
   },
   {
     id: "actions",
-    meta: { className: "text-right", headerClassName: "text-right" },
+    meta: { className: "text-end", headerClassName: "text-end" },
     header: () => <span className="sr-only">{t("guardrails.table.columns.actions")}</span>,
     size: 64,
     enableSorting: false,

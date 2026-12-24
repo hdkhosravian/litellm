@@ -151,7 +151,7 @@ export const getPluginTableColumns = ({
   ...getSkillMetadataColumns<SkillHubSkill>(users),
   {
     id: "actions",
-    meta: { className: "text-right", headerClassName: "text-right" },
+    meta: { className: "text-end", headerClassName: "text-end" },
     header: () => <span className="sr-only">{i18n.t("skills.table.columns.actions")}</span>,
     size: 64,
     enableSorting: false,
