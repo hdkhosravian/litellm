@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import i18n from "./i18n";
 import en from "./locales/en.json";
+import fa from "./locales/fa.json";
 
 type Messages = { readonly [key: string]: string | Messages };
 
@@ -50,5 +51,37 @@ describe("en.json", () => {
 
   it("is what the i18n instance resolves keys from", () => {
     expect(i18n.t("workflows.drawer.eventCount", { count: 2 })).toBe("2 events");
+  });
+});
+
+const markers = (text: string) =>
+  (text.match(/\{\{[^}]+\}\}|<\/?[\w-]+[^>]*>|\$t\([^)]+\)|https?:\/\/[^\s<>"\]}()،؛؟]+|`[^`]+`/g) ?? []).sort();
+
+const compatible = (source: string, value: unknown) =>
+  typeof value === "string" &&
+  /[^\s\p{Cf}]/u.test(value) &&
+  JSON.stringify(markers(value)) === JSON.stringify(markers(source));
+
+describe("fa.json", () => {
+  it("matches the English catalog and preserves formatting, links, code, and references", () => {
+    const translations = new Map(leaves(fa, ""));
+    expect([...translations.keys()].sort()).toEqual([...keys].sort());
+    expect(entries.filter(([key, source]) => !compatible(String(source), translations.get(key)))).toEqual([]);
+  });
+
+  it.each([
+    ["Label", "\u200c"],
+    ["{{n}} {{n}}", "{{n}}"],
+    ["{{n, usd}}", "{{n, number}}"],
+    ["<link>Help</link>", "<link>راهنما"],
+    ["$t(shell.name)", "$t(shell.other)"],
+    ["https://example.com", "https://example.org"],
+    ["`--help`", "`help`"],
+  ])("rejects a damaged translation of %s", (source, value) => {
+    expect(compatible(source, value)).toBe(false);
+  });
+
+  it("keeps the warning about secrets in exported metadata", () => {
+    expect(fa.usage.export.modal.includeMetadataNote).toContain("شناسایی همهٔ اطلاعات محرمانه تضمین‌شده نیست");
   });
 });
