@@ -129,7 +129,7 @@ export function DiscoveredAccounts({
         {failed > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] leading-none font-medium text-white tabular-nums"
+            className="absolute -top-1.5 -end-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] leading-none font-medium text-white tabular-nums"
           >
             {failed}
           </span>
