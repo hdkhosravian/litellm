@@ -224,8 +224,8 @@ const WarningItem = ({ warning, ...permissions }: ItemPermissions & { warning: D
 };
 
 const GroupTrigger = ({ label, count }: { label: string; count: number }) => (
-  <CollapsibleTrigger className="flex h-8 w-fit items-center gap-1.5 rounded-sm font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[panel-open]:[&>svg]:rotate-90">
-    <ChevronRight className="size-3.5 text-muted-foreground transition-transform" aria-hidden />
+  <CollapsibleTrigger className="flex h-8 w-fit items-center gap-1.5 rounded-sm font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[panel-open]:[&>svg]:rotate-90 rtl:data-[panel-open]:[&>svg]:scale-x-100">
+    <ChevronRight className="rtl:-scale-x-100 size-3.5 text-muted-foreground transition-transform" aria-hidden />
     {label} <span className="font-normal text-muted-foreground">{count}</span>
   </CollapsibleTrigger>
 );
@@ -339,7 +339,7 @@ export const DeploymentHealthPanel = ({ handle }: { handle: DeploymentHealthHand
   return (
     <Sheet handle={handle}>
       <SheetContent side="inline-end" className="gap-0 data-[axis=inline]:sm:max-w-md">
-        <SheetHeader className="gap-0.5 pr-12">
+        <SheetHeader className="gap-0.5 pe-12">
           <SheetTitle className="text-[15px] leading-[22px] font-semibold">
             {t("shell.deploymentHealthPanel.sheet.title")}
           </SheetTitle>

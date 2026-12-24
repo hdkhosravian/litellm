@@ -119,7 +119,7 @@ const ItemMark = ({ label, color }: { label: string; color: string }) => {
       )}
       <span
         aria-hidden="true"
-        className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full ring-2 ring-card"
+        className="absolute -end-0.5 -bottom-0.5 size-2 rounded-full ring-2 ring-card"
         style={{ backgroundColor: color }}
       />
     </span>
@@ -243,7 +243,7 @@ const ModelTopKeys = ({
                   </p>
                 )}
               </div>
-              <div className="shrink-0 text-right">
+              <div className="shrink-0 text-end">
                 <p className="text-sm tabular-nums text-foreground">${formatNumberWithCommas(keyData.spend, 2)}</p>
                 <p className="text-xs tabular-nums text-muted-foreground">
                   {t("activityMetrics.topKeys.usage", {
@@ -446,9 +446,9 @@ export const ModelCollapsible = ({
       }}
       className="border-b last:border-b-0"
     >
-      <CollapsibleTrigger className="flex w-full items-center gap-2 px-4 py-3 text-left outline-none transition-colors hover:bg-muted/40 focus-visible:bg-muted/40">
+      <CollapsibleTrigger className="flex w-full items-center gap-2 px-4 py-3 text-start outline-none transition-colors hover:bg-muted/40 focus-visible:bg-muted/40">
         <ChevronDown
-          className={`size-4 shrink-0 text-muted-foreground transition-transform ${open ? "" : "-rotate-90"}`}
+          className={`size-4 shrink-0 text-muted-foreground transition-transform ${open ? "" : "-rotate-90 rtl:rotate-90"}`}
         />
         {header}
       </CollapsibleTrigger>

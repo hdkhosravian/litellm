@@ -202,7 +202,7 @@ const CacheSettings: React.FC<CacheSettingsProps> = ({ accessToken }) => {
           )}
 
           <Collapsible open={advancedOpen} onOpenChange={setAdvancedOpen} className="mt-4">
-            <CollapsibleTrigger className="group flex w-full items-center justify-between py-2 text-left">
+            <CollapsibleTrigger className="group flex w-full items-center justify-between py-2 text-start">
               <span className="text-sm font-medium text-foreground">{t("caching.settings.advanced")}</span>
               <ChevronRight className="size-4 text-muted-foreground transition-transform group-data-panel-open:rotate-90" />
             </CollapsibleTrigger>

@@ -212,7 +212,7 @@ const CreateTagModal: React.FC<CreateTagModalProps> = ({ visible, onCancel, onSu
               </CollapsibleContent>
             </Collapsible>
 
-            <div className="mt-2.5 text-right">
+            <div className="mt-2.5 text-end">
               <Button type="submit">{t("tagManagement.createModal.submit")}</Button>
             </div>
           </TooltipProvider>

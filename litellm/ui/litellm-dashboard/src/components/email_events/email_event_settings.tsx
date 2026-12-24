@@ -123,7 +123,7 @@ const EmailEventSettings: React.FC<EmailEventSettingsProps> = ({ accessToken }) 
                     />
                   )}
                 />
-                <div className="ml-3">
+                <div className="ms-3">
                   <p className="text-sm">{setting.event}</p>
                   <div className="block text-sm text-muted-foreground">{getEventDescription(setting.event)}</div>
                 </div>

@@ -181,7 +181,7 @@ const TransformRequestPanel: React.FC<TransformRequestPanelProps> = ({ accessTok
           </CardContent>
         </Card>
       </div>
-      <div className="mt-4 text-right">
+      <div className="mt-4 text-end">
         <p className="text-sm text-muted-foreground">
           <Trans
             i18nKey="transformRequest.transformRequestPanel.fileIssue"

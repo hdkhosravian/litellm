@@ -127,7 +127,7 @@ function GroupList({
           <li
             key={group}
             data-depth={depth}
-            className="flex items-start gap-3 py-2 pr-3"
+            className="flex items-start gap-3 py-2 pe-3"
             style={{ paddingLeft: `${0.75 + depth * 1.5}rem` }}
           >
             <Switch

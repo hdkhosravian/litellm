@@ -48,7 +48,7 @@ export const DeploymentHealthIcon = ({ handle }: { handle: DeploymentHealthHandl
       {active.length > 0 ? (
         <Badge
           data-tone={hasCritical ? "error" : "neutral"}
-          className="absolute top-1 left-5 h-4 border-0 min-w-4 px-1 tabular-nums ring-2 ring-background data-[tone=error]:bg-destructive data-[tone=error]:text-white data-[tone=neutral]:bg-muted-foreground data-[tone=neutral]:text-background"
+          className="absolute top-1 start-5 h-4 border-0 min-w-4 px-1 tabular-nums ring-2 ring-background data-[tone=error]:bg-destructive data-[tone=error]:text-white data-[tone=neutral]:bg-muted-foreground data-[tone=neutral]:text-background"
           aria-hidden
         >
           {active.length}

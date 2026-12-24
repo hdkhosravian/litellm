@@ -145,7 +145,7 @@ const TagEditForm: React.FC<TagEditFormProps> = ({ tag, userModels, onCancel, on
       >
         <CollapsibleTrigger className="group flex w-full items-center justify-between px-4 py-3 text-base font-medium text-foreground">
           {t("tagManagement.editForm.budgetSection")}
-          <ChevronRight className="size-4 text-muted-foreground transition-transform group-data-panel-open:rotate-90" />
+          <ChevronRight className="size-4 text-muted-foreground transition-transform rtl:-scale-x-100 group-data-panel-open:rotate-90 group-data-panel-open:rtl:scale-x-100" />
         </CollapsibleTrigger>
         <CollapsibleContent className="px-4 pb-4">
           <FieldGroup className="mt-4">

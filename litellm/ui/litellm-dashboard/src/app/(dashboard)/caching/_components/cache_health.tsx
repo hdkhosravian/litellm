@@ -38,7 +38,7 @@ const TableClickableErrorField: React.FC<{ label: string; value: string | null |
           <div className="flex flex-1 items-center">
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="mr-2 text-muted-foreground hover:text-foreground"
+              className="me-2 text-muted-foreground hover:text-foreground"
             >
               {isExpanded ? "▼" : "▶"}
             </button>
@@ -173,9 +173,9 @@ const HealthCheckDetails: React.FC<{ response: any }> = ({ response }) => {
           <div>
             <div className="mb-6 flex items-center">
               {response?.status === "healthy" ? (
-                <CheckCircle2 className="mr-2 size-5 text-success" />
+                <CheckCircle2 className="me-2 size-5 text-success" />
               ) : (
-                <XCircle className="mr-2 size-5 text-destructive" />
+                <XCircle className="me-2 size-5 text-destructive" />
               )}
               <p
                 className={`text-sm font-medium ${response?.status === "healthy" ? "text-success" : "text-destructive"}`}
