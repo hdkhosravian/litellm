@@ -103,6 +103,13 @@ describe("fa.json", () => {
     }
   });
 
+  it("requests only the viewer role when budget access is denied", () => {
+    const viewer = fa.utils.roles.adminViewer;
+    expect(viewer).toContain("فقط‌خواندنی");
+    expect(fa.budgets.table.errorState.forbiddenDescription).toContain(viewer);
+    expect(fa.adminPanel.ssoSettings.roles.proxyAdminViewer).toBe(viewer);
+  });
+
   it("keeps the warning about secrets in exported metadata", () => {
     expect(fa.usage.export.modal.includeMetadataNote).toContain("شناسایی همهٔ اطلاعات محرمانه تضمین‌شده نیست");
   });
