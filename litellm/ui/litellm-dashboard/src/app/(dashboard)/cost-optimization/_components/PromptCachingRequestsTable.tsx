@@ -132,16 +132,16 @@ export default function PromptCachingRequestsTable({ accessToken, dateValue }: P
                     <TableHead>{t("costOptimization.promptCachingRequests.columns.request")}</TableHead>
                     <TableHead>{t("costOptimization.promptCachingRequests.columns.model")}</TableHead>
                     <TableHead>{t("costOptimization.promptCachingRequests.columns.injection")}</TableHead>
-                    <TableHead className="text-right">
+                    <TableHead className="text-end">
                       {t("costOptimization.promptCachingRequests.columns.cacheReads")}
                     </TableHead>
-                    <TableHead className="text-right">
+                    <TableHead className="text-end">
                       {t("costOptimization.promptCachingRequests.columns.cacheWrites")}
                     </TableHead>
-                    <TableHead className="text-right">
+                    <TableHead className="text-end">
                       {t("costOptimization.promptCachingRequests.columns.actualCost")}
                     </TableHead>
-                    <TableHead className="text-right">
+                    <TableHead className="text-end">
                       {t("costOptimization.promptCachingRequests.columns.netSavings")}
                     </TableHead>
                   </TableRow>
@@ -171,15 +171,15 @@ export default function PromptCachingRequestsTable({ accessToken, dateValue }: P
                           ? t("costOptimization.promptCachingRequests.injection.recorded")
                           : t("costOptimization.promptCachingRequests.injection.notRecorded")}
                       </TableCell>
-                      <TableCell className="text-right">{formatNumberWithCommas(request.cache_read_tokens)}</TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="text-end">{formatNumberWithCommas(request.cache_read_tokens)}</TableCell>
+                      <TableCell className="text-end">
                         {formatNumberWithCommas(request.cache_creation_tokens)}
                       </TableCell>
-                      <TableCell className="text-right">{usd(request.spend)}</TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="text-end"><bdi dir="ltr">{usd(request.spend)}</bdi></TableCell>
+                      <TableCell className="text-end">
                         {request.net_savings === null
                           ? t("costOptimization.promptCachingRequests.unavailable")
-                          : usd(request.net_savings)}
+                          : <bdi dir="ltr">{usd(request.net_savings)}</bdi>}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -225,7 +225,7 @@ export default function PromptCachingRequestsTable({ accessToken, dateValue }: P
                     disabled={page === 1}
                     onClick={() => setPagination({ scope, cursors: cursors.slice(0, -1) })}
                   >
-                    <ChevronLeft />
+                    <ChevronLeft className="rtl:-scale-x-100" />
                   </Button>
                   <Button
                     variant="outline"
@@ -234,7 +234,7 @@ export default function PromptCachingRequestsTable({ accessToken, dateValue }: P
                     disabled={!requests.data.has_more || !nextCursor}
                     onClick={() => nextCursor && setPagination({ scope, cursors: [...cursors, nextCursor] })}
                   >
-                    <ChevronRight />
+                    <ChevronRight className="rtl:-scale-x-100" />
                   </Button>
                 </div>
               </div>

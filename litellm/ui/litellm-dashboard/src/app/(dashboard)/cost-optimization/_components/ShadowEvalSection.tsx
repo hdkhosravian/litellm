@@ -177,7 +177,7 @@ const SliceTable: React.FC<{
             t("costOptimization.shadowEval.slices.routerCost"),
             t("costOptimization.shadowEval.slices.armCost", { arm: otherArmLabel(direction, t) }),
           ].map((label) => (
-            <TableHead key={label} className="text-right">
+            <TableHead key={label} className="text-end">
               {label}
             </TableHead>
           ))}
@@ -189,22 +189,22 @@ const SliceTable: React.FC<{
             <TableCell className="font-medium text-foreground">
               {slice.group}
               {slice.turn_count < MIN_TURNS_FOR_CONFIDENCE && (
-                <span className="ml-2 text-xs font-normal text-muted-foreground">
+                <span className="ms-2 text-xs font-normal text-muted-foreground">
                   {t("costOptimization.shadowEval.slices.lowSample")}
                 </span>
               )}
             </TableCell>
-            <TableCell className="text-right tabular-nums">{slice.turn_count.toLocaleString()}</TableCell>
-            <TableCell className="text-right font-medium tabular-nums text-foreground">
+            <TableCell className="text-end tabular-nums">{slice.turn_count.toLocaleString()}</TableCell>
+            <TableCell className="text-end font-medium tabular-nums text-foreground">
               {pct(routerWinRate(direction, slice))}
             </TableCell>
-            <TableCell className="text-right tabular-nums">{pct(otherArmWinRate(direction, slice))}</TableCell>
-            <TableCell className="text-right tabular-nums">{pct(slice.tie_rate_pct)}</TableCell>
-            <TableCell className="text-right tabular-nums">{slice.avg_judge_confidence.toFixed(2)}</TableCell>
-            <TableCell className="text-right tabular-nums">
+            <TableCell className="text-end tabular-nums">{pct(otherArmWinRate(direction, slice))}</TableCell>
+            <TableCell className="text-end tabular-nums">{pct(slice.tie_rate_pct)}</TableCell>
+            <TableCell className="text-end tabular-nums">{slice.avg_judge_confidence.toFixed(2)}</TableCell>
+            <TableCell className="text-end tabular-nums">
               {routerSliceSpend(direction, slice) > 0 ? usd(routerSliceSpend(direction, slice)) : "-"}
             </TableCell>
-            <TableCell className="text-right tabular-nums">
+            <TableCell className="text-end tabular-nums">
               {otherSliceSpend(direction, slice) > 0 ? usd(otherSliceSpend(direction, slice)) : "-"}
             </TableCell>
           </TableRow>
@@ -225,7 +225,7 @@ const CostComparison: React.FC<{
   const savingsPct = otherSpend > 0 ? ((otherSpend - routerSpend) / otherSpend) * 100 : null;
   const cacheHits = results.by_tier.reduce((sum, slice) => sum + slice.cache_hit_turns, 0);
   return (
-    <div className="flex min-w-[240px] flex-1 flex-col gap-1 border-t px-6 py-4 sm:border-l sm:border-t-0">
+    <div className="flex min-w-[240px] flex-1 flex-col gap-1 border-t px-6 py-4 sm:border-s sm:border-t-0">
       <p className="flex items-center gap-1 text-[11px] uppercase tracking-wide text-muted-foreground">
         {t("costOptimization.shadowEval.cost.title", {
           other:
@@ -314,7 +314,7 @@ const TargetTable: React.FC<{ job: ShadowEvalJob }> = ({ job }) => {
             t("costOptimization.shadowEval.slices.routerWins"),
             t("costOptimization.shadowEval.slices.armWins", { arm: otherArmLabel(job.direction, t) }),
           ].map((label) => (
-            <TableHead key={label} className="text-right">
+            <TableHead key={label} className="text-end">
               {label}
             </TableHead>
           ))}
@@ -328,15 +328,15 @@ const TargetTable: React.FC<{ job: ShadowEvalJob }> = ({ job }) => {
               <TableCell className="font-medium text-foreground">
                 {shadowedTargetLabel(target)}
                 {target.target_type !== "key" && (
-                  <span className="ml-2 text-xs font-normal text-muted-foreground">{target.target_type}</span>
+                  <span className="ms-2 text-xs font-normal text-muted-foreground">{target.target_type}</span>
                 )}
               </TableCell>
               <TableCell>
                 <StatusBadge status={targetStatus(job, target)} />
               </TableCell>
-              <TableCell className="text-right tabular-nums">
+              <TableCell className="text-end tabular-nums">
                 {target.max_budget != null
-                  ? `${usd(target.spend ?? 0)} / ${usd(target.max_budget)}`
+                  ? <bdi dir="ltr">{usd(target.spend ?? 0)} / {usd(target.max_budget)}</bdi>
                   : t("costOptimization.shadowEval.targets.turnsUsed", {
                       used: (target.attempt_count ?? slice?.turn_count ?? 0).toLocaleString(),
                       max: target.max_turns.toLocaleString(),
@@ -344,15 +344,15 @@ const TargetTable: React.FC<{ job: ShadowEvalJob }> = ({ job }) => {
               </TableCell>
               {slice ? (
                 <>
-                  <TableCell className="text-right font-medium tabular-nums text-foreground">
+                  <TableCell className="text-end font-medium tabular-nums text-foreground">
                     {pct(routerWinRate(job.direction, slice))}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-end tabular-nums">
                     {pct(otherArmWinRate(job.direction, slice))}
                   </TableCell>
                 </>
               ) : (
-                <TableCell colSpan={2} className="text-right text-muted-foreground">
+                <TableCell colSpan={2} className="text-end text-muted-foreground">
                   {t("costOptimization.shadowEval.targets.noVerdicts")}
                 </TableCell>
               )}
@@ -516,7 +516,7 @@ const PreviousJob: React.FC<{ job: ShadowEvalJob }> = ({ job }) => {
         type="button"
         aria-expanded={expanded}
         onClick={() => setExpanded((open) => !open)}
-        className="flex w-full flex-wrap items-center justify-between gap-3 px-6 py-3 text-left hover:bg-muted/50"
+        className="flex w-full flex-wrap items-center justify-between gap-3 px-6 py-3 text-start hover:bg-muted/50"
       >
         <div className="flex items-center gap-3">
           <StatusBadge status={shown.status} />
@@ -554,7 +554,7 @@ const PreviousJobs: React.FC<{ jobs: readonly ShadowEvalJob[] }> = ({ jobs }) =>
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between gap-3 px-6 py-3 text-left hover:bg-muted/50"
+        className="flex w-full items-center justify-between gap-3 px-6 py-3 text-start hover:bg-muted/50"
       >
         <span className="text-sm font-medium text-foreground">
           {t("costOptimization.shadowEval.previous.title", { total: jobs.length })}

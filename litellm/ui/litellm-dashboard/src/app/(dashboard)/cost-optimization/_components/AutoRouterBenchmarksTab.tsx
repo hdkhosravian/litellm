@@ -125,7 +125,7 @@ const HeroCard: React.FC<{ view: BenchmarkView }> = ({ view }) => {
           )}
         </div>
 
-        <div className="flex flex-col justify-center border-t p-6 md:border-t-0 md:border-l">
+        <div className="flex flex-col justify-center border-t p-6 md:border-t-0 md:border-s">
           <SpendRow
             label={t("costOptimization.autoRouter.hero.actualSpend.label")}
             value={
@@ -135,7 +135,7 @@ const HeroCard: React.FC<{ view: BenchmarkView }> = ({ view }) => {
             }
             tooltip={t("costOptimization.autoRouter.hero.actualSpend.tooltip")}
           />
-          <div className="mb-3 border-l-2 pl-4">
+          <div className="mb-3 border-s-2 ps-4">
             <SpendRow
               subdued
               label={t("costOptimization.autoRouter.hero.llmSpend")}
@@ -194,7 +194,7 @@ const StackedTurnBar: React.FC<{ buckets: BucketRow[] }> = ({ buckets }) => {
         {segments.map((b) => (
           <div
             key={b.key}
-            className={`${b.fill} first:rounded-l-sm last:rounded-r-sm`}
+            className={`${b.fill} first:rounded-s-sm last:rounded-e-sm`}
             style={{ width: `${b.sharePct}%` }}
             title={t("costOptimization.autoRouter.caching.bucketTitle", {
               label: b.label,
@@ -223,11 +223,11 @@ const BucketTable: React.FC<{ buckets: BucketRow[] }> = ({ buckets }) => {
           <TableHead className="text-[11px] uppercase tracking-wide">
             {t("costOptimization.autoRouter.caching.columns.bucket")}
           </TableHead>
-          <TableHead className="text-right text-[11px] uppercase tracking-wide">
+          <TableHead className="text-end text-[11px] uppercase tracking-wide">
             {t("costOptimization.autoRouter.caching.columns.turns")}
           </TableHead>
           <TableHead className="w-1/2" />
-          <TableHead className="text-right text-[11px] uppercase tracking-wide">
+          <TableHead className="text-end text-[11px] uppercase tracking-wide">
             {t("costOptimization.autoRouter.caching.columns.hitRate")}
           </TableHead>
         </TableRow>
@@ -244,7 +244,7 @@ const BucketTable: React.FC<{ buckets: BucketRow[] }> = ({ buckets }) => {
                 </span>
               </span>
             </TableCell>
-            <TableCell className="text-right align-middle tabular-nums text-foreground">
+            <TableCell className="text-end align-middle tabular-nums text-foreground">
               {b.turns.toLocaleString()}
             </TableCell>
             <TableCell className="align-middle">
@@ -252,7 +252,7 @@ const BucketTable: React.FC<{ buckets: BucketRow[] }> = ({ buckets }) => {
                 <div className="h-full rounded-full bg-foreground" style={{ width: `${b.hitRatePct}%` }} aria-hidden />
               </div>
             </TableCell>
-            <TableCell className="text-right align-middle font-medium tabular-nums text-foreground">
+            <TableCell className="text-end align-middle font-medium tabular-nums text-foreground">
               {pctLabel(b.hitRatePct)}
             </TableCell>
           </TableRow>
@@ -270,7 +270,7 @@ const CachingCard: React.FC<{ cache: AutoRouterCacheStats }> = ({ cache }) => {
   return (
     <Card className="overflow-hidden py-0">
       <div className="grid lg:grid-cols-[1fr_3fr]">
-        <div className="flex flex-col border-b p-6 lg:border-b-0 lg:border-r">
+        <div className="flex flex-col border-b p-6 lg:border-b-0 lg:border-e">
           <div className="flex flex-1 flex-col justify-center gap-3">
             <p className="text-sm text-muted-foreground">{t("costOptimization.autoRouter.caching.hitRate")}</p>
             <p className="text-5xl font-semibold tracking-tight text-foreground">{pctLabel(cache.hit_rate_pct)}</p>
@@ -282,7 +282,7 @@ const CachingCard: React.FC<{ cache: AutoRouterCacheStats }> = ({ cache }) => {
                   render={
                     <button
                       type="button"
-                      className="flex w-full cursor-default items-baseline justify-between gap-2 border-t pt-3 text-left"
+                      className="flex w-full cursor-default items-baseline justify-between gap-2 border-t pt-3 text-start"
                     />
                   }
                 >

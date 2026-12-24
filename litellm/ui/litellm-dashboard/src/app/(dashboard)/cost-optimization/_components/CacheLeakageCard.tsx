@@ -95,13 +95,13 @@ const SortableHead = ({
   const ActiveArrow = sort.dir === "asc" ? ArrowUp : ArrowDown;
   const Arrow = active ? ActiveArrow : ArrowUpDown;
   return (
-    <TableHead className="h-auto py-2 text-right whitespace-normal">
+    <TableHead className="h-auto py-2 text-end whitespace-normal">
       <span className="inline-flex items-center justify-end gap-1 leading-tight">
         <button
           type="button"
           onClick={() => onSort(column)}
           aria-label={t("costOptimization.cacheLeakage.sortBy", { label })}
-          className="inline-flex items-center justify-end gap-1 text-right font-medium hover:text-foreground"
+          className="inline-flex items-center justify-end gap-1 text-end font-medium hover:text-foreground"
         >
           <span>{label}</span>
           <Arrow className={`h-3 w-3 shrink-0 ${active ? "text-foreground" : "text-muted-foreground"}`} />
@@ -235,9 +235,9 @@ const CacheLeakageCard: React.FC<CacheLeakageCardProps> = ({ activity }) => {
                       title={row.sublabel ? `${row.label} (${row.sublabel})` : row.label}
                     >
                       {row.label}
-                      {row.sublabel && <span className="ml-1 text-xs text-muted-foreground">({row.sublabel})</span>}
+                      {row.sublabel && <span className="ms-1 text-xs text-muted-foreground">({row.sublabel})</span>}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-end tabular-nums">
                       <div>
                         {t("costOptimization.cacheLeakage.uncachedOfTotal", {
                           uncached: formatNumberWithCommas(row.uncachedPromptTokens),
@@ -250,15 +250,15 @@ const CacheLeakageCard: React.FC<CacheLeakageCardProps> = ({ activity }) => {
                         })}
                       </div>
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-end tabular-nums">
                       {formatNumberWithCommas(row.cacheReadTokens)}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-end tabular-nums">
                       {formatNumberWithCommas(row.cacheWriteTokens)}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">{pct(row.cacheHitRatio)}</TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {row.potentialSavings == null ? "—" : usd(row.potentialSavings)}
+                    <TableCell className="text-end tabular-nums">{pct(row.cacheHitRatio)}</TableCell>
+                    <TableCell className="text-end tabular-nums">
+                      {row.potentialSavings == null ? "—" : <bdi dir="ltr">{usd(row.potentialSavings)}</bdi>}
                     </TableCell>
                   </TableRow>
                 ))}

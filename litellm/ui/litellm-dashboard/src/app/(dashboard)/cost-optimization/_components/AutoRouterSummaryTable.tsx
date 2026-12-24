@@ -26,19 +26,19 @@ export default function AutoRouterSummaryTable({ groups, selectedGroup }: AutoRo
           <TableHeader>
             <TableRow>
               <TableHead>{t("costOptimization.routerSummary.columns.router")}</TableHead>
-              <TableHead className="text-right whitespace-normal">
+              <TableHead className="text-end whitespace-normal">
                 {t("costOptimization.routerSummary.columns.tokens")}
               </TableHead>
-              <TableHead className="text-right whitespace-normal">
+              <TableHead className="text-end whitespace-normal">
                 {t("costOptimization.routerSummary.columns.cost")}
               </TableHead>
-              <TableHead className="text-right whitespace-normal">
+              <TableHead className="text-end whitespace-normal">
                 {t("costOptimization.routerSummary.columns.costPerMillion")}
               </TableHead>
-              <TableHead className="text-right whitespace-normal">
+              <TableHead className="text-end whitespace-normal">
                 {t("costOptimization.routerSummary.columns.saved")}
               </TableHead>
-              <TableHead className="text-right">{t("costOptimization.routerSummary.columns.savedPct")}</TableHead>
+              <TableHead className="text-end">{t("costOptimization.routerSummary.columns.savedPct")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -52,26 +52,26 @@ export default function AutoRouterSummaryTable({ groups, selectedGroup }: AutoRo
               visibleGroups.map((group) => (
                 <TableRow key={groupKey(group)}>
                   <TableCell className="font-medium">{groupLabel(group, groups)}</TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-end tabular-nums">
                     {group.total_tokens == null
                       ? t("costOptimization.routerSummary.unavailable")
                       : group.total_tokens.toLocaleString()}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">{usd(group.spend)}</TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-end tabular-nums"><bdi dir="ltr">{usd(group.spend)}</bdi></TableCell>
+                  <TableCell className="text-end tabular-nums">
                     {group.total_tokens != null && group.total_tokens > 0
-                      ? usd((group.spend * 1_000_000) / group.total_tokens)
+                      ? <bdi dir="ltr">{usd((group.spend * 1_000_000) / group.total_tokens)}</bdi>
                       : t("costOptimization.routerSummary.unavailable")}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-end tabular-nums">
                     {group.saved_spend == null
                       ? t("costOptimization.routerSummary.unavailable")
-                      : usd(group.saved_spend)}
+                      : <bdi dir="ltr">{usd(group.saved_spend)}</bdi>}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-end tabular-nums">
                     {group.saved_pct == null
                       ? t("costOptimization.routerSummary.unavailable")
-                      : pctLabel(group.saved_pct)}
+                      : <bdi dir="ltr">{pctLabel(group.saved_pct)}</bdi>}
                   </TableCell>
                 </TableRow>
               ))
