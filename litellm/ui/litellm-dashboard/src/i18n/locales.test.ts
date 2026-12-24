@@ -82,6 +82,19 @@ describe("fa.json", () => {
     expect(compatible(source, value)).toBe(false);
   });
 
+  it("keeps duration examples in the syntax accepted by the dashboard", () => {
+    const examples = (text: string) => text.match(/\b\d+(?:mo|[smhdw])\b/g) ?? [];
+    const fields = [
+      [en.regenerateKeyModal.validation.duration, fa.regenerateKeyModal.validation.duration],
+      [en.keyLifecycleSettings.expireHint, fa.keyLifecycleSettings.expireHint],
+      [en.customerPortal.budgetEditor.invalidPeriod, fa.customerPortal.budgetEditor.invalidPeriod],
+      [en.chat.keysPanel.validation.gracePeriod, fa.chat.keysPanel.validation.gracePeriod],
+    ];
+    for (const [source, translated] of fields) {
+      expect(examples(translated)).toEqual(examples(source));
+    }
+  });
+
   it("interpolates Persian workflow counts without exposing plural suffixes", async () => {
     const instance = i18next.createInstance();
     await instance.init({ lng: "fa", fallbackLng: false, resources: { fa: { translation: fa } } });
