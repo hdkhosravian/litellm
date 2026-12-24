@@ -78,9 +78,13 @@ const InfoRow: React.FC<{ icon: React.ReactNode; label: string; children: React.
 
 const MonoValue: React.FC<{ value: string | null; copyLabel: string }> = ({ value, copyLabel }) => (
   <span className="flex min-w-0 items-center gap-1">
-    <span className="max-w-[150px] truncate font-mono text-[13px] font-medium text-foreground" title={value || "-"}>
+    <bdi
+      dir="ltr"
+      className="max-w-[150px] truncate font-mono text-[13px] font-medium text-foreground"
+      title={value || "-"}
+    >
       {value || "-"}
-    </span>
+    </bdi>
     <CopyButton value={value} label={copyLabel} />
   </span>
 );
@@ -170,7 +174,7 @@ const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, colla
       <PopoverTrigger
         className={cn(
           "flex w-full items-center rounded-lg border border-transparent transition-colors hover:bg-sidebar-accent",
-          collapsed ? "justify-center px-0 py-1" : "gap-2.5 px-2 py-1.5 text-left",
+          collapsed ? "justify-center px-0 py-1" : "gap-2.5 px-2 py-1.5 text-start",
         )}
         aria-label={triggerLabel}
         title={collapsed ? displayName : undefined}

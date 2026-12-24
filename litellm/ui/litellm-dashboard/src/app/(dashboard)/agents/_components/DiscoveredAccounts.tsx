@@ -141,7 +141,7 @@ export function DiscoveredAccounts({
           ref={panel}
           initialFocus={panel}
           onKeyDownCapture={ignoreHeldKey}
-          className="gap-0 overflow-y-auto outline-none data-[side=right]:w-full data-[side=right]:sm:max-w-md"
+          className="gap-0 overflow-y-auto outline-none data-[axis=inline]:w-full data-[axis=inline]:sm:max-w-md"
         >
           <SheetHeader className="border-b border-border">
             <SheetTitle className="leading-8">{t("agents.discovery.accounts")}</SheetTitle>
