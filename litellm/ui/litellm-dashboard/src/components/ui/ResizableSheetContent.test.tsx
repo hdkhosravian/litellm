@@ -25,6 +25,7 @@ describe("ResizableSheetContent", () => {
       </DirectionProvider>,
     );
 
+    expect(sheetContent()).toHaveAttribute("data-side", "left");
     const handle = screen.getByRole("separator");
     fireEvent.keyDown(handle, { key: "ArrowRight" });
     expect(handle).toHaveAttribute("aria-valuenow", "80");
@@ -45,6 +46,7 @@ describe("ResizableSheetContent", () => {
       </Sheet>,
     );
 
+    expect(sheetContent()).toHaveAttribute("data-side", "right");
     fireEvent.pointerDown(screen.getByRole("separator"));
     fireEvent.pointerMove(window, { clientX: window.innerWidth * 0.5 });
     expect(sheetContent().style.getPropertyValue("--sheet-width")).toBe("50%");

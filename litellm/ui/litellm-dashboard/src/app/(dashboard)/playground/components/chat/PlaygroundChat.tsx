@@ -491,7 +491,10 @@ export function PlaygroundChat({
         </aside>
       ) : (
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-          <SheetContent side="inline-end" className="w-full max-w-96 gap-0 p-0 sm:max-w-96">
+          <SheetContent
+            side="inline-end"
+            className="max-w-96 gap-0 p-0 data-[axis=inline]:w-full data-[axis=inline]:sm:max-w-96"
+          >
             <SheetHeader className="border-b border-border pe-14">
               <SheetTitle>{t("playground.chat.page.inspector")}</SheetTitle>
             </SheetHeader>
