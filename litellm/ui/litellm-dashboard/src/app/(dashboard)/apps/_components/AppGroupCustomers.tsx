@@ -57,7 +57,7 @@ export default function AppGroupCustomers({
             <>
               <TableHead className="px-4">{t("apps.groups.customer")}</TableHead>
               <TableHead className="px-4">{t("apps.groups.sharedBudget")}</TableHead>
-              <TableHead className="px-4 text-right">{t("apps.actions")}</TableHead>
+              <TableHead className="px-4 text-end">{t("apps.actions")}</TableHead>
             </>
           }
         >
@@ -73,7 +73,7 @@ export default function AppGroupCustomers({
                   cumulativeSpend={organization.spend}
                 />
               </TableCell>
-              <TableCell className="px-4 text-right">
+              <TableCell className="px-4 text-end">
                 <CustomerUsageEditButton onClick={() => onEdit({ kind: "organization", group, organization })}>
                   {t("apps.groups.editBudget")}
                 </CustomerUsageEditButton>

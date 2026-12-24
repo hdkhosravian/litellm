@@ -197,7 +197,7 @@ const TopKeyView: React.FC<TopKeyViewProps> = ({
             {hasMoreTags && (
               <button
                 onClick={() => toggleTagsExpansion(apiKey)}
-                className="ml-0.5 rounded-md p-1 transition-colors hover:bg-accent"
+                className="ms-0.5 rounded-md p-1 transition-colors hover:bg-accent"
                 title={isExpanded ? t("usage.topKeys.showFewerTags") : t("usage.topKeys.showAllTags")}
               >
                 {isExpanded ? (

@@ -86,7 +86,7 @@ export default function ApplicationUsageTable({
         headers={
           <>
             <CustomerUsageTableHeaders columns={columns} sorting={sorting} onSort={onSortingChange} />
-            {onEdit && <TableHead className="px-4 text-right">{t("apps.actions")}</TableHead>}
+            {onEdit && <TableHead className="px-4 text-end">{t("apps.actions")}</TableHead>}
           </>
         }
       >
@@ -127,7 +127,7 @@ export default function ApplicationUsageTable({
                 showYearly={false}
               />
               {onEdit && (
-                <TableCell className="px-4 text-right">
+                <TableCell className="px-4 text-end">
                   <CustomerUsageEditButton
                     aria-label={`${t("customerPortal.common.edit")} ${entity.label}`}
                     onClick={() => onEdit(entity.id)}
@@ -157,7 +157,7 @@ function ApplicationName({
   href,
   onOpen,
 }: Pick<ApplicationUsageTableRow, "entity" | "href"> & { onOpen?: (id: string) => void }) {
-  const className = "block max-w-52 truncate text-left font-medium hover:text-primary hover:underline";
+  const className = "block max-w-52 truncate text-start font-medium hover:text-primary hover:underline";
   if (href)
     return (
       <a className={className} title={entity.label} href={href}>

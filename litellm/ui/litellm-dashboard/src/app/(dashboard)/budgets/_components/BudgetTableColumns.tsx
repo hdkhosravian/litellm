@@ -52,7 +52,7 @@ function BudgetLimitsCell({ budget }: { budget: budgetItem }) {
     return getBudgetDurationLabel(duration);
   };
   return (
-    <div className="space-y-1 text-right tabular-nums">
+    <div className="space-y-1 text-end tabular-nums">
       {(budget.max_budget != null || !budget.budget_limits?.length) && (
         <MoneyCell value={budget.max_budget} decimals={2} showZero emptyText={t("budgets.table.cells.unlimited")} />
       )}

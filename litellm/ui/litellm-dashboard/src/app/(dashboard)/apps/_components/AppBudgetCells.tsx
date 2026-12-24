@@ -62,7 +62,7 @@ export function AppBudgetRow({
           <button
             type="button"
             onClick={() => onAppSelect(app.app_id)}
-            className="block text-left font-medium hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+            className="block text-start font-medium hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
           >
             {app.alias}
           </button>
@@ -86,7 +86,7 @@ export function AppBudgetRow({
         </TableCell>
       )}
       {metrics && row && <AppBudgetSpendCells app={app} row={row} context={metrics.context} compact={!usage} />}
-      <TableCell className={showSourceColumn ? "px-4 py-3 text-right" : undefined}>
+      <TableCell className={showSourceColumn ? "px-4 py-3 text-end" : undefined}>
         <Button
           type="button"
           variant="ghost"
@@ -211,7 +211,7 @@ export function AppBudgetTable({
                 {organization && <CustomerSpendMetricsHeaders usageLayout />}
               </>
             )}
-            <TableHead className="px-4 text-right">{t("apps.actions")}</TableHead>
+            <TableHead className="px-4 text-end">{t("apps.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>{children}</TableBody>

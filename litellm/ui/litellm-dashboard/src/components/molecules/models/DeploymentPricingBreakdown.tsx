@@ -102,7 +102,7 @@ function DeploymentPrices({ deployment }: { deployment: DeploymentPricing }) {
           {table.unknown.map(({ key, label, price }) => (
             <div key={key} className="contents">
               <dt className="truncate">{label}</dt>
-              <dd className="text-right tabular-nums">{price}</dd>
+              <dd className="text-end tabular-nums">{price}</dd>
             </div>
           ))}
         </dl>

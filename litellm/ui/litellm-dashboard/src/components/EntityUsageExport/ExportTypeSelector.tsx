@@ -46,7 +46,7 @@ const ExportTypeSelector: React.FC<ExportTypeSelectorProps> = ({ value, onChange
             className="flex items-start p-3 border border-border rounded-lg hover:bg-accent cursor-pointer transition-colors"
           >
             <RadioGroupItem value={scope.value} className="mt-0.5" />
-            <div className="ml-3 flex-1">
+            <div className="ms-3 flex-1">
               <div className="font-medium text-sm">{scope.title}</div>
               <div className="text-xs text-muted-foreground mt-0.5">{scope.description}</div>
             </div>

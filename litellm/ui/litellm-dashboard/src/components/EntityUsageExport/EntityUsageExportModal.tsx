@@ -90,7 +90,7 @@ const EntityUsageExportModal: React.FC<EntityUsageExportModalProps> = ({
                 />
                 <Label htmlFor="usage-export-include-metadata">{t("usage.export.modal.includeMetadata")}</Label>
               </div>
-              <p id="usage-export-include-metadata-note" className="text-xs text-muted-foreground mt-1 ml-6">
+              <p id="usage-export-include-metadata-note" className="text-xs text-muted-foreground mt-1 ms-6">
                 {t("usage.export.modal.includeMetadataNote")}
               </p>
             </div>

@@ -17,7 +17,7 @@ function PricingSource({ overrides }: { overrides: string[] | undefined }) {
   }
   return (
     <p className="mt-2 text-xs text-muted-foreground">
-      <Badge variant="outline" className="mr-1">
+      <Badge variant="outline" className="me-1">
         {t("modelPricingSummary.customPricing")}
       </Badge>
       {t("modelPricingSummary.overridesCostMap", { fields: overrides.join(", ") })}

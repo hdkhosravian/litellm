@@ -54,7 +54,7 @@ export default function AppGroupsTable({
           if (group) onEdit(group);
         }}
         actions={
-          <Button className="ml-auto" onClick={onCreate}>
+          <Button className="ms-auto" onClick={onCreate}>
             <Plus /> {t("apps.groups.create")}
           </Button>
         }

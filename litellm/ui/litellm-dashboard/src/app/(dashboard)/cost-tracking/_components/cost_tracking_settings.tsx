@@ -62,7 +62,7 @@ interface PendingRemoval {
   displayName: string;
 }
 
-const SECTION_HEADER_CLASS = "group/section flex w-full items-center justify-between px-6 py-4 text-left";
+const SECTION_HEADER_CLASS = "group/section flex w-full items-center justify-between px-6 py-4 text-start";
 
 const SectionHeader: React.FC<{ title: React.ReactNode; description: string }> = ({ title, description }) => (
   <CollapsibleTrigger className={SECTION_HEADER_CLASS}>
@@ -202,7 +202,7 @@ const CostTrackingSettings: React.FC<CostTrackingSettingsProps> = ({ userID, use
             {t("costTracking.settings.title")}
           </PageHeaderTitle>
           <DocsMenu
-            className="ml-auto sm:ml-0"
+            className="ms-auto sm:ms-0"
             items={DOCS_LINKS.map(({ labelKey, href }) => ({ label: t(labelKey), href }))}
           />
         </div>
@@ -289,7 +289,7 @@ const CostTrackingSettings: React.FC<CostTrackingSettingsProps> = ({ userID, use
                   {t("costTracking.settings.margins.title")}
                   {isConfigOwned && (
                     <Tooltip>
-                      <TooltipTrigger render={<Badge variant="outline" className="ml-2 align-middle" />}>
+                      <TooltipTrigger render={<Badge variant="outline" className="ms-2 align-middle" />}>
                         <Lock aria-hidden />
                         config.yaml
                       </TooltipTrigger>
@@ -352,7 +352,7 @@ const CostTrackingSettings: React.FC<CostTrackingSettingsProps> = ({ userID, use
             <CollapsibleContent className="px-0">
               <div className="p-6">
                 <div className="flex items-center justify-between">
-                  <div className="pr-6">
+                  <div className="pe-6">
                     <p className="text-foreground font-medium">
                       {t("costTracking.settings.blockUnpriced.toggleTitle")}
                     </p>

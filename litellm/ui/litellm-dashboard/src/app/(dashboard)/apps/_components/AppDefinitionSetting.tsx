@@ -104,7 +104,7 @@ export default function AppDefinitionSetting() {
             />
           </div>
           {selected && (
-            <div className="space-y-3 border-l-2 pl-4">
+            <div className="space-y-3 border-s-2 ps-4">
               {resources.isPending && <p role="status">{t("apps.definition.discovering")}</p>}
               {resources.isError && (
                 <p role="alert" className="text-destructive">

@@ -386,7 +386,7 @@ const PriceDataReload: React.FC<PriceDataReloadProps> = ({
               <div className="flex items-center gap-2">
                 {sourceInfo.source === "remote" ? <Cloud className="size-4" /> : <Database className="size-4" />}
                 <span className="text-sm font-medium">{t("priceDataReload.source.title")}</span>
-                <Badge variant="secondary" className="ml-auto uppercase">
+                <Badge variant="secondary" className="ms-auto uppercase">
                   {sourceInfo.source === "remote"
                     ? t("priceDataReload.source.remote")
                     : t("priceDataReload.source.local")}

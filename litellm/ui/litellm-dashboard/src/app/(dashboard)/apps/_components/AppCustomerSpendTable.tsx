@@ -123,7 +123,7 @@ export default function AppCustomerSpendTable({
               <CustomerSpendHeaders usageLayout showYearly={false} shareLabel={shareLabel}>
                 <TableHead className="px-4">{t("customerPortal.hierarchy.maxBudget")}</TableHead>
               </CustomerSpendHeaders>
-              {canEdit && <TableHead className="px-4 text-right">{t("apps.actions")}</TableHead>}
+              {canEdit && <TableHead className="px-4 text-end">{t("apps.actions")}</TableHead>}
             </>
           }
         >
@@ -176,7 +176,7 @@ export default function AppCustomerSpendTable({
                   }
                 />
                 {canEdit && (
-                  <TableCell className="px-4 text-right">
+                  <TableCell className="px-4 text-end">
                     {customer.id && (
                       <CustomerUsageEditButton
                         aria-label={t("apps.editBudgetFor", { alias: customer.label })}

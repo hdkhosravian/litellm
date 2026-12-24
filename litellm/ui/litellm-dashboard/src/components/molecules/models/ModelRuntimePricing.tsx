@@ -61,7 +61,7 @@ function SourceCell({ price, pricing }: { price: RuntimePrice; pricing: RuntimeP
   }
   return (
     <span>
-      <Badge variant="outline" className="mr-1">
+      <Badge variant="outline" className="me-1">
         {t("modelPricingSummary.customPricing")}
       </Badge>
       <code>{price.source}</code>
