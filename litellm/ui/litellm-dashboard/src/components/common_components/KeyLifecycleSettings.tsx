@@ -97,7 +97,7 @@ const KeyLifecycleSettings: React.FC<KeyLifecycleSettingsProps> = ({
               <label htmlFor={durationId}>{t("keyLifecycleSettings.expireKey")}</label>
               {hintIcon(t("keyLifecycleSettings.expireHint"))}
               {!isCreateMode && onNeverExpireChange && (
-                <span className="ml-2 flex items-center gap-2 text-sm font-normal text-muted-foreground">
+                <span className="ms-2 flex items-center gap-2 text-sm font-normal text-muted-foreground">
                   <Checkbox
                     id={`${durationId}-never-expire`}
                     checked={neverExpire}

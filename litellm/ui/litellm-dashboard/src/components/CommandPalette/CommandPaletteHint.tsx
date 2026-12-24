@@ -35,7 +35,7 @@ export function CommandPaletteHint({ scope, onDismiss }: CommandPaletteHintProps
       </button>
       <button
         type="button"
-        className="ml-0.5 flex size-5 items-center justify-center rounded-full hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="ms-0.5 flex size-5 items-center justify-center rounded-full hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label={t("shell.commandPaletteHint.dismiss")}
         onClick={onDismiss}
       >

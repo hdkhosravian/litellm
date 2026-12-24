@@ -298,7 +298,7 @@ export default function MigrationDetail({
           <div>
             <h2 className="font-medium">
               {t("alerts.migrationDetail.keysTable.title")}{" "}
-              <span className="ml-1 text-muted-foreground">
+              <span className="ms-1 text-muted-foreground">
                 {keyQuery.data?.total_api_keys.toLocaleString() ?? "…"}
               </span>
             </h2>

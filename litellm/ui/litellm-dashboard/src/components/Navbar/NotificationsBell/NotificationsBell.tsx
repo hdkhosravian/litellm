@@ -184,12 +184,12 @@ export const NotificationsBellView: React.FC<NotificationsBellViewProps> = ({
         <span className="relative inline-flex">
           <Bell className={cn("size-4", hasAlerts && "text-amber-700")} aria-hidden />
           {hasAlerts ? (
-            <span className="absolute -top-2 -right-2 rounded-full bg-background p-px text-amber-600" aria-hidden>
+            <span className="absolute -top-2 -end-2 rounded-full bg-background p-px text-amber-600" aria-hidden>
               <AlertTriangle className="size-3" fill="currentColor" stroke="var(--background)" strokeWidth={1.5} />
             </span>
           ) : null}
           {!hasAlerts && unreadCount > 0 ? (
-            <Badge className="absolute -top-0.5 -right-1 size-1.5 p-0" aria-hidden />
+            <Badge className="absolute -top-0.5 -end-1 size-1.5 p-0" aria-hidden />
           ) : null}
         </span>
       </PopoverTrigger>

@@ -43,7 +43,7 @@ const AccessGroupSelector: React.FC<AccessGroupSelectorProps> = ({
       <div>
         {showLabel && (
           <p className="mb-2 flex items-center text-sm font-medium text-foreground">
-            <Users className="mr-2 size-4" /> {labelText}
+            <Users className="me-2 size-4" /> {labelText}
           </p>
         )}
         <Skeleton className="h-8 w-full" style={style} />
@@ -63,7 +63,7 @@ const AccessGroupSelector: React.FC<AccessGroupSelectorProps> = ({
     <div>
       {showLabel && (
         <p className="mb-2 flex items-center text-sm font-medium text-foreground">
-          <Users className="mr-2 size-4" /> {labelText}
+          <Users className="me-2 size-4" /> {labelText}
         </p>
       )}
       <div style={style}>

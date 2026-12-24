@@ -177,7 +177,7 @@ function AlertsInbox({ auth }: { auth: ReturnType<typeof useAuthorized> }) {
               >
                 <div className="min-w-0 space-y-3">
                   <button
-                    className="text-left text-base font-semibold leading-6 hover:underline break-words"
+                    className="text-start text-base font-semibold leading-6 hover:underline break-words"
                     onClick={() =>
                       void setParams(
                         item.source === "performance"

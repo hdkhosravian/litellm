@@ -142,7 +142,7 @@ export default function ManageAlerts({ scope, readOnly }: { scope: string; readO
                       {messageKey && t(messageKey, { used: data.alerts_used, limit: data.alert_limit })}
                       {messageKey === "alerts.monitoring.exhausted" && (
                         <a
-                          className="ml-2 text-foreground underline underline-offset-4"
+                          className="ms-2 text-foreground underline underline-offset-4"
                           href="https://www.litellm.ai/enterprise"
                           target="_blank"
                           rel="noopener noreferrer"

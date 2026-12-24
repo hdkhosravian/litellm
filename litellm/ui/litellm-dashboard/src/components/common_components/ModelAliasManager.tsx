@@ -190,7 +190,7 @@ const ModelAliasManager: React.FC<ModelAliasManagerProps> = ({
           </div>
           <div className="flex items-end">
             <Button onClick={handleAddAlias} disabled={!newAlias.aliasName || !newAlias.targetModel}>
-              <PlusCircleIcon className="mr-1 h-4 w-4" />
+              <PlusCircleIcon className="me-1 h-4 w-4" />
               {t("modelAliasManager.addAlias")}
             </Button>
           </div>

@@ -221,7 +221,7 @@ const UserSearchModal: React.FC<UserSearchModalProps> = ({
                               render={
                                 <span>
                                   <span className="font-medium">{role.label}</span>
-                                  <span className="ml-2 text-sm text-muted-foreground">- {role.description}</span>
+                                  <span className="ms-2 text-sm text-muted-foreground">- {role.description}</span>
                                 </span>
                               }
                             />
@@ -235,7 +235,7 @@ const UserSearchModal: React.FC<UserSearchModalProps> = ({
               </FormField>
             </FieldGroup>
 
-            <div className="mt-4 text-right">
+            <div className="mt-4 text-end">
               <Button type="submit" disabled={isSubmitting || (!selectedUserId && !selectedUserEmail)}>
                 {isSubmitting ? <UiLoadingSpinner className="size-4" /> : <UserPlus />}
                 {isSubmitting ? t("userSearchModal.submit.adding") : t("userSearchModal.submit.add")}

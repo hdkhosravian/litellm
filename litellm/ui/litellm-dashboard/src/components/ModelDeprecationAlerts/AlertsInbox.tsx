@@ -89,7 +89,7 @@ export default function AlertsInbox({
         {Object.values(AlertStatus).map((value) => (
           <PageTabsTrigger key={value} value={value} className="capitalize">
             {t(ALERT_STATUS_LABEL_KEYS[value])}
-            <span className="ml-1.5 text-xs text-muted-foreground">{counts[value]}</span>
+            <span className="ms-1.5 text-xs text-muted-foreground">{counts[value]}</span>
           </PageTabsTrigger>
         ))}
       </PageTabsList>

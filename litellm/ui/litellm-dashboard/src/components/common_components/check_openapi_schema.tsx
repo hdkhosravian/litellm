@@ -180,7 +180,7 @@ const SchemaFormFields: React.FC<SchemaFormFieldsProps> = ({
       <span>
         {label}{" "}
         <SimpleTooltip content={tooltip}>
-          <Info className="ml-1 inline size-3.5 align-text-bottom" />
+          <Info className="ms-1 inline size-3.5 align-text-bottom" />
         </SimpleTooltip>
       </span>
     ) : (

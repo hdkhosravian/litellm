@@ -72,7 +72,7 @@ const Navbar: React.FC<NavbarProps> = ({
             {onToggleSidebar && (
               <button
                 onClick={onToggleSidebar}
-                className="mr-2 flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                className="me-2 flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 title={sidebarCollapsed ? t("shell.navbar.expandSidebar") : t("shell.navbar.collapseSidebar")}
               >
                 <span className="text-lg">
@@ -112,7 +112,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 <div className="relative">
                   {!disableBouncingIcon && (
                     <span
-                      className="absolute -left-2 -top-1 animate-bounce text-lg"
+                      className="absolute -start-2 -top-1 animate-bounce text-lg"
                       style={{ animationDuration: "2s" }}
                       title={t("shell.navbar.thanks")}
                     >
@@ -137,12 +137,12 @@ const Navbar: React.FC<NavbarProps> = ({
           {publicNavigation}
 
           {!isPublicPage && (
-            <div className="ml-4 flex shrink-0 items-center border-l border-border pl-4">
+            <div className="ms-4 flex shrink-0 items-center border-s border-border ps-4">
               <ViewSwitcher />
             </div>
           )}
 
-          <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-4">
+          <div className="ms-auto flex min-w-0 flex-1 items-center justify-end gap-4">
             {showWorkerSwitch && (
               <div className="flex shrink-0 items-center">
                 <WorkerDropdown onWorkerSwitch={handleWorkerSwitch} />
@@ -151,20 +151,20 @@ const Navbar: React.FC<NavbarProps> = ({
 
             <nav
               aria-label={t("shell.navbar.productDocs")}
-              className={`flex min-w-0 items-center gap-2 ${showWorkerSwitch ? "border-l border-border pl-4" : ""}`}
+              className={`flex min-w-0 items-center gap-2 ${showWorkerSwitch ? "border-s border-border ps-4" : ""}`}
             >
               <DocsLink />
               <BlogDropdown />
             </nav>
 
             {!hideCommunityLinks && (
-              <div className="hidden shrink-0 items-center border-l border-border pl-4 sm:flex">
+              <div className="hidden shrink-0 items-center border-s border-border ps-4 sm:flex">
                 <CommunityEngagementButtons />
               </div>
             )}
 
             {!isPublicPage && (
-              <div className="flex shrink-0 items-center border-l border-border pl-4">
+              <div className="flex shrink-0 items-center border-s border-border ps-4">
                 <div className="flex items-center gap-0.5 rounded-lg bg-muted px-1 py-0 transition-colors hover:bg-accent">
                   <ThemeToggle />
                   <span className="mx-0.5 h-6 w-px shrink-0 bg-border" aria-hidden />

@@ -113,7 +113,7 @@ const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout, variant = "navbar
                 <Crown className="size-3" />
                 {t("shell.userMenu.standard")}
               </TooltipTrigger>
-              <TooltipContent side="left">{t("shell.userMenu.upgradeHint")}</TooltipContent>
+              <TooltipContent side="inline-start">{t("shell.userMenu.upgradeHint")}</TooltipContent>
             </Tooltip>
           </TooltipProvider>
         )}
@@ -236,7 +236,7 @@ const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout, variant = "navbar
               type="button"
               className={cn(
                 "flex w-full items-center rounded-lg border border-transparent transition-colors hover:bg-sidebar-accent",
-                collapsed ? "justify-center px-0 py-1" : "gap-2.5 px-2 py-1.5 text-left",
+                collapsed ? "justify-center px-0 py-1" : "gap-2.5 px-2 py-1.5 text-start",
               )}
               aria-label={t("shell.userMenu.triggerAria", {
                 role: userRole ?? t("shell.userMenu.unknownRole"),
@@ -267,7 +267,7 @@ const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout, variant = "navbar
           render={
             <button
               type="button"
-              className="flex! max-w-[min(200px,34vw)] items-center gap-2 rounded-md! py-0.5! pl-1! pr-2! transition-colors hover:bg-accent!"
+              className="flex! max-w-[min(200px,34vw)] items-center gap-2 rounded-md! py-0.5! ps-1! pe-2! transition-colors hover:bg-accent!"
               aria-label={t("shell.userMenu.triggerAria", {
                 role: userRole ?? t("shell.userMenu.unknownRole"),
                 identity: displayName,
@@ -281,7 +281,7 @@ const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout, variant = "navbar
               {initials}
             </AvatarFallback>
           </Avatar>
-          <span className="hidden min-w-0 truncate text-left text-sm font-medium leading-none text-foreground md:inline">
+          <span className="hidden min-w-0 truncate text-start text-sm font-medium leading-none text-foreground md:inline">
             {displayName}
           </span>
           <ChevronDown className="hidden size-2.5 shrink-0 text-muted-foreground md:inline" aria-hidden />

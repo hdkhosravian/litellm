@@ -133,7 +133,7 @@ function WeightGroup({ accessToken, teamId, group, groupWeights, onWeightChange,
             weight={row.weight}
             onChange={(weight) => onWeightChange(row.deploymentId, weight)}
           />
-          <span className="w-24 text-right text-xs text-muted-foreground">
+          <span className="w-24 text-end text-xs text-muted-foreground">
             {row.sharePercent === null ? "" : t("routerWeights.share", { percent: row.sharePercent })}
           </span>
         </div>

@@ -7,7 +7,7 @@ export function NavLeafLabel({ label, secondary }: { label: ReactNode; secondary
       {secondary && (
         <>
           {" "}
-          <span className="ml-1 text-xs font-normal text-muted-foreground">{secondary}</span>
+          <span className="ms-1 text-xs font-normal text-muted-foreground">{secondary}</span>
         </>
       )}
     </span>

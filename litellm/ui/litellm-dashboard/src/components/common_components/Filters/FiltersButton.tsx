@@ -20,7 +20,7 @@ export const FiltersButton: React.FC<FiltersButtonProps> = ({ onClick, active, h
         {label ?? t("filters.button.label")}
       </Button>
       {hasActiveFilters && (
-        <sup aria-hidden="true" className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-primary" />
+        <sup aria-hidden="true" className="absolute -top-0.5 -end-0.5 size-1.5 rounded-full bg-primary" />
       )}
     </span>
   );

@@ -12,7 +12,7 @@ export default function LoadingScreen() {
   const { t } = useTranslation();
   return (
     <div className={cx("h-screen", "flex items-center justify-center gap-4")}>
-      <div className="py-2 pr-4 border-r border-border">
+      <div className="py-2 pe-4 border-e border-border">
         <Image src={logo.src} alt={productNames.liteLLM} className="dark:hidden" {...LOGO_SIZE} />
         <Image src={logoDark.src} alt={productNames.liteLLM} className="hidden dark:block" {...LOGO_SIZE} />
       </div>

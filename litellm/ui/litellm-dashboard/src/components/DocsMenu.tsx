@@ -47,7 +47,7 @@ export const DocsMenu: React.FC<DocsMenuProps> = ({ items, children = i18n.t("do
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-1 w-56 bg-card rounded-lg shadow-lg border border-border py-1 z-floating">
+        <div className="absolute end-0 mt-1 w-56 bg-card rounded-lg shadow-lg border border-border py-1 z-floating">
           {items.map((item, index) => (
             <a
               key={index}
@@ -58,7 +58,7 @@ export const DocsMenu: React.FC<DocsMenuProps> = ({ items, children = i18n.t("do
               onClick={() => setIsOpen(false)}
             >
               <span>{item.label}</span>
-              <ExternalLink className="h-3.5 w-3.5 text-muted-foreground shrink-0 ml-2" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 text-muted-foreground shrink-0 ms-2" aria-hidden="true" />
             </a>
           ))}
         </div>

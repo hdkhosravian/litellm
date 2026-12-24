@@ -84,7 +84,7 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({
     <div>
       {showLabel && (
         <p className="font-medium block mb-2 text-foreground flex items-center">
-          <Bot className="mr-2 size-3.5" /> {labelText}
+          <Bot className="me-2 size-3.5" /> {labelText}
         </p>
       )}
       <div style={{ width: "100%", ...style }} className={`rounded-md ${className || ""}`}>
