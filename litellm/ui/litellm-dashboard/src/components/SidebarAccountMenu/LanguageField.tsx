@@ -1,5 +1,6 @@
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { CheckIcon } from "lucide-react";
+import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 import BetaBadge from "@/components/BetaBadge";
@@ -31,12 +32,18 @@ export default function LanguageField({
   reload = () => window.location.reload(),
 }: LanguageFieldProps) {
   const { t, i18n } = useTranslation();
+  const [saveFailed, setSaveFailed] = useState(false);
   const languages = supportedLanguages(locales);
   if (languages.length < 2) return null;
 
   const choose = (language: string | null) => {
     if (language === null || language === i18n.language) return;
+    if (!window.confirm(t("shell.sidebarAccountMenu.language.reloadWarning"))) return;
     store.write(language);
+    if (store.read() !== language) {
+      setSaveFailed(true);
+      return;
+    }
     reload();
   };
 
@@ -60,17 +67,24 @@ export default function LanguageField({
               value={language}
               className="flex w-full cursor-default items-center gap-1.5 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground"
             >
-              <SelectPrimitive.ItemText className="whitespace-nowrap">{nativeName(language)}</SelectPrimitive.ItemText>
+              <SelectPrimitive.ItemText className="whitespace-nowrap">
+                <bdi lang={language}>{nativeName(language)}</bdi>
+              </SelectPrimitive.ItemText>
               <SelectPrimitive.ItemIndicator className="flex">
                 <CheckIcon className="size-4" />
               </SelectPrimitive.ItemIndicator>
               {language !== DEFAULT_LANGUAGE && (
-                <span className="ml-auto pl-6 whitespace-nowrap text-muted-foreground">{englishName(language)}</span>
+                <span className="ms-auto ps-6 whitespace-nowrap text-muted-foreground">{englishName(language)}</span>
               )}
             </SelectPrimitive.Item>
           ))}
         </SelectContent>
       </Select>
+      {saveFailed && (
+        <p role="alert" className="text-xs text-destructive">
+          {t("shell.sidebarAccountMenu.language.saveFailed")}
+        </p>
+      )}
       <FieldDescription className="text-xs">
         <Trans
           i18nKey="shell.sidebarAccountMenu.language.fallbackNote"

@@ -9829,7 +9829,9 @@
       "toggleHideAria": "Toggle hide {{name}}",
       "language": {
         "label": "Language",
-        "fallbackNote": "Missing translations show in English. <githubLink>Help translate</githubLink>"
+        "fallbackNote": "Missing translations show in English. <githubLink>Help translate</githubLink>",
+        "reloadWarning": "Changing the language reloads the page. Unsaved changes will be lost. Continue?",
+        "saveFailed": "Could not save your language. Check your browser storage settings."
       },
       "changePassword": "Change Password",
       "logout": "Logout"

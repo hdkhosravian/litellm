@@ -1,11 +1,12 @@
-import { render, screen } from "@testing-library/react";
+import { useDirection } from "@base-ui/react/direction-provider";
+import { act, render, screen } from "@testing-library/react";
 import i18next, { type InitOptions } from "i18next";
 import { useState } from "react";
 import { I18nextProvider, initReactI18next, useTranslation } from "react-i18next";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { LanguageGate } from "./I18nProvider";
-import { Locales, Messages } from "./languages";
+import { LOCALES, Locales, Messages } from "./languages";
 import en from "./locales/en.json";
 
 const JAPANESE_LOGOUT = "ログアウト";
@@ -30,7 +31,9 @@ function AccountMenuLabels() {
   const [labelReadOnce] = useState(() => i18n.t("shell.sidebarAccountMenu.logout"));
   return (
     <>
-      <p data-testid="logout">{t("shell.sidebarAccountMenu.logout")}</p>
+      <p dir={useDirection()} data-testid="logout">
+        {t("shell.sidebarAccountMenu.logout")}
+      </p>
       <p data-testid="logout-read-once">{labelReadOnce}</p>
       <p data-testid="change-password">{t("shell.sidebarAccountMenu.changePassword")}</p>
     </>
@@ -39,17 +42,20 @@ function AccountMenuLabels() {
 
 const renderGate = (stored: string | null, locales: Locales) => {
   const instance = createI18n();
-  render(
+  const view = render(
     <I18nextProvider i18n={instance}>
       <LanguageGate i18n={instance} locales={locales} store={{ read: () => stored, write: vi.fn() }}>
         <AccountMenuLabels />
       </LanguageGate>
     </I18nextProvider>,
   );
+  return { instance, ...view };
 };
 
 afterEach(() => {
   document.documentElement.lang = "en";
+  document.documentElement.dir = "ltr";
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -72,11 +78,38 @@ describe("LanguageGate", () => {
     expect(document.documentElement.lang).toBe("en");
   });
 
+  it("loads Persian and gives Base UI the document direction", async () => {
+    renderGate("fa", LOCALES);
+    expect(await screen.findByTestId("logout")).toHaveTextContent("خروج");
+    expect(screen.getByTestId("logout")).toHaveAttribute("dir", "rtl");
+    expect(document.documentElement.lang).toBe("fa");
+    expect(document.documentElement.dir).toBe("rtl");
+  });
+
+  it("ignores a translation that arrives after the gate unmounts", async () => {
+    const { instance, unmount } = renderGate("fa", new Map([["fa", async () => japanese]]));
+    unmount();
+    await act(async () => {});
+    expect(instance.language).toBe("en");
+    expect(document.documentElement.dir).toBe("ltr");
+  });
+
+  it("restores English when the requested catalog never arrives", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    renderGate("fa", new Map([["fa", () => new Promise<Messages>(() => {})]]));
+    await act(() => vi.advanceTimersByTimeAsync(15000));
+    expect(screen.getByTestId("logout")).toHaveTextContent(en.shell.sidebarAccountMenu.logout);
+    expect(screen.getByTestId("logout")).toHaveAttribute("dir", "ltr");
+  });
+
   it("falls back to English when the translations fail to load", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    renderGate("ja", new Map([["ja", () => Promise.reject(new Error("offline"))]]));
+    document.documentElement.dir = "rtl";
+    renderGate("fa", new Map([["fa", () => Promise.reject(new Error("offline"))]]));
 
     expect(await screen.findByTestId("logout")).toHaveTextContent(en.shell.sidebarAccountMenu.logout);
+    expect(document.documentElement.dir).toBe("ltr");
     expect(document.documentElement.lang).toBe("en");
   });
 });

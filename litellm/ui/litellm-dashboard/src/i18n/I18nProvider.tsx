@@ -1,7 +1,8 @@
 "use client";
 
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import type { i18n as I18n } from "i18next";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { I18nextProvider } from "react-i18next";
 
 import LoadingScreen from "@/components/common_components/LoadingScreen";
@@ -25,24 +26,56 @@ export function LanguageGate({ i18n, locales, store, children }: LanguageGatePro
     () => resolveLanguage(store.read(), locales),
     () => DEFAULT_LANGUAGE,
   );
-  const [settled, setSettled] = useState(DEFAULT_LANGUAGE);
+  const [active, setActive] = useState({ requested: DEFAULT_LANGUAGE, language: DEFAULT_LANGUAGE });
+  const direction = i18n.dir(active.language);
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = active.language;
+    document.documentElement.dir = direction;
+  }, [active.language, direction]);
 
   useEffect(() => {
+    let cancelled = false;
+    const activate = async (target: string) => {
+      if (i18n.language !== target) await i18n.changeLanguage(target);
+      if (!cancelled) setActive({ requested: language, language: i18n.resolvedLanguage ?? target });
+    };
     const load = locales.get(language);
-    if (!load) return;
-    load()
-      .then((messages) => {
+    if (!load) {
+      void activate(DEFAULT_LANGUAGE);
+      return;
+    }
+
+    let timer: ReturnType<typeof setTimeout>;
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error("Translation load timed out")), 15000);
+    });
+    const loadLanguage = async () => {
+      try {
+        const messages = await Promise.race([load(), timeout]);
+        if (cancelled) return;
         i18n.addResourceBundle(language, "translation", messages);
-        return i18n.changeLanguage(language);
-      })
-      .then(() => {
-        document.documentElement.lang = language;
-      })
-      .catch((error: unknown) => console.warn(`Couldn't load the "${language}" translations`, error))
-      .finally(() => setSettled(language));
+        await activate(language);
+      } catch (error) {
+        if (cancelled) return;
+        console.warn(`Couldn't load the "${language}" translations`, error);
+        await activate(DEFAULT_LANGUAGE);
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+    void loadLanguage();
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [i18n, language, locales]);
 
-  return language === settled ? children : <LoadingScreen />;
+  return (
+    <DirectionProvider direction={direction}>
+      {language === active.requested ? children : <LoadingScreen />}
+    </DirectionProvider>
+  );
 }
 
 export default function I18nProvider({ children }: { children: React.ReactNode }) {

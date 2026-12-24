@@ -43,6 +43,7 @@ const DATE = { ...MONTH_DAY, year: "numeric" } as const;
 const CLOCK = { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" } as const;
 const localeDateTimeFormat = (language: string, options: Intl.DateTimeFormatOptions) => {
   const locale = language.replaceAll("_", "-");
+  if (/^fa(?:-|$)/i.test(locale)) return new Intl.DateTimeFormat(locale, { ...options, calendar: "gregory" });
   const chineseClock = /^zh(?:-|$)/i.test(locale) && (options.hour || options.timeStyle);
   if (!chineseClock) return new Intl.DateTimeFormat(locale, options);
   const chineseOptions: Intl.DateTimeFormatOptions = {
@@ -75,7 +76,9 @@ const LOCAL_TIME = { hour: "numeric", minute: "2-digit", hour12: true } as const
 export const localTimestampParts = (value: string | Date, language: string) => {
   const date = new Date(value);
   return {
-    date: date.toLocaleDateString(language, LOCAL_DATE),
+    date: Number.isNaN(date.getTime())
+      ? date.toLocaleDateString(language, LOCAL_DATE)
+      : formatLocalizedDate(date, language, LOCAL_DATE),
     time: Number.isNaN(date.getTime())
       ? date.toLocaleTimeString(language, LOCAL_TIME)
       : formatLocalizedDate(date, language, LOCAL_TIME),

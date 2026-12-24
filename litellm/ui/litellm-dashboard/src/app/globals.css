@@ -20,6 +20,20 @@
 @custom-variant data-horizontal (&:where([data-orientation="horizontal"]));
 @custom-variant data-vertical (&:where([data-orientation="vertical"]));
 
+@font-face {
+  font-family: Vazirmatn;
+  src: url("./fonts/vazirmatn-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+html:lang(fa) body {
+  --font-sans: var(--font-inter), Vazirmatn, sans-serif;
+  font-family: var(--font-sans);
+}
+
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

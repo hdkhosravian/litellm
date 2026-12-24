@@ -8,7 +8,8 @@ export type LanguageStore = { readonly read: () => string | null; readonly write
 
 export const LANGUAGE_STORAGE_KEY = "litellm_language";
 
-export const LOCALES: Locales = new Map([
+export const LOCALES: Locales = new Map<string, () => Promise<Messages>>([
+  ["fa", () => import("./locales/fa.json").then((module) => module.default)],
   ["zh-CN", () => import("./locales/zh-CN.json").then((module) => module.default)],
 ]);
 

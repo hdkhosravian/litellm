@@ -141,3 +141,11 @@ describe("format keys in another UI language", () => {
     );
   });
 });
+
+it("keeps Gregorian dates in Persian at the UTC day boundary", async () => {
+  await useLanguage("fa");
+  const date = new Date("2026-01-01T00:01:00Z");
+  const actual = i18n.t("format.date", { val: date, timeZone: "UTC" });
+  expect(actual).toContain("۲۰۲۶");
+  expect(localTimestampParts(new Date(2026, 0, 1), "fa").date).toContain("۲۰۲۶");
+});

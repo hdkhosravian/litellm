@@ -12,7 +12,7 @@ import { Toaster } from "@/components/ui/sonner";
 import I18nProvider from "@/i18n/I18nProvider";
 import DashboardMode from "@/components/DashboardMode";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: "LiteLLM Dashboard",
@@ -28,8 +28,8 @@ export default function RootLayout({
   return (
     // next-themes stamps the theme class on <html> before paint, which the exported markup
     // cannot predict; suppressHydrationWarning confines that mismatch to this element.
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
+      <body className={`${inter.className} ${inter.variable}`}>
         <I18nProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <NuqsAdapter>

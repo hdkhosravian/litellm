@@ -9527,7 +9527,9 @@
       "toggleHideAria": "切换隐藏 {{name}}",
       "language": {
         "label": "语言",
-        "fallbackNote": "缺少的译文会显示为英文。<githubLink>参与翻译</githubLink>"
+        "fallbackNote": "缺少的译文会显示为英文。<githubLink>参与翻译</githubLink>",
+        "reloadWarning": "更改语言将重新加载页面，未保存的更改将丢失。是否继续？",
+        "saveFailed": "无法保存语言。请检查浏览器存储设置。"
       },
       "changePassword": "修改密码",
       "logout": "退出登录"
