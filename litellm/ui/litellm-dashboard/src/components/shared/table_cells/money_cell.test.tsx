@@ -12,17 +12,17 @@ describe("MoneyCell", () => {
     rerender(<MoneyCell value={Number.NaN} />);
     expect(screen.getByText("-")).toBeInTheDocument();
     rerender(<MoneyCell value={Number.POSITIVE_INFINITY} />);
-    expect(screen.getByText("-")).toHaveClass("w-full", "text-right", "tabular-nums");
+    expect(screen.getByText("-")).toHaveClass("w-full", "text-end", "tabular-nums");
   });
 
   it("renders the custom emptyText for null budgets", () => {
     render(<MoneyCell value={null} emptyText="Unlimited" />);
-    expect(screen.getByText("Unlimited")).toHaveClass("w-full", "text-right", "tabular-nums");
+    expect(screen.getByText("Unlimited")).toHaveClass("w-full", "text-end", "tabular-nums");
   });
 
   it("renders '-' for zero by default", () => {
     render(<MoneyCell value={0} />);
-    expect(screen.getByText("-")).toHaveClass("w-full", "text-right", "tabular-nums");
+    expect(screen.getByText("-")).toHaveClass("w-full", "text-end", "tabular-nums");
   });
 
   it("renders a formatted zero when showZero is set, never the emptyText", () => {
@@ -37,7 +37,7 @@ describe("MoneyCell", () => {
     expect(container.querySelector('[data-slot="money-cell"]')).toHaveClass(
       "block",
       "w-full",
-      "text-right",
+      "text-end",
       "tabular-nums",
     );
     expect(container.querySelector('[data-slot="money-cell"]')).not.toHaveAttribute("aria-hidden");
@@ -51,7 +51,7 @@ describe("MoneyCell", () => {
 
   it("renders the sub-threshold form for amounts that round to zero", () => {
     const { container } = render(<MoneyCell value={0.0000001} decimals={6} />);
-    expect(screen.getByText("< $0.000001")).toBeInTheDocument();
+    expect(screen.getByText("< $0.000001")).toHaveAttribute("dir", "ltr");
     expect(container.querySelector('[data-slot="money-cell"]')).toHaveTextContent("< $0.000001");
   });
 });

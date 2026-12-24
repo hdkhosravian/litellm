@@ -9,8 +9,8 @@ interface MoneyCellProps {
   showZero?: boolean;
 }
 
-const placeholderClassName = "block w-full whitespace-nowrap text-right tabular-nums text-muted-foreground";
-const moneyClassName = "block w-full whitespace-nowrap text-right tabular-nums";
+const placeholderClassName = "block w-full whitespace-nowrap text-end tabular-nums text-muted-foreground";
+const moneyClassName = "block w-full whitespace-nowrap text-end tabular-nums";
 
 export function MoneyCell({ value, decimals = 4, emptyText = "-", showZero = false }: MoneyCellProps) {
   if (value === null || value === undefined || !Number.isFinite(value)) {
@@ -25,7 +25,7 @@ export function MoneyCell({ value, decimals = 4, emptyText = "-", showZero = fal
 
   return (
     <span data-slot="money-cell" className={moneyClassName}>
-      {formattedValue}
+      <bdi dir="ltr">{formattedValue}</bdi>
     </span>
   );
 }

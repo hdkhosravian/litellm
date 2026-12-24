@@ -67,11 +67,11 @@ export function IdCell({
   );
 
   const unlinkedElement = clickable ? (
-    <button type="button" className={classes} data-testid={dataTestId} onClick={() => onClick(value)}>
+    <button dir="ltr" type="button" className={classes} data-testid={dataTestId} onClick={() => onClick(value)}>
       {value}
     </button>
   ) : (
-    <span className={classes} data-testid={dataTestId}>
+    <span dir="ltr" className={classes} data-testid={dataTestId}>
       {value}
     </span>
   );
@@ -120,7 +120,7 @@ const IdLink = React.forwardRef<HTMLAnchorElement, IdLinkProps>(function IdLink(
   const handleClick = useEntityLinkClick(href);
 
   return (
-    <a {...props} ref={ref} href={href} data-testid={dataTestId} onClick={handleClick}>
+    <a {...props} dir="ltr" ref={ref} href={href} data-testid={dataTestId} onClick={handleClick}>
       {children}
     </a>
   );

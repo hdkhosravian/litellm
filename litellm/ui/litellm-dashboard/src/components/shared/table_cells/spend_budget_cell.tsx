@@ -85,8 +85,10 @@ export function SpendBudgetCell({
   return (
     <div className="flex min-w-[130px] flex-col gap-1">
       <div className="whitespace-nowrap text-xs">
-        <span className="font-medium tabular-nums text-foreground">{spendText}</span>{" "}
-        <span className="text-muted-foreground">{budgetLabel}</span>
+        <bdi dir="ltr" className="font-medium tabular-nums text-foreground">
+          {spendText}
+        </bdi>{" "}
+        <bdi className="text-muted-foreground">{budgetLabel}</bdi>
         {ownBudget === null && <InheritedBudgetHint gates={inheritedGates} />}
       </div>
       {hasBudget && (

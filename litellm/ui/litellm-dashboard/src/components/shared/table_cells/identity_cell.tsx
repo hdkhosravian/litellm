@@ -17,10 +17,10 @@ interface IdentityCellProps {
 }
 
 const INTERACTIVE_CELL_CLASSES =
-  "group -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-left transition-colors hover:bg-muted";
+  "group -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-start transition-colors hover:bg-muted";
 
 const HoverChevron = () => (
-  <ChevronRight className="ml-auto size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+  <ChevronRight className="ms-auto size-4 rtl:-scale-x-100 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
 );
 
 export function IdentityCell({ title, subtitle, badge, onClick, href, className, titleClassName }: IdentityCellProps) {
@@ -28,11 +28,13 @@ export function IdentityCell({ title, subtitle, badge, onClick, href, className,
 
   const body = (
     <div className="flex min-w-0 flex-col gap-0.5">
-      <span className={cn("truncate text-sm font-medium text-foreground", titleClassName)}>{title}</span>
+      <span className={cn("truncate text-sm font-medium text-foreground", titleClassName)}>
+        <bdi>{title}</bdi>
+      </span>
       {hasSubtitleRow && (
         <span className="flex min-w-0 items-center gap-2">
           {subtitle != null && subtitle !== "" && (
-            <span className="truncate font-mono text-xs text-muted-foreground">{subtitle}</span>
+            <bdi className="truncate font-mono text-xs text-muted-foreground">{subtitle}</bdi>
           )}
           {badge}
         </span>

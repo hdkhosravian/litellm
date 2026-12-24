@@ -30,6 +30,7 @@ describe("IdCell", () => {
     render(<IdCell value="sk-9876543210fedcba" />);
     const el = screen.getByText("sk-9876543210fedcba");
     expect(el.tagName).toBe("SPAN");
+    expect(el).toHaveAttribute("dir", "ltr");
     expect(el).toHaveClass("bg-info/10");
     expect(el).toHaveClass("font-mono");
     expect(el).toHaveClass("max-w-[15ch]");
