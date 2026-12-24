@@ -32,7 +32,7 @@ export default function DcrBridgeToggle({
         <span className="text-sm font-medium text-foreground flex items-center">
           {t("mcpServers.dcrBridgeToggle.label")}
           <SimpleTooltip content={t("mcpServers.dcrBridgeToggle.tooltip")}>
-            <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+            <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
           </SimpleTooltip>
         </span>
       }

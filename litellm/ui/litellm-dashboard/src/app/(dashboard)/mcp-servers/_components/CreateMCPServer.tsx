@@ -726,7 +726,7 @@ const CreateMCPServerForm: React.FC<CreateMCPServerProps> = ({
                       <span className="text-sm font-medium text-foreground flex items-center">
                         {t("mcpServers.createMcpServer.serverName.label")}
                         <SimpleTooltip content={t("mcpServers.createMcpServer.serverName.tooltip")}>
-                          <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                          <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                         </SimpleTooltip>
                       </span>
                     }
@@ -747,7 +747,7 @@ const CreateMCPServerForm: React.FC<CreateMCPServerProps> = ({
                       <span className="text-sm font-medium text-foreground flex items-center">
                         {t("mcpServers.createMcpServer.alias.label")}
                         <SimpleTooltip content={t("mcpServers.createMcpServer.alias.tooltip")}>
-                          <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                          <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                         </SimpleTooltip>
                       </span>
                     }
@@ -880,7 +880,7 @@ const CreateMCPServerForm: React.FC<CreateMCPServerProps> = ({
                       <span className="text-sm font-medium text-foreground flex items-center">
                         {t("mcpServers.createMcpServer.maxConcurrentRequests.label")}
                         <SimpleTooltip content={t("mcpServers.createMcpServer.maxConcurrentRequests.tooltip")}>
-                          <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                          <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                         </SimpleTooltip>
                       </span>
                     }
@@ -902,7 +902,7 @@ const CreateMCPServerForm: React.FC<CreateMCPServerProps> = ({
                       <span className="text-sm font-medium text-foreground flex items-center">
                         {t("mcpServers.createMcpServer.rpm.label")}
                         <SimpleTooltip content={t("mcpServers.createMcpServer.rpm.tooltip")}>
-                          <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                          <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                         </SimpleTooltip>
                       </span>
                     }
@@ -922,7 +922,7 @@ const CreateMCPServerForm: React.FC<CreateMCPServerProps> = ({
                   {/* Authentication - show for HTTP, SSE, and OpenAPI */}
                   {transportType !== "stdio" && transportType !== "" && (
                     <Collapsible defaultOpen className="mb-4">
-                      <CollapsibleTrigger className="group flex w-full items-center justify-between gap-4 py-2 text-left">
+                      <CollapsibleTrigger className="group flex w-full items-center justify-between gap-4 py-2 text-start">
                         <span className="text-sm font-semibold text-foreground">
                           {t("mcpServers.createMcpServer.auth.sectionTitle")}
                         </span>
@@ -981,7 +981,7 @@ const CreateMCPServerForm: React.FC<CreateMCPServerProps> = ({
                               <span className="text-sm font-medium text-foreground flex items-center">
                                 {t("mcpServers.createMcpServer.auth.valueLabel")}
                                 <SimpleTooltip content={t("mcpServers.createMcpServer.auth.valueTooltip")}>
-                                  <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                                  <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                                 </SimpleTooltip>
                               </span>
                             }

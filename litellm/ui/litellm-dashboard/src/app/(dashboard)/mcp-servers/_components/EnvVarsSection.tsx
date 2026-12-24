@@ -147,7 +147,7 @@ const ScopedValueOrDescription: React.FC<{ index: number }> = ({ index }) => {
             <InputGroupAddon>
               <SimpleTooltip content={t("mcpServers.envVarsSection.hint.tooltip")}>
                 <span className="text-xs text-muted-foreground cursor-help whitespace-nowrap">
-                  <Info className="mr-1 inline size-3 align-text-bottom" />
+                  <Info className="me-1 inline size-3 align-text-bottom" />
                   {t("mcpServers.envVarsSection.hint.label")}
                 </span>
               </SimpleTooltip>

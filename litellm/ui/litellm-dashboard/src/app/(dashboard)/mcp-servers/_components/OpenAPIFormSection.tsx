@@ -72,7 +72,7 @@ const OpenAPIFormSection: React.FC<OpenAPIFormSectionProps> = ({
           <span className="text-sm font-medium text-foreground flex items-center">
             {t("mcpServers.openApiFormSection.specUrl.label")}
             <SimpleTooltip content={t("mcpServers.openApiFormSection.specUrl.tooltip")}>
-              <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+              <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
             </SimpleTooltip>
           </span>
         }

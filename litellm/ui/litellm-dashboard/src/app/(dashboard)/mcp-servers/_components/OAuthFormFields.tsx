@@ -54,7 +54,7 @@ const FieldLabel: React.FC<{ label: string; tooltip: string }> = ({ label, toolt
   <span className="text-sm font-medium text-foreground flex items-center">
     {label}
     <SimpleTooltip content={tooltip}>
-      <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+      <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
     </SimpleTooltip>
   </span>
 );
@@ -117,7 +117,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
               <SelectItem value={OAUTH_FLOW.M2M} disabled={!canManageSecrets}>
                 <div>
                   <span className="font-medium">{t("mcpServers.oauthFormFields.flowType.m2m.label")}</span>
-                  <span className="ml-2 text-xs text-muted-foreground">
+                  <span className="ms-2 text-xs text-muted-foreground">
                     {t("mcpServers.oauthFormFields.flowType.m2m.description")}
                   </span>
                 </div>
@@ -125,7 +125,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
               <SelectItem value={OAUTH_FLOW.INTERACTIVE}>
                 <div>
                   <span className="font-medium">{t("mcpServers.oauthFormFields.flowType.interactive.label")}</span>
-                  <span className="ml-2 text-xs text-muted-foreground">
+                  <span className="ms-2 text-xs text-muted-foreground">
                     {t("mcpServers.oauthFormFields.flowType.interactive.description")}
                   </span>
                 </div>
@@ -237,7 +237,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
                     href={docsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-info hover:text-info/80 ml-2 font-normal"
+                    className="text-xs text-info hover:text-info/80 ms-2 font-normal"
                     onClick={(e) => e.stopPropagation()}
                   >
                     {t("mcpServers.oauthFormFields.interactive.clientId.createOAuthApp")}

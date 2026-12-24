@@ -963,7 +963,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                       <span className="text-sm font-medium text-foreground flex items-center">
                         {t("mcpServers.serverEdit.fields.specUrl")}
                         <SimpleTooltip content={t("mcpServers.serverEdit.fields.specUrlTooltip")}>
-                          <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                          <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                         </SimpleTooltip>
                       </span>
                     }
@@ -986,7 +986,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                     <span className="text-sm font-medium text-foreground flex items-center">
                       {t("mcpServers.serverEdit.fields.maxConcurrentRequests")}
                       <SimpleTooltip content={t("mcpServers.serverEdit.fields.maxConcurrentRequestsTooltip")}>
-                        <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                        <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                       </SimpleTooltip>
                     </span>
                   }
@@ -1008,7 +1008,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                     <span className="text-sm font-medium text-foreground flex items-center">
                       {t("mcpServers.serverEdit.fields.rpm")}
                       <SimpleTooltip content={t("mcpServers.serverEdit.fields.rpmTooltip")}>
-                        <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                        <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                       </SimpleTooltip>
                     </span>
                   }
@@ -1128,7 +1128,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                       <span className="text-sm font-medium text-foreground flex items-center">
                         {t("mcpServers.serverEdit.fields.authValue")}
                         <SimpleTooltip content={t("mcpServers.serverEdit.fields.authValueTooltip")}>
-                          <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                          <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                         </SimpleTooltip>
                       </span>
                     }
@@ -1188,7 +1188,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                         <span className="text-sm font-medium text-foreground flex items-center">
                           {t("mcpServers.serverEdit.aws.region.label")}
                           <SimpleTooltip content={t("mcpServers.serverEdit.aws.region.tooltip")}>
-                            <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                            <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                           </SimpleTooltip>
                         </span>
                       }
@@ -1207,7 +1207,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                         <span className="text-sm font-medium text-foreground flex items-center">
                           {t("mcpServers.serverEdit.aws.serviceName.label")}
                           <SimpleTooltip content={t("mcpServers.serverEdit.aws.serviceName.tooltip")}>
-                            <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                            <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                           </SimpleTooltip>
                         </span>
                       }
@@ -1226,7 +1226,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                         <span className="text-sm font-medium text-foreground flex items-center">
                           {t("mcpServers.serverEdit.aws.accessKeyId.label")}
                           <SimpleTooltip content={t("mcpServers.serverEdit.aws.accessKeyId.tooltip")}>
-                            <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                            <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                           </SimpleTooltip>
                         </span>
                       }
@@ -1245,7 +1245,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                         <span className="text-sm font-medium text-foreground flex items-center">
                           {t("mcpServers.serverEdit.aws.secretAccessKey.label")}
                           <SimpleTooltip content={t("mcpServers.serverEdit.aws.secretAccessKey.tooltip")}>
-                            <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                            <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                           </SimpleTooltip>
                         </span>
                       }
@@ -1264,7 +1264,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                         <span className="text-sm font-medium text-foreground flex items-center">
                           {t("mcpServers.serverEdit.aws.sessionToken.label")}
                           <SimpleTooltip content={t("mcpServers.serverEdit.aws.sessionToken.tooltip")}>
-                            <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                            <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                           </SimpleTooltip>
                         </span>
                       }
@@ -1283,7 +1283,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                         <span className="text-sm font-medium text-foreground flex items-center">
                           {t("mcpServers.serverEdit.aws.roleArn.label")}
                           <SimpleTooltip content={t("mcpServers.serverEdit.aws.roleArn.tooltip")}>
-                            <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                            <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                           </SimpleTooltip>
                         </span>
                       }
@@ -1302,7 +1302,7 @@ const ServerEditForm: React.FC<MCPServerEditProps> = ({
                         <span className="text-sm font-medium text-foreground flex items-center">
                           {t("mcpServers.serverEdit.aws.sessionName.label")}
                           <SimpleTooltip content={t("mcpServers.serverEdit.aws.sessionName.tooltip")}>
-                            <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                            <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                           </SimpleTooltip>
                         </span>
                       }

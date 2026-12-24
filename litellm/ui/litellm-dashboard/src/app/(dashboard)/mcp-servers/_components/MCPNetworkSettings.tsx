@@ -113,7 +113,7 @@ const AllowedClientDialog: React.FC<AllowedClientDialogProps> = ({ draft, onChan
         </div>
         <DialogFooter>
           {draft.key !== null && (
-            <Button type="button" variant="destructive" className="sm:mr-auto" onClick={onRemove}>
+            <Button type="button" variant="destructive" className="sm:me-auto" onClick={onRemove}>
               {t("mcpServers.networkSettings.clientDialog.remove")}
             </Button>
           )}
@@ -390,7 +390,7 @@ const MCPNetworkSettings: React.FC<MCPNetworkSettingsProps> = ({ accessToken }) 
                   type="button"
                   aria-label={t("mcpServers.networkSettings.privateRanges.removeAriaLabel", { range })}
                   onClick={() => setPrivateRanges(privateRanges.filter((r) => r !== range))}
-                  className="ml-1 cursor-pointer"
+                  className="ms-1 cursor-pointer"
                 >
                   <X className="size-3" />
                 </button>
@@ -435,7 +435,7 @@ const MCPNetworkSettings: React.FC<MCPNetworkSettingsProps> = ({ accessToken }) 
               <button
                 key={row.key}
                 type="button"
-                className="flex min-w-0 flex-col items-start gap-1 rounded-lg border border-border bg-background p-3 text-left hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="flex min-w-0 flex-col items-start gap-1 rounded-lg border border-border bg-background p-3 text-start hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 onClick={() => setClientDraft(row)}
               >
                 <span className="w-full truncate text-sm font-medium">{row.alias}</span>

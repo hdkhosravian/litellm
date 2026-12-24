@@ -110,7 +110,7 @@ const MCPServerCostConfig: React.FC<MCPServerCostConfigProps> = ({
                   <TooltipTrigger
                     render={
                       <Info
-                        className="ml-1 inline size-4 text-muted-foreground"
+                        className="ms-1 inline size-4 text-muted-foreground"
                         aria-label={t("mcpServers.serverCostConfig.defaultCost.tooltipLabel")}
                       />
                     }
@@ -138,7 +138,7 @@ const MCPServerCostConfig: React.FC<MCPServerCostConfigProps> = ({
                     <TooltipTrigger
                       render={
                         <Info
-                          className="ml-1 inline size-4 text-muted-foreground"
+                          className="ms-1 inline size-4 text-muted-foreground"
                           aria-label={t("mcpServers.serverCostConfig.toolCosts.tooltipLabel")}
                         />
                       }
@@ -149,7 +149,7 @@ const MCPServerCostConfig: React.FC<MCPServerCostConfigProps> = ({
                 <Collapsible className="rounded-lg border border-border">
                   <CollapsibleTrigger
                     render={
-                      <button type="button" className="flex w-full items-center gap-2 p-3 text-left">
+                      <button type="button" className="flex w-full items-center gap-2 p-3 text-start">
                         <Wrench className="size-4 text-muted-foreground" />
                         <span className="font-medium">{t("mcpServers.serverCostConfig.toolCosts.availableTools")}</span>
                         <Badge variant="secondary">{tools.length}</Badge>
@@ -166,7 +166,7 @@ const MCPServerCostConfig: React.FC<MCPServerCostConfigProps> = ({
                               <p className="mt-1 block text-sm text-muted-foreground">{tool.description}</p>
                             )}
                           </div>
-                          <div className="ml-4">
+                          <div className="ms-4">
                             <CostInput
                               value={value.tool_name_to_cost_per_query?.[tool.name]}
                               placeholder={t("mcpServers.serverCostConfig.toolCosts.useDefaultPlaceholder")}

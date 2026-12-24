@@ -66,7 +66,7 @@ const OpenApiByokFields: React.FC = () => {
               <span className="text-sm font-medium text-foreground">
                 {t("mcpServers.openApiByokFields.accessDescription.label")}
                 <SimpleTooltip content={t("mcpServers.openApiByokFields.accessDescription.tooltip")}>
-                  <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                  <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                 </SimpleTooltip>
               </span>
             }
@@ -86,7 +86,7 @@ const OpenApiByokFields: React.FC = () => {
               <span className="text-sm font-medium text-foreground">
                 {t("mcpServers.openApiByokFields.apiKeyHelpUrl.label")}
                 <SimpleTooltip content={t("mcpServers.openApiByokFields.apiKeyHelpUrl.tooltip")}>
-                  <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                  <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                 </SimpleTooltip>
               </span>
             }

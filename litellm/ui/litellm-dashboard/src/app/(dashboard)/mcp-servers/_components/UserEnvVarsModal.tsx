@@ -93,7 +93,7 @@ const UserEnvVarsForm: React.FC<UserEnvVarsFormProps> = ({ required, isSaving, o
       </FieldGroup>
       <div className="mt-6 flex items-center justify-end gap-2 border-t border-border pt-2">
         {onClear && (
-          <Button type="button" variant="destructive" className="mr-auto" onClick={onClear} disabled={isSaving}>
+          <Button type="button" variant="destructive" className="me-auto" onClick={onClear} disabled={isSaving}>
             {t("mcpServers.userEnvVarsModal.form.clear")}
           </Button>
         )}
@@ -101,7 +101,7 @@ const UserEnvVarsForm: React.FC<UserEnvVarsFormProps> = ({ required, isSaving, o
           {t("mcpServers.userEnvVarsModal.form.cancel")}
         </Button>
         <Button type="submit" disabled={isSaving}>
-          {isSaving && <UiLoadingSpinner className="mr-2 size-4" />}
+          {isSaving && <UiLoadingSpinner className="me-2 size-4" />}
           {t("mcpServers.userEnvVarsModal.form.save")}
         </Button>
       </div>

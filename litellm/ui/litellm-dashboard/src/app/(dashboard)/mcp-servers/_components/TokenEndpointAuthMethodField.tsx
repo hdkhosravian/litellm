@@ -29,7 +29,7 @@ const TokenEndpointAuthMethodField: React.FC<TokenEndpointAuthMethodFieldProps> 
         <span className="text-sm font-medium text-foreground flex items-center">
           {t("mcpServers.tokenEndpointAuthMethodField.label")}
           <SimpleTooltip content={t("mcpServers.tokenEndpointAuthMethodField.tooltip")}>
-            <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+            <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
           </SimpleTooltip>
         </span>
       }

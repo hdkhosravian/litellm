@@ -201,15 +201,15 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
 
   return (
     <Collapsible defaultOpen={defaultOpen} className="bg-muted border border-border rounded-lg">
-      <CollapsibleTrigger className="group flex w-full items-center justify-between gap-4 p-4 text-left">
+      <CollapsibleTrigger className="group flex w-full items-center justify-between gap-4 p-4 text-start">
         <span className="flex items-center">
           <span className="flex items-center space-x-2">
             <span className="w-2 h-2 bg-info rounded-full"></span>
             <span className="text-lg font-semibold text-foreground">{t("mcpServers.permissionManagement.title")}</span>
           </span>
-          <span className="text-sm text-muted-foreground ml-4">{t("mcpServers.permissionManagement.subtitle")}</span>
+          <span className="text-sm text-muted-foreground ms-4">{t("mcpServers.permissionManagement.subtitle")}</span>
         </span>
-        <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-data-panel-open:rotate-90" />
+        <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform rtl:-scale-x-100 group-data-panel-open:rotate-90 group-data-panel-open:rtl:scale-x-100" />
       </CollapsibleTrigger>
       <CollapsibleContent keepMounted className="px-4 pb-4">
         <div className="space-y-6 pt-4">
@@ -218,7 +218,7 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
               <span className="text-sm font-medium text-foreground flex items-center">
                 {t("mcpServers.permissionManagement.allowAllKeys.label")}
                 <SimpleTooltip content={t("mcpServers.permissionManagement.allowAllKeys.tooltip")}>
-                  <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                  <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                 </SimpleTooltip>
               </span>
               <p className="text-sm text-muted-foreground mt-1">
@@ -241,7 +241,7 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
               <span className="text-sm font-medium text-foreground flex items-center">
                 {t("mcpServers.permissionManagement.internalNetworkOnly.label")}
                 <SimpleTooltip content={t("mcpServers.permissionManagement.internalNetworkOnly.tooltip")}>
-                  <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                  <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                 </SimpleTooltip>
               </span>
               <p className="text-sm text-muted-foreground mt-1">
@@ -264,7 +264,7 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
                 <span className="text-sm font-medium text-foreground flex items-center">
                   {t("mcpServers.permissionManagement.delegateAuth.label")}
                   <SimpleTooltip content={t("mcpServers.permissionManagement.delegateAuth.tooltip")}>
-                    <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                    <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                   </SimpleTooltip>
                 </span>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -293,7 +293,7 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
                 <span className="text-sm font-medium text-foreground flex items-center">
                   {t("mcpServers.permissionManagement.oauthPassthrough.label")}
                   <SimpleTooltip content={t("mcpServers.permissionManagement.oauthPassthrough.tooltip")}>
-                    <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                    <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                   </SimpleTooltip>
                 </span>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -331,7 +331,7 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
               <span className="text-sm font-medium text-foreground flex items-center">
                 {t("mcpServers.permissionManagement.accessGroups.label")}
                 <SimpleTooltip content={t("mcpServers.permissionManagement.accessGroups.tooltip")}>
-                  <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                  <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                 </SimpleTooltip>
               </span>
             }
@@ -354,10 +354,10 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
               <span className="text-sm font-medium text-foreground flex items-center">
                 {t("mcpServers.permissionManagement.extraHeaders.label")}
                 <SimpleTooltip content={t("mcpServers.permissionManagement.extraHeaders.tooltip")}>
-                  <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                  <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                 </SimpleTooltip>
                 {mcpServer?.extra_headers && mcpServer.extra_headers.length > 0 && (
-                  <span className="ml-2 text-xs bg-info/15 text-info px-2 py-1 rounded-full">
+                  <span className="ms-2 text-xs bg-info/15 text-info px-2 py-1 rounded-full">
                     {t("mcpServers.permissionManagement.extraHeaders.configuredCount", {
                       count: mcpServer.extra_headers.length,
                     })}
@@ -388,7 +388,7 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
               <span className="text-sm font-medium text-foreground flex items-center">
                 {t("mcpServers.permissionManagement.staticHeaders.label")}
                 <SimpleTooltip content={t("mcpServers.permissionManagement.staticHeaders.tooltip")}>
-                  <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                  <Info className="ms-2 size-4 text-info hover:text-info/80 cursor-help" />
                 </SimpleTooltip>
               </span>
             </FieldLabel>
