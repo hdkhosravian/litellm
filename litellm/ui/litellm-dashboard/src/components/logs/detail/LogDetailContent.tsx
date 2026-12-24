@@ -696,7 +696,7 @@ function RequestResponseSection({
       <Collapsible open={open} onOpenChange={setOpen}>
         <Tabs value={viewMode} onValueChange={(value) => setViewMode(value as "pretty" | "json")}>
           <div className="flex w-full items-center justify-between">
-            <CollapsibleTrigger className="flex flex-1 items-center gap-3 px-4 py-3 text-left">
+            <CollapsibleTrigger className="flex flex-1 items-center gap-3 px-4 py-3 text-start">
               {open ? (
                 <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
               ) : (
@@ -704,7 +704,7 @@ function RequestResponseSection({
               )}
               <h3 className="m-0 text-lg font-medium text-foreground">{t("logs.detail.requestResponse.title")}</h3>
             </CollapsibleTrigger>
-            <TabsList className="mr-4">
+            <TabsList className="me-4">
               <TabsTrigger value="pretty">{t("logs.detail.requestResponse.pretty")}</TabsTrigger>
               <TabsTrigger value="json">JSON</TabsTrigger>
             </TabsList>
@@ -793,7 +793,7 @@ export function GuardrailJumpLink({ guardrailEntries }: { guardrailEntries: any[
   };
 
   return (
-    <div className="mb-3 text-left">
+    <div className="mb-3 text-start">
       <div
         onClick={handleClick}
         className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[16px] border px-3 py-1 text-[13px] font-medium ${
@@ -820,7 +820,7 @@ function MetadataSection({ metadata }: { metadata: Record<string, any> }) {
   return (
     <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden mb-6">
       <Collapsible open={open} onOpenChange={setOpen}>
-        <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-left">
+        <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-start">
           {open ? (
             <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
           ) : (

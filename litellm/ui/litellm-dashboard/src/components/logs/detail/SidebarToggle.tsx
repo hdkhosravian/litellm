@@ -19,7 +19,11 @@ export function SidebarToggle({ isCollapsed, onToggle, className }: SidebarToggl
       className={cn("shrink-0 bg-card! border! border-border! rounded-md!", className)}
       aria-label={isCollapsed ? t("logs.detail.sidebarToggle.expand") : t("logs.detail.sidebarToggle.collapse")}
     >
-      {isCollapsed ? <ChevronLeft className="size-4" /> : <ChevronRight className="size-4" />}
+      {isCollapsed ? (
+        <ChevronLeft className="size-4 rtl:-scale-x-100" />
+      ) : (
+        <ChevronRight className="size-4 rtl:-scale-x-100" />
+      )}
     </Button>
   );
 }

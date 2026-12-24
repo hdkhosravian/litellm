@@ -69,7 +69,7 @@ function TraceEventRow({ row, isSelected, onClick }: TraceEventRowProps) {
   return (
     <button
       type="button"
-      className={`w-full text-left pl-8 pr-2 py-1 transition-colors ${isSelected ? "bg-info/10" : "hover:bg-accent"}`}
+      className={`w-full text-start ps-8 pe-2 py-1 transition-colors ${isSelected ? "bg-info/10" : "hover:bg-accent"}`}
       onClick={onClick}
     >
       <div className="flex items-center gap-1">
@@ -77,7 +77,7 @@ function TraceEventRow({ row, isSelected, onClick }: TraceEventRowProps) {
         <span className="text-xs font-medium text-foreground truncate">
           {getEventDisplayName(row.call_type, row.model)}
         </span>
-        <ClassifyTag origin={row.metadata?.internal_call_origin} className="ml-auto" />
+        <ClassifyTag origin={row.metadata?.internal_call_origin} className="ms-auto" />
       </div>
       <div className="text-[10px] text-muted-foreground mt-0 flex items-center gap-1.5 font-mono">
         <span>
@@ -87,7 +87,7 @@ function TraceEventRow({ row, isSelected, onClick }: TraceEventRowProps) {
         {row.spend ? (
           <>
             <span>·</span>
-            <span>{getSpendString(row.spend)}</span>
+            <bdi dir="ltr">{getSpendString(row.spend)}</bdi>
           </>
         ) : null}
         {row.total_tokens ? (
@@ -102,7 +102,7 @@ function TraceEventRow({ row, isSelected, onClick }: TraceEventRowProps) {
 }
 
 /**
- * Right-side drawer panel for displaying detailed log information.
+ * Inline-end drawer panel for displaying detailed log information.
  * Features:
  * - Request ID prominently displayed with copy functionality
  * - Keyboard navigation (J/K for next/prev, Escape to close)
@@ -307,7 +307,7 @@ export function LogDetailsDrawer({
       <SheetContent
         side="inline-end"
         showCloseButton={false}
-        className="gap-0 overflow-hidden p-0 data-[axis=inline]:w-[60%] data-[axis=inline]:sm:max-w-none"
+        className="gap-0 overflow-hidden p-0 data-[axis=inline]:w-full data-[axis=inline]:lg:w-[60%] data-[axis=inline]:sm:max-w-none"
       >
         <SheetTitle className="sr-only">
           {logEntry?.request_id
@@ -319,19 +319,21 @@ export function LogDetailsDrawer({
             <SidebarToggle
               isCollapsed={false}
               onToggle={() => setIsSidebarCollapsed(true)}
-              className="absolute top-2 left-2 z-raised"
+              className="absolute top-2 start-2 z-raised"
             />
           )}
           {!isSidebarCollapsed && (
-            <div className="border-r border-border bg-muted flex w-56 flex-col">
-              <div className="pl-12 pr-3 py-2 border-b border-border bg-card">
+            <div className="border-e border-border bg-muted flex w-56 flex-col">
+              <div className="ps-12 pe-3 py-2 border-b border-border bg-card">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                       {isSessionMode ? t("logs.detail.drawer.session") : t("logs.detail.drawer.trace")}
                     </div>
                     <div className="font-mono text-[12px] text-foreground leading-tight flex items-center gap-1">
-                      <span className="truncate">{leftPanelDisplayId}</span>
+                      <bdi dir="ltr" className="truncate">
+                        {leftPanelDisplayId}
+                      </bdi>
                       <button
                         type="button"
                         onClick={handleCopyLeftPanelId}
@@ -414,14 +416,14 @@ export function LogDetailsDrawer({
                 {isSessionMode ? (
                   <div className="py-1">
                     {/* Child events — vertical tree line with horizontal connectors */}
-                    <div className="relative pl-2">
-                      <div className="absolute left-4 top-1 bottom-1 border-l border-border" />
+                    <div className="relative ps-2">
+                      <div className="absolute start-4 top-1 bottom-1 border-s border-border" />
                       {logsForList.map((row, idx) => {
                         const isLast = idx === logsForList.length - 1;
                         return (
                           <div key={row.request_id} className="relative">
-                            <div className="absolute left-4 top-3 w-3 border-t border-border" />
-                            {isLast && <div className="absolute left-4 top-3 bottom-0 w-px bg-muted" />}
+                            <div className="absolute start-4 top-3 w-3 border-t border-border" />
+                            {isLast && <div className="absolute start-4 top-3 bottom-0 w-px bg-muted" />}
                             <TraceEventRow
                               row={row}
                               isSelected={row.request_id === currentLog.request_id}
