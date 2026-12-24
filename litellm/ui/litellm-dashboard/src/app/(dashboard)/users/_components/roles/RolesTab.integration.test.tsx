@@ -108,7 +108,7 @@ describe("RolesTab", () => {
 
     stored.mockReturnValue([VIEWER, { ...CUSTOM, permissions: ["mcp.server.read"], unknown_permissions: [] }]);
     await act(() => testQueryClient.refetchQueries());
-    expect(await view.findByText("mcp.server.read")).toBeInTheDocument();
+    expect(await view.findByText("mcp.server.read")).toHaveAttribute("dir", "ltr");
     expect(view.queryByText("mcp.server.connection.update")).not.toBeInTheDocument();
 
     stored.mockReturnValue([VIEWER]);

@@ -20,10 +20,14 @@ export const RoleViewSheet = ({ role, options, onClose }: RoleViewSheetProps) =>
   const trusted = role.permissions.some((name) => described.get(name)?.trusted);
   return (
     <Sheet open onOpenChange={(open) => !open && onClose()}>
-      <SheetContent className="data-[side=right]:sm:max-w-lg">
-        <SheetHeader className="pr-12">
-          <SheetTitle className="break-words">{role.name}</SheetTitle>
-          <SheetDescription className="break-words">{role.description}</SheetDescription>
+      <SheetContent className="data-[axis=inline]:sm:max-w-lg">
+        <SheetHeader className="pe-12">
+          <SheetTitle className="break-words">
+            <bdi>{role.name}</bdi>
+          </SheetTitle>
+          <SheetDescription className="break-words">
+            <bdi>{role.description}</bdi>
+          </SheetDescription>
         </SheetHeader>
         <div className="flex-1 space-y-4 overflow-y-auto px-4 pb-4">
           {trusted && <p className="text-muted-foreground">{t("users.roles.trustedHint")}</p>}
@@ -36,7 +40,7 @@ export const RoleViewSheet = ({ role, options, onClose }: RoleViewSheetProps) =>
                   .map(({ name }) => (
                     <li key={name}>
                       <div>
-                        {described.get(name)?.description ?? t("users.roles.newer")}
+                        <bdi>{described.get(name)?.description ?? t("users.roles.newer")}</bdi>
                         {described.get(name)?.trusted && (
                           <>
                             {" "}
@@ -46,7 +50,9 @@ export const RoleViewSheet = ({ role, options, onClose }: RoleViewSheetProps) =>
                           </>
                         )}
                       </div>
-                      <code className="break-all text-xs text-muted-foreground">{name}</code>
+                      <code dir="ltr" className="break-all text-xs text-muted-foreground">
+                        {name}
+                      </code>
                     </li>
                   ))}
               </ul>

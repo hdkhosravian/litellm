@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { useZodForm } from "@/lib/forms/useZodForm";
 import type { CustomRole, PermissionOption } from "@/lib/http/rolesPaths";
 import { toast } from "@/lib/toast";
@@ -112,10 +113,10 @@ export const RoleEditor = ({ role, options, onClose }: RoleEditorProps) => {
           )}
           <FieldGroup>
             <FormField control={form.control} name="name" label={t("users.roles.editor.name")}>
-              {(control) => <Input {...control} maxLength={MAX_NAME_LENGTH} />}
+              {(control) => <Input {...control} dir={USER_TEXT_DIRECTION} maxLength={MAX_NAME_LENGTH} />}
             </FormField>
             <FormField control={form.control} name="description" label={t("users.roles.editor.description")}>
-              {(control) => <Input {...control} maxLength={MAX_DESCRIPTION_LENGTH} />}
+              {(control) => <Input {...control} dir={USER_TEXT_DIRECTION} maxLength={MAX_DESCRIPTION_LENGTH} />}
             </FormField>
             <FormField control={form.control} name="permissions" label={t("users.roles.editor.permissions")}>
               {({ id, ref, value, onChange, "aria-invalid": invalid, "aria-describedby": describedBy }) => (

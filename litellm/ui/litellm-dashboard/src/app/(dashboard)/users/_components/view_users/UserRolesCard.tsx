@@ -33,7 +33,7 @@ const AssignedRoleTable = ({ roles, disabled, onRemove }: AssignedRoleTableProps
         <TableHeader>
           <TableRow>
             <TableHead>{t("users.userInfo.roles.name")}</TableHead>
-            <TableHead className="text-right">{t("users.userInfo.overview.actions")}</TableHead>
+            <TableHead className="text-end">{t("users.userInfo.overview.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -41,11 +41,11 @@ const AssignedRoleTable = ({ roles, disabled, onRemove }: AssignedRoleTableProps
             <TableRow key={role_id}>
               <TableCell className="whitespace-normal">
                 <span className="flex flex-wrap items-center gap-2 wrap-anywhere">
-                  {name ?? role_id}
+                  <bdi>{name ?? role_id}</bdi>
                   {!known && <Badge variant="outline">{t("users.userInfo.roles.unknown")}</Badge>}
                 </span>
               </TableCell>
-              <TableCell className="text-right">
+              <TableCell className="text-end">
                 <Button
                   variant="ghost"
                   size="icon-sm"
@@ -101,8 +101,8 @@ export const UserRolesCard = ({ userId }: { userId: string }) => {
             {choices.map(({ role_id, name, description }) => (
               <DropdownMenuItem key={role_id} onClick={() => assign.mutate({ userId, roleId: role_id })}>
                 <span className="flex min-w-0 flex-col whitespace-normal break-words">
-                  {name}
-                  <span className="text-xs text-muted-foreground">{description}</span>
+                  <bdi>{name}</bdi>
+                  <bdi className="text-xs text-muted-foreground">{description}</bdi>
                 </span>
               </DropdownMenuItem>
             ))}

@@ -37,7 +37,7 @@ export const getRoleTableColumns = ({ onView, onEdit, onDelete, t }: RoleTableCo
     cell: ({ row }) => (
       <IdentityCell
         title={row.original.name}
-        badge={<span className="truncate text-xs text-muted-foreground">{row.original.description}</span>}
+        badge={<bdi className="truncate text-xs text-muted-foreground">{row.original.description}</bdi>}
         className="max-w-96"
         onClick={() => onView(row.original)}
       />
@@ -74,7 +74,7 @@ export const getRoleTableColumns = ({ onView, onEdit, onDelete, t }: RoleTableCo
   },
   {
     id: "actions",
-    meta: { className: "text-right", headerClassName: "text-right" },
+    meta: { className: "text-end", headerClassName: "text-end" },
     header: () => <span className="sr-only">{t("users.roles.columns.actions")}</span>,
     size: 64,
     enableSorting: false,

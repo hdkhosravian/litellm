@@ -58,7 +58,7 @@ export const PermissionPicker = ({ id, options, value, onChange, ...group }: Per
               <div className="min-w-0">
                 <div>
                   <label htmlFor={`${id}-${name}`} className="cursor-pointer text-sm">
-                    {description}
+                    <bdi>{description}</bdi>
                   </label>
                   {trusted && (
                     <>
@@ -69,7 +69,7 @@ export const PermissionPicker = ({ id, options, value, onChange, ...group }: Per
                     </>
                   )}
                 </div>
-                <code id={`${id}-${name}-about`} className="break-all text-xs text-muted-foreground">
+                <code dir="ltr" id={`${id}-${name}-about`} className="break-all text-xs text-muted-foreground">
                   {name}
                 </code>
               </div>
