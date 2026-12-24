@@ -56,7 +56,7 @@ describe("en.json", () => {
 });
 
 const markers = (text: string) =>
-  (text.match(/\{\{[^}]+\}\}|<\/?[\w-]+[^>]*>|\$t\([^)]+\)|https?:\/\/[^\s<>"\]}()،؛؟]+|`[^`]+`/g) ?? []).sort();
+  (text.match(/\{\{[^}]+\}\}|<\/?[\w-]+[^>]*>|\$t\([^)]+\)|https?:\/\/[^\s<>"\]}()،؛؟]+|`[^`]+`|\{\w+\}|\b[a-zA-Z0-9]+(?:_[a-zA-Z0-9]+)+\b/g) ?? []).sort();
 
 const compatible = (source: string, value: unknown) =>
   typeof value === "string" &&
@@ -71,6 +71,9 @@ describe("fa.json", () => {
   });
 
   it.each([
+    ["{user_id}", "user_id"],
+    ["pre_call", "post_call"],
+    ["cache_control and cache_control", "cache_control"],
     ["Label", "\u200c"],
     ["{{n}} {{n}}", "{{n}}"],
     ["{{n, usd}}", "{{n, number}}"],
