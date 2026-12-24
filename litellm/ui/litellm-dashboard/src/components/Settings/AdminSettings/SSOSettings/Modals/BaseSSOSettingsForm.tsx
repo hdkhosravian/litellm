@@ -407,7 +407,7 @@ export const SSOProviderSelectField = () => {
                           ? ssoProviderDisplayNames[optionValue](t)
                           : optionValue
                       }
-                      className="h-6 w-6 mr-3 object-contain"
+                      className="h-6 w-6 me-3 object-contain"
                     />
                   )}
                   <span>{providerOptionLabel(optionValue, t)}</span>

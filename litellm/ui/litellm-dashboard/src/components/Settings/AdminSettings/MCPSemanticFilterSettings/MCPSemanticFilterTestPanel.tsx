@@ -128,7 +128,7 @@ export default function MCPSemanticFilterTestPanel({
                     <p className="mb-2 block font-medium">
                       {t("mcpServers.semanticFilterTestPanel.results.selectedToolsLabel")}
                     </p>
-                    <ul className="m-0 list-disc pl-5">
+                    <ul className="m-0 list-disc ps-5">
                       {testResult.tools.map((tool, index) => (
                         <li key={index} className="mb-1">
                           <span>{tool}</span>
@@ -158,7 +158,7 @@ export default function MCPSemanticFilterTestPanel({
                 {t("mcpServers.semanticFilterTestPanel.api.description")}
               </p>
               <p className="mb-2 block font-medium">{t("mcpServers.semanticFilterTestPanel.api.headersTitle")}</p>
-              <ul className="mt-0 mr-0 mb-3 ml-0 list-disc pl-5">
+              <ul className="mt-0 me-0 mb-3 ms-0 list-disc ps-5">
                 <li>
                   <span>
                     {t("mcpServers.semanticFilterTestPanel.api.filterHeader", { header: "x-litellm-semantic-filter" })}

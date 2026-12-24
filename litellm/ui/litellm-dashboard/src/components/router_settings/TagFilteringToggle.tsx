@@ -50,7 +50,7 @@ const TagFilteringToggle: React.FC<TagFilteringToggleProps> = ({
           onCheckedChange={onToggle}
           disabled={ownedByConfig}
           title={ownedByConfig ? t(CONFIG_OWNED_HINT) : undefined}
-          className="ml-4"
+          className="ms-4"
         />
       </div>
     </div>

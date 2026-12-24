@@ -103,7 +103,7 @@ export function FallbackGroupConfig({
       >
         <label className="block text-sm font-semibold text-foreground mb-2">
           {t("routerSettings.fallbackGroupConfig.fallbackChain")} <span className="text-destructive">*</span>
-          <span className="text-xs text-muted-foreground font-normal ml-2">
+          <span className="text-xs text-muted-foreground font-normal ms-2">
             {t("routerSettings.fallbackGroupConfig.maxAtATime", { max: maxFallbacks })}
           </span>
         </label>
@@ -124,7 +124,7 @@ export function FallbackGroupConfig({
               disabled={!group.primaryModel}
               className="w-full"
             />
-            <p className="text-xs text-muted-foreground mt-1 ml-1">
+            <p className="text-xs text-muted-foreground mt-1 ms-1">
               {canAddMoreFallbacks
                 ? t("routerSettings.fallbackGroupConfig.searchHint", {
                     used: group.fallbackModels.length,

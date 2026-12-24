@@ -100,7 +100,7 @@ export default function PageVisibilitySettings({
                 <legend className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                   {term(groupName)}
                 </legend>
-                <div className="ml-4 space-y-2">
+                <div className="ms-4 space-y-2">
                   {pages.map((page) => {
                     const checkboxId = pageVisibilityCheckboxId(page.page);
                     return (

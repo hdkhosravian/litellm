@@ -68,14 +68,14 @@ function renderFallbacksChain(
   return (
     <span className="grid grid-cols-[auto_1fr] items-start gap-x-2 w-full min-w-0">
       <span className="inline-flex items-center justify-center w-8 h-8 shrink-0 self-start text-info" aria-hidden>
-        <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+        <ArrowRight className="rtl:-scale-x-100 w-5 h-5 stroke-[2.5]" />
       </span>
       <span className="flex flex-wrap items-start gap-1 min-w-0">
         {list.map((target, i) => (
           <React.Fragment key={`${fallbackTargetModel(target)}-${i}`}>
             {i > 0 && (
               <span className={`${iconWrapperClass} text-muted-foreground`}>
-                <ArrowRight className="h-3 w-3 shrink-0" />
+                <ArrowRight className="rtl:-scale-x-100 h-3 w-3 shrink-0" />
               </span>
             )}
             <ChainCard target={target} />

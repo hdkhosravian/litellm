@@ -66,7 +66,7 @@ const AddSSOSettingsModal: React.FC<AddSSOSettingsModalProps> = ({ isVisible, on
               disabled={isPending}
               onClick={submitMountedSSOValues(form, "sso-settings", handleFormSubmit)}
             >
-              {isPending && <UiLoadingSpinner className="size-4 mr-1" />}
+              {isPending && <UiLoadingSpinner className="size-4 me-1" />}
               {isPending
                 ? t("adminPanel.ssoSettings.addModal.submitting")
                 : t("adminPanel.ssoSettings.addModal.submit")}

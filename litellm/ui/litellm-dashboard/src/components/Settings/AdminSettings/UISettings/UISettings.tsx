@@ -46,7 +46,7 @@ function SettingRow({
   onCheckedChange,
 }: SettingRowProps) {
   return (
-    <div className={indented ? "ml-8 flex items-start gap-3" : "flex items-start gap-3"}>
+    <div className={indented ? "ms-8 flex items-start gap-3" : "flex items-start gap-3"}>
       <Switch checked={checked} disabled={disabled} onCheckedChange={onCheckedChange} aria-label={ariaLabel} />
       <div className="space-y-1">
         <p className={muted ? "text-sm font-medium text-muted-foreground" : "text-sm font-medium text-foreground"}>
@@ -627,7 +627,7 @@ export default function UISettings() {
                 }
               />
               {moyaiConfigOwned && (
-                <p className="ml-11 text-sm text-muted-foreground">
+                <p className="ms-11 text-sm text-muted-foreground">
                   {t("adminPanel.uiSettings.settings.enableMoyai.managedByConfig")}
                 </p>
               )}
@@ -745,12 +745,12 @@ export default function UISettings() {
               }
             />
             {uiThemeImageUploadsConfigOwned && (
-              <p className="ml-8 text-sm text-muted-foreground">
+              <p className="ms-8 text-sm text-muted-foreground">
                 {t("adminPanel.uiSettings.settings.uiThemeImageUploads.managedByConfig")}
               </p>
             )}
             {Boolean(values.enable_ui_theme_image_uploads) && data?.ui_theme_image_uploads_available === false && (
-              <p className="ml-8 text-sm text-muted-foreground">
+              <p className="ms-8 text-sm text-muted-foreground">
                 {t("adminPanel.uiSettings.settings.uiThemeImageUploads.unavailable")}
               </p>
             )}

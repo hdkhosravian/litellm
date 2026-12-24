@@ -174,7 +174,7 @@ const EditCyberArkModal: React.FC<EditCyberArkModalProps> = ({ isVisible, onCanc
               {t("adminPanel.cyberArk.editModal.cancel")}
             </Button>
             <Button type="button" disabled={isPending} onClick={() => void form.handleSubmit(handleSubmit)()}>
-              {isPending && <UiLoadingSpinner className="size-4 mr-1" />}
+              {isPending && <UiLoadingSpinner className="size-4 me-1" />}
               {isPending ? t("adminPanel.cyberArk.editModal.saving") : t("adminPanel.cyberArk.editModal.save")}
             </Button>
           </div>

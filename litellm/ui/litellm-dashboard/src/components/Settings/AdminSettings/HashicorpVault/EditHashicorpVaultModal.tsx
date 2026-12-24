@@ -181,7 +181,7 @@ const EditHashicorpVaultModal: React.FC<EditHashicorpVaultModalProps> = ({ isVis
               {t("adminPanel.hashicorpVault.editModal.cancel")}
             </Button>
             <Button type="button" disabled={isPending} onClick={() => void form.handleSubmit(handleSubmit)()}>
-              {isPending && <UiLoadingSpinner className="size-4 mr-1" />}
+              {isPending && <UiLoadingSpinner className="size-4 me-1" />}
               {isPending
                 ? t("adminPanel.hashicorpVault.editModal.saving")
                 : t("adminPanel.hashicorpVault.editModal.save")}

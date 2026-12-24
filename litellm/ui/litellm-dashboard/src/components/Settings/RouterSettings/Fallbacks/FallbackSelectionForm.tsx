@@ -103,7 +103,7 @@ export function FallbackSelectionForm({
             <div key={group.id} className="relative flex items-center">
               <TabsTrigger
                 value={group.id}
-                className={`flex-none rounded-none py-2 pl-4 ${groups.length > 1 ? "pr-9" : "pr-4"}`}
+                className={`flex-none rounded-none py-2 ps-4 ${groups.length > 1 ? "pe-9" : "pe-4"}`}
               >
                 {groupLabel(group, index)}
               </TabsTrigger>
@@ -111,7 +111,7 @@ export function FallbackSelectionForm({
                 <Button
                   variant="ghost"
                   size="icon-xs"
-                  className="absolute right-1"
+                  className="absolute end-1"
                   aria-label={t("routerSettings.fallbackSelectionForm.removeGroup", {
                     group: groupLabel(group, index),
                   })}

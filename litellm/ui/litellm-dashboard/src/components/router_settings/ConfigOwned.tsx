@@ -20,7 +20,7 @@ export function ConfigOwnedBadge(): React.ReactElement {
   return (
     <Tooltip>
       <TooltipTrigger
-        render={<Badge variant="outline" data-testid="config-owned-badge" className="ml-2 align-middle" />}
+        render={<Badge variant="outline" data-testid="config-owned-badge" className="ms-2 align-middle" />}
       >
         <Lock aria-hidden />
         config.yaml
