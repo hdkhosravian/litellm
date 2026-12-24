@@ -289,7 +289,7 @@ const AdvancedDatePicker: React.FC<AdvancedDatePickerProps> = ({
           data-slot="advanced-date-picker-trigger"
           aria-expanded={isOpen}
           className={cn(
-            "px-3 py-2 text-sm text-left border border-border rounded-md bg-card cursor-pointer hover:border-ring focus:border-info focus:ring-1 focus:ring-ring",
+            "px-3 py-2 text-sm text-start border border-border rounded-md bg-card cursor-pointer hover:border-ring focus:border-info focus:ring-1 focus:ring-ring",
             compact ? "w-full min-w-0" : "w-[300px]",
           )}
           onClick={() => setIsOpen(!isOpen)}
@@ -320,12 +320,12 @@ const AdvancedDatePicker: React.FC<AdvancedDatePickerProps> = ({
             className={cn(
               "absolute top-full z-floating mt-1 bg-card border border-border rounded-lg shadow-xl",
               compact ? "min-w-0 w-full" : "min-w-[600px]",
-              align === "left" ? "left-0" : "right-0",
+              align === "left" ? "start-0" : "end-0",
             )}
           >
             <div className={cn("flex", compact && "flex-col")}>
-              {/* Left side - Relative time options */}
-              <div className={cn("border-border", compact ? "w-full border-b" : "w-1/2 border-r")}>
+              {/* Relative time options */}
+              <div className={cn("border-border", compact ? "w-full border-b" : "w-1/2 border-e")}>
                 <div className="p-3 border-b border-border">
                   <span className="text-sm font-semibold text-foreground">
                     {t("shared.advancedDatePicker.relativeTime")}
@@ -341,7 +341,7 @@ const AdvancedDatePicker: React.FC<AdvancedDatePickerProps> = ({
                         data-slot="advanced-date-picker-preset"
                         aria-pressed={isSelected}
                         className={cn(
-                          "flex w-full items-center justify-between text-left cursor-pointer border-b border-border transition-colors",
+                          "flex w-full items-center justify-between text-start cursor-pointer border-b border-border transition-colors",
                           compact ? "min-w-0 gap-2 px-3 py-2.5" : "px-5 py-4",
                           isSelected ? "bg-info/10 hover:bg-info/15 border-info/20" : "hover:bg-accent",
                         )}
@@ -363,7 +363,7 @@ const AdvancedDatePicker: React.FC<AdvancedDatePickerProps> = ({
                 </div>
               </div>
 
-              {/* Right side - Custom date selection */}
+              {/* Custom date selection */}
               <div className={cn("relative", compact ? "w-full min-w-0" : "w-1/2")}>
                 <div className="p-3.5 border-b border-border">
                   <div className="flex items-center gap-2">
@@ -458,7 +458,7 @@ const AdvancedDatePicker: React.FC<AdvancedDatePickerProps> = ({
                   )}
                 </div>
 
-                <div className={compact ? "flex justify-end px-3 pb-3" : "absolute bottom-4 right-4"}>
+                <div className={compact ? "flex justify-end px-3 pb-3" : "absolute bottom-4 end-4"}>
                   <div className="flex gap-2">
                     <Button variant="secondary" onClick={handleCancel}>
                       {t("shared.advancedDatePicker.cancel")}

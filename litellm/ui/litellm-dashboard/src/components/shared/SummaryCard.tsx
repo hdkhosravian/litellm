@@ -52,7 +52,7 @@ const SummaryCard = ({ label, value, hint, info, secondary }: SummaryCardProps) 
             {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
           </div>
           {secondary && (
-            <div className="self-stretch border-l pl-4">
+            <div className="self-stretch border-s ps-4">
               <div className="flex h-full flex-col justify-end">
                 <p className="text-lg font-medium text-muted-foreground">{secondary.value}</p>
                 <p className="mt-1 text-xs text-muted-foreground">{secondary.label}</p>

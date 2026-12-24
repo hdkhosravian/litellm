@@ -75,7 +75,7 @@ export function SemanticCacheControls({
       <label>
         {t("shared.semanticCaching.mode")}
         <select
-          className="ml-2 rounded border px-2 py-1"
+          className="ms-2 rounded border px-2 py-1"
           value={params.enabled === undefined ? "" : String(params.enabled)}
           onChange={(event) => {
             const choice = event.currentTarget.value;
@@ -91,7 +91,7 @@ export function SemanticCacheControls({
         <label>
           {t("shared.semanticCaching.threshold")}
           <input
-            className="ml-2 rounded border px-2 py-1"
+            className="ms-2 rounded border px-2 py-1"
             type="number"
             min={0}
             max={1}
@@ -109,7 +109,7 @@ export function SemanticCacheControls({
       <label>
         {t("shared.semanticCaching.ttl")}
         <input
-          className="ml-2 rounded border px-2 py-1"
+          className="ms-2 rounded border px-2 py-1"
           type="number"
           min={1}
           step={1}

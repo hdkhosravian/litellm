@@ -73,7 +73,7 @@ export function BudgetPeriodTooltip(props: BudgetPeriodTooltipProps) {
         </div>
       }
     >
-      <CircleHelp aria-label="budget-period-details" className="ml-1 size-4 text-muted-foreground" />
+      <CircleHelp aria-label="budget-period-details" className="ms-1 size-4 text-muted-foreground" />
     </SimpleTooltip>
   );
 }

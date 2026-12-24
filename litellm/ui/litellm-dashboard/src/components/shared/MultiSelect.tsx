@@ -117,7 +117,7 @@ export function MultiSelect({
     >
       <ComboboxChips
         render={<div ref={anchor} />}
-        className={`relative min-h-8 min-w-0 py-1 text-sm has-data-[slot=combobox-clear]:pr-8 ${className ?? ""}`}
+        className={`relative min-h-8 min-w-0 py-1 text-sm has-data-[slot=combobox-clear]:pe-8 ${className ?? ""}`}
       >
         <ComboboxValue>
           {(selected: MultiSelectOption[]) => (
@@ -140,7 +140,7 @@ export function MultiSelect({
                 aria-label={placeholder || undefined}
               />
               {canClear(selected) && (
-                <ComboboxClear className="absolute top-1 right-1" aria-label={t("shared.multiSelect.clearAll")} />
+                <ComboboxClear className="absolute top-1 end-1" aria-label={t("shared.multiSelect.clearAll")} />
               )}
             </>
           )}

@@ -52,7 +52,7 @@ export function DurationInput({ label, value, onChange, base, max, className, ..
           <select
             aria-label={t("shared.durationInput.unitLabel", { label })}
             value={scale}
-            className="h-9 w-full appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm"
+            className="h-9 w-full appearance-none rounded-md border border-input bg-background ps-3 pe-9 text-sm"
             onChange={(event) => changeUnit(Number(event.target.value))}
           >
             {units.map((unit) => (
@@ -63,7 +63,7 @@ export function DurationInput({ label, value, onChange, base, max, className, ..
           </select>
           <ChevronDown
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
           />
         </div>
       </div>
