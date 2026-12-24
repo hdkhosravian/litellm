@@ -293,7 +293,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ proxySettings }) => {
                   <TableHeader>
                     <TableRow>
                       <TableHead>{t("adminPanel.page.allowedIps.columns.ipAddress")}</TableHead>
-                      <TableHead className="text-right">{t("adminPanel.page.allowedIps.columns.action")}</TableHead>
+                      <TableHead className="text-end">{t("adminPanel.page.allowedIps.columns.action")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -302,7 +302,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ proxySettings }) => {
                         <TableCell>
                           {ip === all_ip_address_allowed ? t("adminPanel.page.allowedIps.allAllowed") : ip}
                         </TableCell>
-                        <TableCell className="text-right">
+                        <TableCell className="text-end">
                           {ip !== all_ip_address_allowed && (
                             <Button onClick={() => handleDeleteIP(ip)} variant="destructive" size="sm">
                               {t("adminPanel.page.allowedIps.delete")}

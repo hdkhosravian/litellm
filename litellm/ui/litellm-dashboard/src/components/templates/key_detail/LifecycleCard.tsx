@@ -139,15 +139,15 @@ export function LifecycleCard({ source, createdBy, nowMs }: LifecycleCardProps) 
 function TimelineStep({ item }: { item: TimelineItem }) {
   const dimmed = item.state === "off" || item.state === "moot";
   return (
-    <li className="group relative min-w-0 pt-[18px] pr-4" data-state={item.state}>
+    <li className="group relative min-w-0 pt-[18px] pe-4" data-state={item.state}>
       <span
         aria-hidden
         className={cn(
-          "absolute top-1 right-0 left-[9px] hidden border-t border-border group-last:hidden sm:block",
+          "absolute top-1 end-0 start-[9px] hidden border-t border-border group-last:hidden sm:block",
           DASHED_STATES.has(item.state) && "border-dashed",
         )}
       />
-      <span aria-hidden className={cn("absolute top-0 left-0 size-[9px] rounded-full", DOT_CLASS[item.state])} />
+      <span aria-hidden className={cn("absolute top-0 start-0 size-[9px] rounded-full", DOT_CLASS[item.state])} />
       <FactLabel>{item.label}</FactLabel>
       <div
         className={cn("mt-0.5 truncate font-medium tabular-nums", dimmed && "text-muted-foreground")}

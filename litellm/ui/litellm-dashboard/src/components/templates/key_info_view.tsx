@@ -234,7 +234,7 @@ export default function KeyInfoView({
             onClick={onClose}
             className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
           >
-            <ArrowLeft className="size-3.5" />
+            <ArrowLeft className="rtl:-scale-x-100 size-3.5" />
             {backButtonText}
           </button>
           <Empty className="mt-6">
@@ -1084,7 +1084,7 @@ export default function KeyInfoView({
                       <div className="flex flex-wrap gap-2 mt-1">
                         {Array.isArray(currentKeyData.metadata?.tags) && currentKeyData.metadata.tags.length > 0
                           ? currentKeyData.metadata.tags.map((tag, index) => (
-                              <span key={index} className="px-2 mr-2 py-1 bg-info/15 rounded-sm text-xs">
+                              <span key={index} className="px-2 me-2 py-1 bg-info/15 rounded-sm text-xs">
                                 {tag}
                               </span>
                             ))
@@ -1097,7 +1097,7 @@ export default function KeyInfoView({
                       <p className="text-sm">
                         {Array.isArray(currentKeyData.metadata?.prompts) && currentKeyData.metadata.prompts.length > 0
                           ? currentKeyData.metadata.prompts.map((prompt, index) => (
-                              <span key={index} className="px-2 mr-2 py-1 bg-info/15 rounded-sm text-xs">
+                              <span key={index} className="px-2 me-2 py-1 bg-info/15 rounded-sm text-xs">
                                 {prompt}
                               </span>
                             ))
@@ -1143,7 +1143,7 @@ export default function KeyInfoView({
                         {Array.isArray(currentKeyData.metadata?.allowed_passthrough_routes) &&
                         currentKeyData.metadata.allowed_passthrough_routes.length > 0
                           ? currentKeyData.metadata.allowed_passthrough_routes.map((route, index) => (
-                              <span key={index} className="px-2 mr-2 py-1 bg-info/15 rounded-sm text-xs">
+                              <span key={index} className="px-2 me-2 py-1 bg-info/15 rounded-sm text-xs">
                                 {route}
                               </span>
                             ))

@@ -44,10 +44,10 @@ export function RateLimitsCard({ limits, accessGroupNames }: RateLimitsCardProps
             key={tile.key}
             className={cn(
               "flex min-w-0 flex-col gap-1.5 px-4",
-              index % 2 === 0 ? "pl-0 md:pl-4" : "border-l border-border",
+              index % 2 === 0 ? "ps-0 md:ps-4" : "border-s border-border",
               index >= 2 && "border-t border-border pt-3 md:border-t-0 md:pt-0",
-              index === 2 && "md:border-l",
-              index === 0 && "md:pl-0",
+              index === 2 && "md:border-s",
+              index === 0 && "md:ps-0",
             )}
           >
             <FactLabel>{tile.label}</FactLabel>

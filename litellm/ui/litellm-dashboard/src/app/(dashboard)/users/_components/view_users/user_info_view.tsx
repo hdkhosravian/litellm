@@ -387,7 +387,7 @@ export default function UserInfoView({
     return (
       <div>
         <Button variant="ghost" onClick={onClose} className="mb-4">
-          <ArrowLeft />
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t("users.userInfo.backToUsers")}
         </Button>
         <p className="text-sm">{t("users.userInfo.loading")}</p>
@@ -399,7 +399,7 @@ export default function UserInfoView({
     return (
       <div>
         <Button variant="ghost" onClick={onClose} className="mb-4">
-          <ArrowLeft />
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t("users.userInfo.backToUsers")}
         </Button>
         <p className="text-sm">{t("users.userInfo.notFound")}</p>
@@ -445,7 +445,7 @@ export default function UserInfoView({
   };
 
   const roleId = userData.user_role;
-  const copyUserIdButtonClass = `left-2 z-raised transition-all duration-200 ${
+  const copyUserIdButtonClass = `ms-2 z-raised transition-all duration-200 ${
     copiedStates["user-id"]
       ? "text-success bg-success/10 border-success/20"
       : "text-muted-foreground hover:text-foreground hover:bg-accent"
@@ -456,12 +456,12 @@ export default function UserInfoView({
       <div className="flex justify-between items-center mb-6">
         <div>
           <Button variant="ghost" onClick={onClose} className="mb-4">
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("users.userInfo.backToUsers")}
           </Button>
-          <h2 className="text-xl font-semibold">{userData.user_email || t("users.userInfo.fallbackTitle")}</h2>
+          <h2 className="text-xl font-semibold"><bdi>{userData.user_email || t("users.userInfo.fallbackTitle")}</bdi></h2>
           <div className="flex items-center cursor-pointer">
-            <span className="text-sm text-muted-foreground font-mono">{userData.user_id}</span>
+            <span dir="ltr" className="text-sm text-muted-foreground font-mono">{userData.user_id}</span>
             <Button
               variant="ghost"
               size="icon-xs"
@@ -572,7 +572,7 @@ export default function UserInfoView({
                         <TableRow>
                           <TableHead>{t("users.userInfo.overview.teamName")}</TableHead>
                           {isProxyAdmin && (
-                            <TableHead className="text-right">{t("users.userInfo.overview.actions")}</TableHead>
+                            <TableHead className="text-end">{t("users.userInfo.overview.actions")}</TableHead>
                           )}
                         </TableRow>
                       </TableHeader>
@@ -585,7 +585,7 @@ export default function UserInfoView({
                               </BadgeLink>
                             </TableCell>
                             {isProxyAdmin && (
-                              <TableCell className="text-right">
+                              <TableCell className="text-end">
                                 <Button
                                   variant="ghost"
                                   size="icon-sm"
@@ -856,7 +856,7 @@ export default function UserInfoView({
               <MemberRoleSelect value={roleField.value} onChange={roleField.onChange} />
             </FieldGroup>
 
-            <div className="text-right mt-4">
+            <div className="text-end mt-4">
               <Button type="submit" disabled={isAddingTeam || !selectedTeamId} aria-busy={isAddingTeam}>
                 {isAddingTeam ? t("users.userInfo.addTeamDialog.submitting") : t("users.userInfo.addTeamDialog.submit")}
               </Button>

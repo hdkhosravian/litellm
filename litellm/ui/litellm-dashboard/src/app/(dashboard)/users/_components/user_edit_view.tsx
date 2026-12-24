@@ -335,7 +335,7 @@ export function UserEditView({
                   {roleOptions.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
                       <span>{option.label}</span>
-                      <span className="ml-2 text-xs text-muted-foreground">{option.description}</span>
+                      <span className="ms-2 text-xs text-muted-foreground">{option.description}</span>
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -368,7 +368,7 @@ export function UserEditView({
             label={
               <>
                 {t("users.editView.fields.maxBudget")}
-                <label className="ml-3 inline-flex items-center gap-2 font-normal">
+                <label className="ms-3 inline-flex items-center gap-2 font-normal">
                   <Checkbox checked={unlimitedBudget} onCheckedChange={handleUnlimitedBudgetChange} />
                   {t("users.editView.fields.unlimitedBudget")}
                 </label>

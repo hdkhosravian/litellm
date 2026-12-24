@@ -355,7 +355,7 @@ export const CreateUserButton: React.FC<CreateuserProps> = ({
             {roleOptions.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 <span>{option.label}</span>
-                <span className="ml-2 text-xs text-muted-foreground">{option.description}</span>
+                <span className="ms-2 text-xs text-muted-foreground">{option.description}</span>
               </SelectItem>
             ))}
           </SelectContent>
@@ -378,7 +378,7 @@ export const CreateUserButton: React.FC<CreateuserProps> = ({
             {metadataField}
             {sendInviteEmailField}
           </FieldGroup>
-          <div className="mt-4 text-right">
+          <div className="mt-4 text-end">
             <Button type="submit">{t("users.createUser.createButton")}</Button>
           </div>
         </form>
@@ -469,9 +469,9 @@ export const CreateUserButton: React.FC<CreateuserProps> = ({
                 {sendInviteEmailField}
 
                 <Collapsible open={isPersonalKeyOpen} onOpenChange={setIsPersonalKeyOpen}>
-                  <CollapsibleTrigger className="flex w-full items-center gap-2 rounded-md border border-border px-3 py-2 text-left text-sm font-semibold text-foreground">
+                  <CollapsibleTrigger className="flex w-full items-center gap-2 rounded-md border border-border px-3 py-2 text-start text-sm font-semibold text-foreground">
                     <ChevronRight
-                      className={`size-4 transition-transform ${isPersonalKeyOpen ? "rotate-90" : ""}`}
+                      className={`size-4 transition-transform ${isPersonalKeyOpen ? "rotate-90" : "rtl:-scale-x-100"}`}
                       aria-hidden
                     />
                     {t("users.createUser.fields.personalKeyCreation")}

@@ -93,9 +93,9 @@ const SCIMConfig: React.FC<SCIMConfigProps> = ({ accessToken, userID, proxySetti
             {/* Step 1: SCIM URL */}
             <div>
               <div className="flex items-center mb-2">
-                <div className="flex items-center justify-center w-6 h-6 rounded-full bg-info/15 text-info mr-2">1</div>
+                <div className="flex items-center justify-center w-6 h-6 rounded-full bg-info/15 text-info me-2">1</div>
                 <h3 className="text-lg font-medium flex items-center">
-                  <Link className="h-5 w-5 mr-2" />
+                  <Link className="h-5 w-5 me-2" />
                   {t("adminPanel.scim.tenantUrl.title")}
                 </h3>
               </div>
@@ -103,7 +103,7 @@ const SCIMConfig: React.FC<SCIMConfigProps> = ({ accessToken, userID, proxySetti
               <div className="flex items-center">
                 <Input value={scimBaseUrl} disabled={true} readOnly className="grow" />
                 <CopyToClipboard text={scimBaseUrl} onCopy={() => toast.success(t("adminPanel.scim.toasts.urlCopied"))}>
-                  <Button type="button" className="ml-2 flex items-center">
+                  <Button type="button" className="ms-2 flex items-center">
                     <Copy />
                     {t("adminPanel.scim.tenantUrl.copy")}
                   </Button>
@@ -114,9 +114,9 @@ const SCIMConfig: React.FC<SCIMConfigProps> = ({ accessToken, userID, proxySetti
             {/* Step 2: SCIM Token */}
             <div>
               <div className="flex items-center mb-2">
-                <div className="flex items-center justify-center w-6 h-6 rounded-full bg-info/15 text-info mr-2">2</div>
+                <div className="flex items-center justify-center w-6 h-6 rounded-full bg-info/15 text-info me-2">2</div>
                 <h3 className="text-lg font-medium flex items-center">
-                  <KeyRound className="h-5 w-5 mr-2" />
+                  <KeyRound className="h-5 w-5 me-2" />
                   {t("adminPanel.scim.token.title")}
                 </h3>
               </div>
@@ -153,12 +153,12 @@ const SCIMConfig: React.FC<SCIMConfigProps> = ({ accessToken, userID, proxySetti
               ) : (
                 <Card className="block p-6 border border-warning/30 bg-warning/10">
                   <div className="flex items-center mb-2 text-warning">
-                    <CircleAlert className="h-5 w-5 mr-2" />
+                    <CircleAlert className="h-5 w-5 me-2" />
                     <h4 className="text-lg font-medium text-warning">{t("adminPanel.scim.created.title")}</h4>
                   </div>
                   <p className="text-warning mb-4 font-medium">{t("adminPanel.scim.created.warning")}</p>
                   <div className="flex items-center">
-                    <Input value={tokenData.key} className="grow mr-2" type="password" disabled={true} readOnly />
+                    <Input value={tokenData.key} className="grow me-2" type="password" disabled={true} readOnly />
                     <CopyToClipboard
                       text={tokenData.key}
                       onCopy={() => toast.success(t("adminPanel.scim.toasts.tokenCopied"))}

@@ -32,7 +32,7 @@ export function KeyDetailSkeleton({ keyId, backButtonText, onBack, showAutoRoute
               onClick={onBack}
               className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
             >
-              <ArrowLeft className="size-3.5" />
+              <ArrowLeft className="rtl:-scale-x-100 size-3.5" />
               {backButtonText}
             </button>
             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -140,7 +140,7 @@ export function KeyDetailSkeleton({ keyId, backButtonText, onBack, showAutoRoute
                   </Caption>
                 </div>
                 <div className="h-1.5 w-full animate-pulse rounded-full bg-muted" />
-                <div className="md:text-right">
+                <div className="md:text-end">
                   <div>
                     <ValueSkeleton width={130} />
                   </div>
@@ -155,8 +155,8 @@ export function KeyDetailSkeleton({ keyId, backButtonText, onBack, showAutoRoute
           <SectionCard icon={Clock} title={t("keyDetail.overview.lifecycle.title")}>
             <ol className="m-0 grid list-none grid-cols-2 gap-y-4 p-0 sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none sm:gap-y-0">
               {TIMELINE_WIDTHS.map((width, index) => (
-                <li key={width} className="relative min-w-0 pt-[18px] pr-4">
-                  <span aria-hidden className="absolute top-0 left-0 size-[9px] animate-pulse rounded-full bg-muted" />
+                <li key={width} className="relative min-w-0 pt-[18px] pe-4">
+                  <span aria-hidden className="absolute top-0 start-0 size-[9px] animate-pulse rounded-full bg-muted" />
                   <FactLabel>
                     <ValueSkeleton width={56} height={10} />
                   </FactLabel>

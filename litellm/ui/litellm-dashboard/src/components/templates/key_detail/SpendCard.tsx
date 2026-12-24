@@ -268,7 +268,7 @@ function BudgetRow({
           </Meter>
         )}
       </div>
-      <div className="tabular-nums md:text-right">
+      <div className="tabular-nums md:text-end">
         <div>
           {budget.spend == null ? (
             <span className="font-medium">
@@ -280,7 +280,7 @@ function BudgetRow({
               <span className="text-muted-foreground">
                 {t("keyDetail.overview.budgets.ofLimit", { limit: formatMoney(budget.maxBudget) })}
               </span>
-              <span className="ms-2 inline-block min-w-11 text-right font-medium">
+              <span className="ms-2 inline-block min-w-11 text-end font-medium">
                 {t("keyDetail.overview.budgets.percent", { percent: Math.round(usage ?? 0) })}
               </span>
             </>
@@ -320,14 +320,14 @@ function FallbacksLine({ fallbacks }: { fallbacks: Readonly<Record<string, reado
   const { t } = useTranslation();
   return (
     <div className="flex items-start gap-2 text-muted-foreground">
-      <CornerDownRight className="mt-0.5 size-4 shrink-0" aria-hidden />
+      <CornerDownRight className="rtl:-scale-x-100 mt-0.5 size-4 shrink-0" aria-hidden />
       <div className="min-w-0">
         {t("keyDetail.overview.spend.fallbacksTitle")}
         <ul className="m-0 mt-1 flex list-none flex-col gap-0.5 p-0">
           {Object.entries(fallbacks).map(([model, targets]) => (
             <li key={model} className="flex flex-wrap items-center gap-1.5">
               <span className="font-medium text-foreground">{model}</span>
-              <ArrowRight className="size-3.5" aria-label={t("keyDetail.overview.spend.fallsBackTo")} />
+              <ArrowRight className="rtl:-scale-x-100 size-3.5" aria-label={t("keyDetail.overview.spend.fallsBackTo")} />
               <span className="text-foreground">{targets.join(", ")}</span>
             </li>
           ))}

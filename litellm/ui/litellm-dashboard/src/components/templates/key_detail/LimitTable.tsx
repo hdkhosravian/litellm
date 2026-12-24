@@ -53,7 +53,7 @@ export function LimitTable({ title, searchLabel, columns, rows, visibleRows = 5 
       <div role="table" aria-label={title} className="flex flex-col">
         <div role="row" className={cn(grid, "min-h-6 text-xs font-medium text-muted-foreground")}>
           {columns.map((column, index) => (
-            <span key={column} role="columnheader" className={cn("md:whitespace-nowrap", index > 0 && "text-right")}>
+            <span key={column} role="columnheader" className={cn("md:whitespace-nowrap", index > 0 && "text-end")}>
               {column}
             </span>
           ))}
@@ -61,7 +61,7 @@ export function LimitTable({ title, searchLabel, columns, rows, visibleRows = 5 
         {shown.map((row) => (
           <div key={row.key} role="row" className={cn(grid, "min-h-8 border-t border-border")}>
             {row.cells.map((cell, index) => (
-              <span key={index} role="cell" className={cn("min-w-0 truncate tabular-nums", index > 0 && "text-right")}>
+              <span key={index} role="cell" className={cn("min-w-0 truncate tabular-nums", index > 0 && "text-end")}>
                 {cell}
               </span>
             ))}

@@ -25,7 +25,7 @@ export function MemberRoleSelect({ value, onChange }: { value: string; onChange:
             <SelectItem key={option.value} value={option.value} title={option.value}>
               <SimpleTooltip content={t(option.hintKey)}>
                 <span className="font-medium">{option.value}</span>
-                <span className="ml-2 text-muted-foreground text-sm">- {t(option.hintKey)}</span>
+                <span className="ms-2 text-muted-foreground text-sm">- {t(option.hintKey)}</span>
               </SimpleTooltip>
             </SelectItem>
           ))}

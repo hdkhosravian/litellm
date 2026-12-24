@@ -90,7 +90,7 @@ export function BudgetFallbacksEditor({ value, onChange, availableModels }: Budg
                 group: entry.primaryModel ?? t("keyTeamHelpers.budgetFallbacksEditor.fallbackModels"),
               })}
               onClick={() => removeEntry(entry.id)}
-              className="absolute top-2 right-2 text-muted-foreground hover:text-destructive transition-colors p-1"
+              className="absolute top-2 end-2 text-muted-foreground hover:text-destructive transition-colors p-1"
             >
               <X className="w-4 h-4" />
             </button>
@@ -136,7 +136,7 @@ export function BudgetFallbacksEditor({ value, onChange, availableModels }: Budg
                 className="w-full"
               />
               {entry.fallbackModels.length > 1 && (
-                <div className="text-[10px] text-muted-foreground mt-1 ml-1">
+                <div className="text-[10px] text-muted-foreground mt-1 ms-1">
                   {t("keyTeamHelpers.budgetFallbacksEditor.triedInOrder")}
                 </div>
               )}
