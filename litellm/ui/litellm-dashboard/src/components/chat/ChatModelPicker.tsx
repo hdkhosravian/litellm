@@ -65,13 +65,13 @@ export default function ChatModelPicker({
             <p className="text-xs text-muted-foreground">{t("chat.modelPicker.subtitle")}</p>
           </div>
           <div className="relative">
-            <Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
+            <Search className="absolute start-2.5 top-2.5 size-4 text-muted-foreground" />
             <Input
               aria-label={t("chat.modelPicker.searchLabel")}
               placeholder={t("chat.modelPicker.searchPlaceholder")}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              className="pl-8"
+              className="ps-8"
             />
           </div>
           <div className="flex gap-1" aria-label={t("chat.modelPicker.modelType")}>
@@ -109,7 +109,7 @@ export default function ChatModelPicker({
                 onClick={() => selectModel(model)}
               >
                 <Icon className="size-4 shrink-0 text-muted-foreground" />
-                <span className="min-w-0 flex-1 text-left">
+                <span className="min-w-0 flex-1 text-start">
                   <span className="block truncate text-sm">{model.model_group}</span>
                   <span className="block truncate text-xs font-normal text-muted-foreground">
                     {[

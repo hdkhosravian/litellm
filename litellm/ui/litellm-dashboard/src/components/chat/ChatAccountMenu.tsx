@@ -48,7 +48,7 @@ export default function ChatAccountMenu({
         </Avatar>
         {!collapsed && (
           <>
-            <span className="min-w-0 flex-1 truncate text-left text-[13px] font-medium">{name}</span>
+            <span className="min-w-0 flex-1 truncate text-start text-[13px] font-medium">{name}</span>
             <ChevronsUpDown className="size-4 text-muted-foreground" />
           </>
         )}

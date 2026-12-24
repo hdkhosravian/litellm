@@ -149,17 +149,17 @@ const ConversationRow: React.FC<ConversationRowProps> = ({ conv, isActive, onSel
             }`}
             title={title}
           >
-            <span className="min-w-0 flex-1 text-left">
-              <span className="block truncate">{title}</span>
+            <span className="min-w-0 flex-1 text-start">
+              <span dir="auto" className="block truncate">{title}</span>
               <span className="moyai-chat-conversation-meta block truncate text-xs font-normal text-muted-foreground">
-                {conv.model} ·{" "}
+                <bdi dir="ltr">{conv.model}</bdi> ·{" "}
                 {new Date(conv.updatedAt).toLocaleDateString(i18n.language, { month: "short", day: "numeric" })}
               </span>
             </span>
           </Button>
 
           <div
-            className="chat-conversation-actions flex gap-0.5 pr-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity shrink-0"
+            className="chat-conversation-actions flex gap-0.5 pe-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity shrink-0"
             onClick={(e) => e.stopPropagation()}
           >
             <TooltipProvider delay={300}>

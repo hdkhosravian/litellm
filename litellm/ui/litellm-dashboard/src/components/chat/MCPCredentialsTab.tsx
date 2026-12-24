@@ -123,7 +123,7 @@ const MCPCredentialsTab: React.FC<Props> = ({ accessToken }) => {
                 <TableHead className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
                   {t("chat.mcpCredentialsTab.columns.status")}
                 </TableHead>
-                <TableHead className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground text-right">
+                <TableHead className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground text-end">
                   {t("chat.mcpCredentialsTab.columns.actions")}
                 </TableHead>
               </TableRow>
@@ -140,8 +140,8 @@ const MCPCredentialsTab: React.FC<Props> = ({ accessToken }) => {
                   <TableCell>
                     <Skeleton className="h-4 w-20" />
                   </TableCell>
-                  <TableCell className="text-right">
-                    <Skeleton className="h-4 w-8 ml-auto" />
+                  <TableCell className="text-end">
+                    <Skeleton className="h-4 w-8 ms-auto" />
                   </TableCell>
                 </TableRow>
               ))}
@@ -173,7 +173,7 @@ const MCPCredentialsTab: React.FC<Props> = ({ accessToken }) => {
                 <TableHead className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
                   {t("chat.mcpCredentialsTab.columns.status")}
                 </TableHead>
-                <TableHead className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground text-right">
+                <TableHead className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground text-end">
                   {t("chat.mcpCredentialsTab.columns.actions")}
                 </TableHead>
               </TableRow>
@@ -191,7 +191,7 @@ const MCPCredentialsTab: React.FC<Props> = ({ accessToken }) => {
                     <TableCell>
                       <Badge variant={exp.variant}>{exp.text}</Badge>
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-end">
                       <AlertDialog>
                         <AlertDialogTrigger
                           render={

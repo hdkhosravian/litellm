@@ -200,7 +200,7 @@ const KeysPanel: React.FC<Props> = ({ accessToken, userId, premiumUser }) => {
                   {t("chat.keysPanel.columns.created")}
                 </TableHead>
                 {premiumUser && (
-                  <TableHead className="text-xs font-semibold uppercase tracking-wide text-right w-[80px]" />
+                  <TableHead className="text-xs font-semibold uppercase tracking-wide text-end w-[80px]" />
                 )}
               </TableRow>
             </TableHeader>
@@ -220,8 +220,8 @@ const KeysPanel: React.FC<Props> = ({ accessToken, userId, premiumUser }) => {
                     <Skeleton className="h-4 w-24" />
                   </TableCell>
                   {premiumUser && (
-                    <TableCell className="text-right">
-                      <Skeleton className="h-4 w-16 ml-auto" />
+                    <TableCell className="text-end">
+                      <Skeleton className="h-4 w-16 ms-auto" />
                     </TableCell>
                   )}
                 </TableRow>
@@ -252,7 +252,7 @@ const KeysPanel: React.FC<Props> = ({ accessToken, userId, premiumUser }) => {
                   {t("chat.keysPanel.columns.created")}
                 </TableHead>
                 {premiumUser && (
-                  <TableHead className="text-xs font-semibold uppercase tracking-wide text-right w-[80px]" />
+                  <TableHead className="text-xs font-semibold uppercase tracking-wide text-end w-[80px]" />
                 )}
               </TableRow>
             </TableHeader>
@@ -284,7 +284,7 @@ const KeysPanel: React.FC<Props> = ({ accessToken, userId, premiumUser }) => {
                       {relativeTime(record.created_at, t)}
                     </TableCell>
                     {premiumUser && (
-                      <TableCell className="text-right">
+                      <TableCell className="text-end">
                         <Button
                           variant="outline"
                           size="xs"
@@ -397,7 +397,7 @@ const KeysPanel: React.FC<Props> = ({ accessToken, userId, premiumUser }) => {
                 </Button>
                 <CopyToClipboard text={regeneratedKey} onCopy={() => setCopied(true)}>
                   <Button>
-                    {copied ? <Check className="h-4 w-4 mr-1.5" /> : <Copy className="h-4 w-4 mr-1.5" />}
+                    {copied ? <Check className="h-4 w-4 me-1.5" /> : <Copy className="h-4 w-4 me-1.5" />}
                     {copied ? t("chat.keysPanel.dialog.copied") : t("chat.keysPanel.dialog.copyKey")}
                   </Button>
                 </CopyToClipboard>
@@ -409,9 +409,9 @@ const KeysPanel: React.FC<Props> = ({ accessToken, userId, premiumUser }) => {
                 </Button>
                 <Button onClick={handleRegenerate} disabled={isRegenerating}>
                   {isRegenerating ? (
-                    <Loader2 className="h-4 w-4 animate-spin mr-1.5" />
+                    <Loader2 className="h-4 w-4 animate-spin me-1.5" />
                   ) : (
-                    <RefreshCw className="h-4 w-4 mr-1.5" />
+                    <RefreshCw className="h-4 w-4 me-1.5" />
                   )}
                   {t("chat.keysPanel.dialog.rotate")}
                 </Button>

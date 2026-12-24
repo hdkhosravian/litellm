@@ -152,7 +152,7 @@ function ChatShellLayout({ children }: { children: React.ReactNode }) {
       <SidebarGroup className="gap-1 px-3 pt-3 pb-2">
         <ViewSwitcher
           collapsed={collapsed}
-          className="h-9 w-full max-w-none justify-start shadow-none group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 [&_[data-slot=workspace-label]]:flex-1 [&_[data-slot=workspace-label]]:text-left group-data-[collapsible=icon]:[&_[data-slot=workspace-label]]:hidden"
+          className="h-9 w-full max-w-none justify-start shadow-none group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 [&_[data-slot=workspace-label]]:flex-1 [&_[data-slot=workspace-label]]:text-start group-data-[collapsible=icon]:[&_[data-slot=workspace-label]]:hidden"
         />
         <SidebarMenu role="none" className={navMenuClassName}>
           <NavItem icon={<Plus />} label={t("chat.shell.newChat")} onClick={() => navigate(routes.chats)} />
@@ -186,10 +186,10 @@ function ChatShellLayout({ children }: { children: React.ReactNode }) {
                 }
               >
                 <Settings2 className="size-4" />
-                <span className="flex-1 truncate text-left">{t("chat.shell.workspace")}</span>
+                <span className="flex-1 truncate text-start">{t("chat.shell.workspace")}</span>
                 <ChevronDown className="size-3.5 group-data-[collapsible=icon]:hidden" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent side="right" align="start" className="min-w-44">
+              <DropdownMenuContent side="inline-end" align="start" className="min-w-44">
                 {workspaceItems.map(({ label, route, Icon }) => (
                   <DropdownMenuItem
                     key={route}

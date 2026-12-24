@@ -71,7 +71,7 @@ export const OAuth2ConnectButton: React.FC<OAuth2ConnectButtonProps> = ({
   if (variant === "button") {
     return (
       <Button onClick={startOAuthFlow} disabled={loading} className="font-semibold h-[38px] min-w-[110px]">
-        {loading && <Loader2 className="h-4 w-4 animate-spin mr-1.5" />}
+        {loading && <Loader2 className="h-4 w-4 animate-spin me-1.5" />}
         {loading ? t("chat.mcpAppsPanel.connecting") : buttonLabel}
       </Button>
     );
@@ -380,7 +380,7 @@ const MCPAppsPanel: React.FC<Props> = ({
     );
 
   const renderServerSwitch = (server: MCPServer) => (
-    <span className="ml-2 inline-flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+    <span className="ms-2 inline-flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
       {lockedOn !== "all" && isLockedOn(lockedOn, server.server_id) && (
         <span className="text-[11px] text-muted-foreground whitespace-nowrap">
           {t("chat.mcpAppsPanel.requiredByClient")}
@@ -508,7 +508,7 @@ const MCPAppsPanel: React.FC<Props> = ({
             onClick={() => handleToggle(detailServer, !isConnected)}
             className="font-semibold h-[38px] min-w-[110px]"
           >
-            {isTogglingOn && <Loader2 className="h-4 w-4 animate-spin mr-1.5" />}
+            {isTogglingOn && <Loader2 className="h-4 w-4 animate-spin me-1.5" />}
             {isConnected ? t("chat.mcpAppsPanel.disconnect") : t("chat.mcpAppsPanel.connect")}
           </Button>
         );
@@ -568,9 +568,9 @@ const MCPAppsPanel: React.FC<Props> = ({
           variant="ghost"
           size="sm"
           onClick={() => setDetailServerId(null)}
-          className="-ml-3 mb-5 gap-1.5 text-muted-foreground hover:text-foreground"
+          className="-ms-3 mb-5 gap-1.5 text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="h-3 w-3" />
+          <ArrowLeft className="rtl:-scale-x-100 h-3 w-3" />
           {t("chat.mcpAppsPanel.back")}
         </Button>
 
@@ -639,7 +639,7 @@ const MCPAppsPanel: React.FC<Props> = ({
               <div key={tool.name} className="border rounded-lg px-3.5 py-2.5 bg-muted/30">
                 <div className={`flex items-center gap-2 ${tool.description ? "mb-1" : ""}`}>
                   <Wrench className="h-3.5 w-3.5 text-muted-foreground" />
-                  <span className="text-[13px] font-semibold text-foreground font-mono">{tool.name}</span>
+                  <span className="text-[13px] font-semibold text-foreground font-mono"><bdi dir="ltr">{tool.name}</bdi></span>
                 </div>
                 {tool.description && <p className="m-0 text-xs text-muted-foreground pl-[21px]">{tool.description}</p>}
               </div>
@@ -682,12 +682,12 @@ const MCPAppsPanel: React.FC<Props> = ({
           )}
         </div>
         <div className="relative w-[220px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
           <Input
             placeholder={t("chat.mcpAppsPanel.searchPlaceholder")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="pl-9 text-[13px] h-9"
+            className="ps-9 text-[13px] h-9"
           />
         </div>
       </div>
@@ -709,7 +709,7 @@ const MCPAppsPanel: React.FC<Props> = ({
           {Array.from({ length: 6 }, (_, idx) => (
             <div
               key={idx}
-              className={`flex items-center gap-3 p-4 ${idx % 2 === 0 ? "border-r" : ""} ${idx < 4 ? "border-b" : ""}`}
+              className={`flex items-center gap-3 p-4 ${idx % 2 === 0 ? "border-e" : ""} ${idx < 4 ? "border-b" : ""}`}
             >
               <Skeleton className="w-[38px] h-[38px] rounded-xl shrink-0" />
               <div className="flex-1 min-w-0 flex flex-col gap-1.5">
@@ -726,7 +726,7 @@ const MCPAppsPanel: React.FC<Props> = ({
           {filtered.map((server, idx) => {
             const name = mcpServerDisplayName(server);
             const color = getAvatarColor(name);
-            const isLeftCol = idx % 2 === 0;
+            const isFirstColumn = idx % 2 === 0;
             const count = toolCounts[nameOf(server)];
             const unavailable = connectUnavailabilityLabel(server) !== null;
 
@@ -735,7 +735,7 @@ const MCPAppsPanel: React.FC<Props> = ({
                 key={server.server_id}
                 onClick={() => setDetailServerId(server.server_id)}
                 className={`flex items-center gap-3 p-4 bg-card cursor-pointer transition-colors hover:bg-accent/30 min-w-0 ${
-                  isLeftCol ? "border-r" : ""
+                  isFirstColumn ? "border-e" : ""
                 } ${Math.floor(idx / 2) < Math.floor((filtered.length - 1) / 2) ? "border-b" : ""} ${
                   unavailable ? "opacity-50" : ""
                 }`}
@@ -770,7 +770,7 @@ const MCPAppsPanel: React.FC<Props> = ({
                   </div>
                 </div>
                 {renderConnectionIndicator(server)}
-                <ChevronRight className="h-3 w-3 text-muted-foreground/40 shrink-0" />
+                <ChevronRight className="rtl:-scale-x-100 h-3 w-3 text-muted-foreground/40 shrink-0" />
               </div>
             );
           })}

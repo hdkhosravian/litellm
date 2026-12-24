@@ -2,6 +2,7 @@ import type { ClipboardEventHandler, ReactNode } from "react";
 import { Send, Square } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { Textarea } from "@/components/ui/textarea";
 import "./moyai-chat.css";
 
@@ -55,6 +56,7 @@ export default function MoyaiChatComposer({
         {attachmentPreview}
         <div className="moyai-chat-home-editor-input">
           <Textarea
+            dir={USER_TEXT_DIRECTION}
             value={value}
             onChange={(event) => onChange(event.target.value)}
             placeholder={placeholder}

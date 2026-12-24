@@ -165,7 +165,7 @@ const ConnectFlowBanner: React.FC<Props> = ({
                 type="submit"
                 name="decision"
                 value="deny"
-                className="ml-2 h-[38px] rounded-md border px-4 text-sm font-semibold text-foreground hover:bg-accent/40"
+                className="ms-2 h-[38px] rounded-md border px-4 text-sm font-semibold text-foreground hover:bg-accent/40"
               >
                 {t("chat.connectFlowBanner.cancel")}
               </button>

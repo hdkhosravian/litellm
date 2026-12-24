@@ -71,7 +71,7 @@ function AttachmentPreview({
             variant="secondary"
             size="icon-xs"
             aria-label={t("chat.page.removeAttachment", { name: attachment.name })}
-            className="absolute -right-2 -top-2 rounded-full"
+            className="absolute -end-2 -top-2 rounded-full"
             disabled={disabled}
             onClick={() => onRemove(attachment.id)}
           >
@@ -640,7 +640,7 @@ export default function ChatConversationPage() {
                         {t("chat.page.deepResearch")}
                       </Button>
                       {!canResearch && (
-                        <p className="pb-2 pl-9 pr-2 text-xs text-muted-foreground">{researchUnavailableReason}</p>
+                        <p className="pb-2 ps-9 pe-2 text-xs text-muted-foreground">{researchUnavailableReason}</p>
                       )}
                     </div>
                     <MCPConnectPicker

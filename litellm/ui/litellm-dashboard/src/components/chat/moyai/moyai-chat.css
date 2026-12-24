@@ -178,7 +178,7 @@
   width: 100%;
   max-width: 760px;
   margin: auto;
-  text-align: left;
+  text-align: start;
 }
 .moyai-chat-home-header {
   margin-bottom: 28px;
@@ -190,7 +190,7 @@
   text-wrap: balance;
 }
 .moyai-chat-home-form {
-  text-align: left;
+  text-align: start;
 }
 .moyai-chat-home-connection-error {
   display: flex;
@@ -249,7 +249,7 @@
   background: var(--secondary);
 }
 .moyai-chat-home-composer .moyai-chat-send-actions {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .moyai-chat-home-composer .moyai-chat-send-actions > button {
   color: var(--primary);
@@ -342,7 +342,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .chat-theme .moyai-chat-editor {
   min-height: 112px;
@@ -449,15 +449,19 @@
 .moyai-chat-conversation-composer .moyai-chat-composer-entry:focus-within {
   border-color: var(--chat-focus-border);
 }
+/* Reserve space on the button side even when the draft uses the opposite direction. */
+.moyai-chat-conversation-composer .moyai-chat-home-editor-input {
+  padding-inline-end: 36px;
+}
 .chat-theme .moyai-chat-conversation-composer .moyai-chat-editor {
   min-height: 52px;
-  padding: 14px 52px 14px 16px;
+  padding: 14px 16px;
   font-size: 13px;
   line-height: 1.7;
 }
 .moyai-chat-entry-send {
   position: absolute;
-  right: 10px;
+  inset-inline-end: 10px;
   bottom: 12px;
 }
 .moyai-chat-entry-send > button {
@@ -516,7 +520,7 @@
     padding-block: 15px;
   }
   .moyai-chat-entry-send {
-    right: 5px;
+    inset-inline-end: 5px;
     bottom: 6px;
   }
   .moyai-chat-entry-send > button,

@@ -47,14 +47,14 @@ const ConversationSearchDialog: React.FC<ConversationSearchDialogProps> = ({
       <DialogContent className="chat-theme sm:max-w-[480px] p-4 gap-0">
         <DialogTitle className="sr-only">{t("chat.conversationList.searchTitle")}</DialogTitle>
         <div className="relative mb-3">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             autoFocus
             aria-label={t("chat.conversationList.searchLabel")}
             placeholder={t("chat.conversationList.searchPlaceholder")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="pl-9"
+            className="ps-9"
           />
         </div>
 
@@ -71,8 +71,8 @@ const ConversationSearchDialog: React.FC<ConversationSearchDialogProps> = ({
                   className="w-full justify-start gap-2 px-2.5"
                 >
                   <MessageSquare className="h-4 w-4 text-muted-foreground shrink-0" />
-                  <span className="text-left text-[13px] flex-1 truncate">{title}</span>
-                  <span className="text-[11px] text-muted-foreground shrink-0 ml-auto">
+                  <span dir="auto" className="text-start text-[13px] flex-1 truncate">{title}</span>
+                  <span className="text-[11px] text-muted-foreground shrink-0 ms-auto">
                     {new Date(conv.updatedAt).toLocaleDateString(i18n.language, { month: "short", day: "numeric" })}
                   </span>
                 </Button>

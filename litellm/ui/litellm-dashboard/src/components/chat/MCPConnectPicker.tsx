@@ -110,7 +110,7 @@ const MCPConnectPicker: React.FC<Props> = ({ accessToken, discoverTools, selecte
             <label
               key={id}
               htmlFor={`chat-tool-${id}`}
-              className="flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-left hover:bg-muted focus-within:ring-2 focus-within:ring-ring"
+              className="flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-start hover:bg-muted focus-within:ring-2 focus-within:ring-ring"
             >
               <span className="mt-0.5 size-4 shrink-0 self-start text-muted-foreground">
                 {state === "checking" && <Loader2 className="size-4 animate-spin" />}

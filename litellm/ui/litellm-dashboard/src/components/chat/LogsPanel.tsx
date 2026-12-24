@@ -174,13 +174,13 @@ function LogsTable({ rows, onRowClick }: { rows: LogRow[]; onRowClick: (row: Log
             <TableHead className="text-[11px] font-medium uppercase tracking-wide">
               {t("chat.logsPanel.columns.status")}
             </TableHead>
-            <TableHead className="text-right text-[11px] font-medium uppercase tracking-wide">
+            <TableHead className="text-end text-[11px] font-medium uppercase tracking-wide">
               {t("chat.logsPanel.columns.tokens")}
             </TableHead>
-            <TableHead className="text-right text-[11px] font-medium uppercase tracking-wide">
+            <TableHead className="text-end text-[11px] font-medium uppercase tracking-wide">
               {t("chat.logsPanel.columns.duration")}
             </TableHead>
-            <TableHead className="text-right text-[11px] font-medium uppercase tracking-wide">
+            <TableHead className="text-end text-[11px] font-medium uppercase tracking-wide">
               {t("chat.logsPanel.columns.cost")}
             </TableHead>
           </TableRow>
@@ -196,15 +196,15 @@ function LogsTable({ rows, onRowClick }: { rows: LogRow[]; onRowClick: (row: Log
                   logTimestampOptions,
                 )}
               </TableCell>
-              <TableCell className="text-sm">{row.model || "-"}</TableCell>
+              <TableCell className="text-sm"><bdi dir="ltr">{row.model || "-"}</bdi></TableCell>
               <TableCell>
                 <StatusBadge status={row.status} />
               </TableCell>
-              <TableCell className="text-right text-sm tabular-nums">{formatTokens(row.total_tokens)}</TableCell>
-              <TableCell className="text-right text-sm tabular-nums text-muted-foreground">
-                {formatDuration(row)}
+              <TableCell className="text-end text-sm tabular-nums"><bdi dir="ltr">{formatTokens(row.total_tokens)}</bdi></TableCell>
+              <TableCell className="text-end text-sm tabular-nums text-muted-foreground">
+                <bdi dir="ltr">{formatDuration(row)}</bdi>
               </TableCell>
-              <TableCell className="text-right text-sm tabular-nums">{formatCost(row.spend)}</TableCell>
+              <TableCell className="text-end text-sm tabular-nums"><bdi dir="ltr">{formatCost(row.spend)}</bdi></TableCell>
             </TableRow>
           ))}
         </TableBody>

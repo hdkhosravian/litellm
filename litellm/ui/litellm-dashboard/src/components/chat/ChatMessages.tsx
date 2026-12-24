@@ -6,6 +6,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Button } from "@/components/ui/button";
 import { Bubble, BubbleContent } from "@/components/ui/Bubble";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import React, { useEffect, useRef, useState } from "react";
@@ -104,13 +105,13 @@ const markdownComponents: Components = {
     <a className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer" {...props} />
   ),
   pre: ({ node, ...props }) => <pre className="max-w-full overflow-x-auto" {...props} />,
-  h1: ({ node, ...props }) => <h1 className="mt-6 mb-2 text-xl font-semibold tracking-tight first:mt-0" {...props} />,
-  h2: ({ node, ...props }) => <h2 className="mt-6 mb-2 text-lg font-semibold tracking-tight first:mt-0" {...props} />,
-  h3: ({ node, ...props }) => <h3 className="mt-5 mb-2 text-base font-semibold tracking-tight first:mt-0" {...props} />,
-  p: ({ node, ...props }) => <p className="my-3 first:mt-0 last:mb-0" {...props} />,
-  blockquote: ({ node, ...props }) => <blockquote className="my-3 border-l-2 pl-4 text-muted-foreground" {...props} />,
-  ul: ({ node, ...props }) => <ul className="my-3 list-disc space-y-1 pl-5" {...props} />,
-  ol: ({ node, ...props }) => <ol className="my-3 list-decimal space-y-1 pl-5" {...props} />,
+  h1: ({ node, ...props }) => <h1 dir="auto" className="mt-6 mb-2 text-xl font-semibold tracking-tight first:mt-0" {...props} />,
+  h2: ({ node, ...props }) => <h2 dir="auto" className="mt-6 mb-2 text-lg font-semibold tracking-tight first:mt-0" {...props} />,
+  h3: ({ node, ...props }) => <h3 dir="auto" className="mt-5 mb-2 text-base font-semibold tracking-tight first:mt-0" {...props} />,
+  p: ({ node, ...props }) => <p dir="auto" className="my-3 first:mt-0 last:mb-0" {...props} />,
+  blockquote: ({ node, ...props }) => <blockquote dir="auto" className="my-3 border-s-2 ps-4 text-muted-foreground" {...props} />,
+  ul: ({ node, ...props }) => <ul dir="auto" className="my-3 list-disc space-y-1 ps-5" {...props} />,
+  ol: ({ node, ...props }) => <ol dir="auto" className="my-3 list-decimal space-y-1 ps-5" {...props} />,
   table: ({ node, ...props }) => <Table {...props} />,
   thead: ({ node, ...props }) => <TableHeader {...props} />,
   tbody: ({ node, ...props }) => <TableBody {...props} />,
@@ -233,6 +234,7 @@ function UserBubble({ message, allowImages, onEdit, isStreaming }: UserBubblePro
             </div>
           ) : null}
           <Textarea
+            dir={USER_TEXT_DIRECTION}
             ref={textareaRef}
             aria-label={t("chat.messages.editMessage")}
             value={editValue}
@@ -291,7 +293,7 @@ function UserBubble({ message, allowImages, onEdit, isStreaming }: UserBubblePro
         <Bubble variant="muted" align="end" className="moyai-chat-user-bubble max-w-full">
           <BubbleContent className="space-y-3 whitespace-pre-wrap">
             <ChatImages images={message.attachments} allowImages={allowImages} />
-            {message.content && <div>{message.content}</div>}
+            {message.content && <div dir="auto">{message.content}</div>}
           </BubbleContent>
         </Bubble>
       </div>
@@ -385,7 +387,7 @@ function AssistantBubble({
         {message.citations && message.citations.length > 0 && (
           <div aria-label={t("chat.messages.sources")} className="mt-4 border-t pt-3 text-sm">
             <p className="font-medium">{t("chat.messages.sources")}</p>
-            <ol className="mt-2 list-decimal space-y-1 pl-5">
+            <ol className="mt-2 list-decimal space-y-1 ps-5">
               {message.citations
                 .filter((citation) => /^https?:\/\//i.test(citation.url))
                 .map((citation) => (
@@ -395,7 +397,7 @@ function AssistantBubble({
                       size="sm"
                       nativeButton={false}
                       role="link"
-                      className="h-auto whitespace-normal p-0 text-left"
+                      className="h-auto whitespace-normal p-0 text-start"
                       render={<a href={citation.url} target="_blank" rel="noopener noreferrer" />}
                     >
                       {citation.title}
@@ -499,7 +501,7 @@ function ToolCard({ message }: ToolCardProps) {
   return (
     <div className="max-w-[80%]">
       <Collapsible open={open} onOpenChange={setOpen}>
-        <CollapsibleTrigger className="flex items-center gap-1.5 text-[13px] px-3 py-2 border rounded-lg bg-muted/50 hover:bg-muted transition-colors w-full text-left">
+        <CollapsibleTrigger className="flex items-center gap-1.5 text-[13px] px-3 py-2 border rounded-lg bg-muted/50 hover:bg-muted transition-colors w-full text-start">
           <Wrench className="h-3.5 w-3.5 text-muted-foreground" />
           <span className="font-medium text-foreground">{message.toolName ?? t("chat.messages.toolCall")}</span>
         </CollapsibleTrigger>
@@ -519,7 +521,7 @@ function ToolCard({ message }: ToolCardProps) {
               <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
                 {t("chat.messages.result")}
               </div>
-              <div className="text-[13px] text-foreground whitespace-pre-wrap break-words font-mono">
+              <div dir="auto" className="text-[13px] text-foreground whitespace-pre-wrap break-words font-mono">
                 {message.toolResult}
               </div>
             </div>
