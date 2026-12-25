@@ -754,11 +754,11 @@ export default function KeyInfoView({
                   components={{
                     strong: <strong />,
                     alias: (
-                      <>
+                      <bdi>
                         {currentKeyData?.key_alias ||
                           currentKeyData?.token_id ||
                           t("keyDetail.keyInfoView.resetSpendDialog.thisKey")}
-                      </>
+                      </bdi>
                     ),
                   }}
                 />
@@ -766,7 +766,10 @@ export default function KeyInfoView({
               <p style={{ color: "#666", fontSize: "0.875rem", marginTop: 8 }}>
                 <Trans
                   i18nKey="keyDetail.keyInfoView.resetSpendDialog.summary"
-                  components={{ strong: <strong />, spend: <>{formatNumberWithCommas(currentKeyData.spend, 4)}</> }}
+                  components={{
+                    strong: <strong dir="ltr" />,
+                    spend: <>{formatNumberWithCommas(currentKeyData.spend, 4)}</>,
+                  }}
                 />
               </p>
               <DialogFooter>
