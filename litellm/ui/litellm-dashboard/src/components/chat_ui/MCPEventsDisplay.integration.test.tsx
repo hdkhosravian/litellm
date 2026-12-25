@@ -42,6 +42,19 @@ describe("MCPEventsDisplay", () => {
     expect(screen.getByText("Found the requested document")).toBeVisible();
   });
 
+  it("keeps structured responses left-to-right and lets Persian prose choose its direction", () => {
+    const structured = '["تهران"]';
+    const prose = "[پاسخ] سند پیدا شد";
+    const events = [structured, prose].map((output) => ({
+      ...callEvent,
+      item: { ...callEvent.item, output },
+    }));
+    render(<MCPEventsDisplay events={events} />);
+
+    expect(screen.getByText(structured)).toHaveAttribute("dir", "ltr");
+    expect(screen.getByText(prose)).toHaveAttribute("dir", "auto");
+  });
+
   it("opens streamed tool calls without overriding the user's collapsed panels", () => {
     const { rerender } = render(<MCPEventsDisplay events={[toolsEvent]} />);
     rerender(<MCPEventsDisplay events={[toolsEvent, callEvent]} />);

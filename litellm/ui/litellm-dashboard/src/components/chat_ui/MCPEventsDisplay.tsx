@@ -12,6 +12,16 @@ interface MCPEventsDisplayProps {
   className?: string;
 }
 
+function outputDirection(raw: string): "ltr" | "auto" {
+  if (!/^\s*(?:\{|\[)/.test(raw)) return "auto";
+  try {
+    JSON.parse(raw);
+    return "ltr";
+  } catch {
+    return "auto";
+  }
+}
+
 function formatArguments(raw: string | undefined): string {
   if (!raw) {
     return "";
@@ -70,7 +80,7 @@ function MCPEventsPanels({ toolsEvent, mcpCallEvents }: MCPEventsPanelsProps) {
 
   return (
     <div className="relative m-0 p-0">
-      <div className="absolute bottom-0 left-[9px] top-[18px] w-px bg-muted opacity-80" aria-hidden="true" />
+      <div className="absolute bottom-0 start-[9px] top-[18px] w-px bg-muted opacity-80" aria-hidden="true" />
 
       <div className="space-y-1">
         {toolsEvent && (
@@ -86,7 +96,7 @@ function MCPEventsPanels({ toolsEvent, mcpCallEvents }: MCPEventsPanelsProps) {
                   key={index}
                   className="relative z-raised bg-card font-mono text-[13px] leading-[18px] text-muted-foreground"
                 >
-                  {tool.name}
+                  <bdi dir="ltr" className="wrap-anywhere">{tool.name}</bdi>
                 </div>
               ))}
             </div>
@@ -110,7 +120,7 @@ function MCPEventsPanels({ toolsEvent, mcpCallEvents }: MCPEventsPanelsProps) {
                   </div>
                   <div className="rounded-md border border-border bg-muted p-2 text-xs">
                     {callEvent.item?.arguments && (
-                      <pre className="m-0 whitespace-pre-wrap break-words font-mono text-foreground">
+                      <pre dir="ltr" className="m-0 whitespace-pre-wrap wrap-anywhere font-mono text-foreground">
                         {formatArguments(callEvent.item.arguments)}
                       </pre>
                     )}
@@ -131,7 +141,10 @@ function MCPEventsPanels({ toolsEvent, mcpCallEvents }: MCPEventsPanelsProps) {
                     <div className="mb-1 text-[13px] font-medium text-muted-foreground">
                       {t("chatUi.mcpEvents.response")}
                     </div>
-                    <div className="whitespace-pre-wrap font-mono text-[13px] leading-normal text-foreground">
+                    <div
+                      dir={outputDirection(callEvent.item.output)}
+                      className="whitespace-pre-wrap wrap-anywhere font-mono text-[13px] leading-normal text-foreground"
+                    >
                       {callEvent.item.output}
                     </div>
                   </div>
@@ -164,7 +177,7 @@ function MCPEventPanel({ title, open, onOpenChange, children }: MCPEventPanelPro
           )}
           aria-hidden="true"
         />
-        {title}
+        <bdi className="min-w-0 wrap-anywhere">{title}</bdi>
       </CollapsibleTrigger>
       <CollapsibleContent>
         <div className="pt-1 ps-5">{children}</div>
