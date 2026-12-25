@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import ResourceActivity from "@/components/UsagePage/ResourceActivity";
 import { useActivityDateRange } from "@/app/(dashboard)/cost-optimization/_components/useDailyActivityRange";
 import { useModelCostMap } from "@/app/(dashboard)/hooks/models/useModelCostMap";
@@ -660,7 +661,7 @@ export default function ModelInfoView({
                 </svg>
                 {t("modelInfoView.audit.createdAt")}{" "}
                 {modelData.model_info.created_at
-                  ? new Date(modelData.model_info.created_at).toLocaleDateString(i18n.language, {
+                  ? new Date(modelData.model_info.created_at).toLocaleDateString(dateLocale(i18n.language), {
                       month: "short",
                       day: "numeric",
                       year: "numeric",

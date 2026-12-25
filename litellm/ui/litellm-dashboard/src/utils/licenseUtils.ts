@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import type { i18n as I18n } from "i18next";
 import i18n from "@/i18n/i18n";
 
@@ -28,7 +29,7 @@ export const formatExpiryDate = (expirationDate: string, language = i18n.languag
   if (Number.isNaN(date.getTime())) {
     return expirationDate;
   }
-  return date.toLocaleDateString(language, EXPIRY_DATE_FORMAT);
+  return date.toLocaleDateString(dateLocale(language), EXPIRY_DATE_FORMAT);
 };
 
 export const formatExpirationStatus = (

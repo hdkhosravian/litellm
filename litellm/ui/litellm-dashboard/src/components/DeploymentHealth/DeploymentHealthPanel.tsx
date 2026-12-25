@@ -1,5 +1,6 @@
 "use client";
 
+import { dateLocale } from "@/i18n/dateLocale";
 import {
   BellOff,
   ChevronDown,
@@ -52,7 +53,7 @@ const SEVERITY_GROUPS = [
 const formatLocalMinute = (iso: string, language: string): string =>
   new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
 const formatLocalDay = (iso: string, language: string): string =>
-  new Date(iso).toLocaleDateString(language, { dateStyle: "medium" });
+  new Date(iso).toLocaleDateString(dateLocale(language), { dateStyle: "medium" });
 const formatFullUtc = (iso: string, language: string): string =>
   new Intl.DateTimeFormat(language, { dateStyle: "full", timeStyle: "long", timeZone: "UTC" }).format(new Date(iso));
 

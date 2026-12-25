@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import type { BlogPost } from "@/app/(dashboard)/hooks/blogPosts/useBlogPosts";
 import i18n from "@/i18n/i18n";
 import { getProviderLogoAndName } from "@/components/provider_info_helpers";
@@ -35,4 +36,4 @@ export const cardProvider = (post: BlogPost): string | undefined =>
   post.tags.find((tag) => getProviderLogoAndName(tag).logo !== "");
 
 export const formatPublishedOn = (isoDate: string, language = i18n.language): string =>
-  new Date(`${isoDate}T00:00:00`).toLocaleDateString(language, { month: "short", day: "numeric" });
+  new Date(`${isoDate}T00:00:00`).toLocaleDateString(dateLocale(language), { month: "short", day: "numeric" });

@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, XAxis, YAxis } from "recharts";
 import { useTranslation } from "react-i18next";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
@@ -43,7 +44,7 @@ export default function AlertChart({ alert, compact = false }: { alert: AlertPre
             tick={{ fill: "var(--muted-foreground)" }}
             minTickGap={16}
             tickFormatter={(date: string) =>
-              new Date(`${date}T00:00:00Z`).toLocaleDateString(i18n.language, {
+              new Date(`${date}T00:00:00Z`).toLocaleDateString(dateLocale(i18n.language), {
                 month: "short",
                 day: "numeric",
                 timeZone: "UTC",
