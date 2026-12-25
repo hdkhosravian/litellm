@@ -87,6 +87,18 @@ describe("Cloud accounts", () => {
     expect(within(panel()).getByRole("img", { name: /Azure/ })).toBeVisible();
   });
 
+  it("shows the effective retry time in Persian when a provider throttles the account", async () => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    const eligible = new Date(Date.now() + 600_000);
+    const retry = new Date(eligible.getTime() - 300_000);
+    await open([
+      { ...finance, ...failed("throttled"), eligible: eligible.toISOString(), retry_after: retry.toISOString() },
+    ]);
+    const time = eligible.toLocaleTimeString("fa", { hour: "2-digit", minute: "2-digit" });
+    expect(within(panel()).getByText(`محدودیت نرخ درخواست، تلاش مجدد در ${time}`)).toBeVisible();
+  });
+
   it("counts the accounts that failed on the button", async () => {
     await open([
       { ...finance, ...failed("denied") },

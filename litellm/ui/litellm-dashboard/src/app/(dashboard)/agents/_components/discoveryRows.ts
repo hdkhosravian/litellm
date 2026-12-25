@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import { displayTime } from "@/i18n/displayDate";
 import type { Source } from "./discoveryTypes";
 
 export const CLOUDS = {
@@ -40,7 +41,7 @@ export function accountStatus(source: Source, syncing: boolean, now: number, t: 
   }
   if (failure === "throttled") {
     const retry = source.eligible ?? source.retry_after ?? source.due;
-    const time = new Date(retry).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+    const time = displayTime(new Date(retry));
     return status("warning", t("agents.discovery.status.throttled", { time }));
   }
   if (failure) return status("error", t(`agents.discovery.failure.${failure}`));
