@@ -142,6 +142,11 @@ describe("fa.json", () => {
     expect(chat.description).toContain("OAuth");
   });
 
+  it("reports missing usage without implying an access restriction", () => {
+    expect(fa.usage.export.report.empty).toContain("مصرفی ثبت نشده است");
+    expect(fa.costOptimization.cacheLeakage.empty).toContain("مصرفی ثبت نشده است");
+  });
+
   it("requests only the viewer role when budget access is denied", () => {
     const viewer = fa.utils.roles.adminViewer;
     expect(viewer).toContain("فقط‌خواندنی");
