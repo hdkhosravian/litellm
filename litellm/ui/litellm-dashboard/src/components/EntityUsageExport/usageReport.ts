@@ -1,6 +1,7 @@
 import type { TFunction } from "i18next";
 import { z } from "zod";
 import type { DateRangePickerValue } from "@/components/shared/date_picker_types";
+import { dateLocale } from "@/i18n/dateLocale";
 import { formatNumberWithCommas } from "@/utils/dataUtils";
 import type { EntityType, ExportType } from "./types";
 
@@ -131,10 +132,9 @@ export const buildUsageReportHtml = ({
     formatCount(row.prompt_tokens),
     formatCount(row.completion_tokens),
   ];
-  const locale = language.startsWith("en") ? undefined : language;
+  const locale = language.startsWith("en") ? undefined : dateLocale(language);
   const persian = /^fa(?:-|$)/i.test(language);
-  const calendar = persian ? { calendar: "gregory" } : undefined;
-  const day = (date?: Date) => date?.toLocaleDateString(locale, calendar) ?? "-";
+  const day = (date?: Date) => date?.toLocaleDateString(locale) ?? "-";
   const range = `${day(dateRange.from)} - ${day(dateRange.to)}`;
   const exportTypeLabel = t(EXPORT_TYPE_KEYS[exportType], { entityType: t(`usage.entityLabels.inline.${entityType}`) });
   const meta: readonly (readonly [string, string])[] = [
@@ -143,7 +143,7 @@ export const buildUsageReportHtml = ({
     ...(selectedFilters.length > 0
       ? [[t("usage.export.report.meta.filters"), selectedFilters.join(", ")] as const]
       : []),
-    [t("usage.export.report.meta.generated"), generatedAt.toLocaleString(locale, calendar)],
+    [t("usage.export.report.meta.generated"), generatedAt.toLocaleString(locale)],
   ];
 
   return `<!DOCTYPE html>
