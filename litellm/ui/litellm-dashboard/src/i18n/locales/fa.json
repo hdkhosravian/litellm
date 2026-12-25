@@ -21457,8 +21457,8 @@
       "costs": {
         "perSecondTooltip": "هزینهٔ هر یک میلیون توکن، /s نشان‌دهندهٔ هزینهٔ هر ثانیه ورودی یا خروجی است",
         "tooltip": "هزینهٔ هر یک میلیون توکن",
-        "input": "IN",
-        "output": "خروج"
+        "input": "ورودی",
+        "output": "خروجی"
       },
       "accessGroups": {
         "more": "'+{{hiddenCount}} مورد بیشتر"

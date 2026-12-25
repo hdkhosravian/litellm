@@ -154,6 +154,12 @@ describe("fa.json", () => {
     expect(fa.users.editView.fields.rolloverCapHint).toContain("برای غیرفعال کردن انتقال مانده");
   });
 
+  it("distinguishes input and output token prices in the Persian model table", () => {
+    const costs = fa.modelsAndEndpoints.modelsTableColumns.costs;
+    expect(costs.input).toBe("ورودی");
+    expect(costs.output).toBe("خروجی");
+  });
+
   it("explains the one-hour write fallback and zero-cost exception in both model forms", () => {
     const add = fa.addModel.advancedSettings;
     const edit = fa.modelInfoEditForm.fields.cacheWriteCost1h;
