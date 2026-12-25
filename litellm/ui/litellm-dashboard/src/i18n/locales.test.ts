@@ -147,6 +147,13 @@ describe("fa.json", () => {
     expect(fa.costOptimization.cacheLeakage.empty).toContain("مصرفی ثبت نشده است");
   });
 
+  it("preserves rollover rules for members and users", () => {
+    const member = fa.teams.memberTab.columns.currentPeriodSpend.tooltip;
+    expect(member).toContain(fa.budgetSchedule.rolloverNote);
+    expect(member).toContain(fa.budgetSchedule.neverResets.label);
+    expect(fa.users.editView.fields.rolloverCapHint).toContain("برای غیرفعال کردن انتقال مانده");
+  });
+
   it("requests only the viewer role when budget access is denied", () => {
     const viewer = fa.utils.roles.adminViewer;
     expect(viewer).toContain("فقط‌خواندنی");
