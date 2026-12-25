@@ -106,6 +106,14 @@ describe("fa.json", () => {
     }
   });
 
+  it("identifies the exact deletion scope and warns that keys stop working immediately", () => {
+    const bulk = fa.apiKeys.virtualKeysTable.bulkDelete;
+    expect(bulk.message).toContain("فقط کلیدهای فهرست بالا");
+    expect(bulk.warning).toContain("بلافاصله");
+    expect(bulk.warning).toContain("قابل بازگشت نیست");
+    expect(fa.keyDetail.keyInfoView.deleteModal.alert).toContain("بلافاصله قطع می‌شود");
+  });
+
   it("requests only the viewer role when budget access is denied", () => {
     const viewer = fa.utils.roles.adminViewer;
     expect(viewer).toContain("فقط‌خواندنی");
