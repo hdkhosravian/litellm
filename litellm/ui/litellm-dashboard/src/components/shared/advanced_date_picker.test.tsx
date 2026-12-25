@@ -4,6 +4,7 @@ import moment from "moment";
 import { describe, it, expect, vi, beforeEach, beforeAll } from "vitest";
 import { I18nextProvider } from "react-i18next";
 import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import zh from "@/i18n/locales/zh-CN.json";
 import AdvancedDatePicker from "./advanced_date_picker";
 
@@ -86,6 +87,7 @@ describe("AdvancedDatePicker", () => {
   it("updates the date range when the dashboard language changes", async () => {
     const locale = i18n.cloneInstance({ forkResourceStore: true });
     locale.addResourceBundle("zh-CN", "translation", zh);
+    locale.addResourceBundle("fa", "translation", fa);
     await locale.changeLanguage("en");
     render(
       <I18nextProvider i18n={locale}>
@@ -100,6 +102,8 @@ describe("AdvancedDatePicker", () => {
     expect(screen.getByRole("button", { name: "20 Nov 2026 - 29 Nov 2026" })).toBeInTheDocument();
     await act(() => locale.changeLanguage("zh-CN"));
     expect(screen.getByRole("button", { name: "2026年11月20日 - 2026年11月29日" })).toBeInTheDocument();
+    await act(() => locale.changeLanguage("fa"));
+    expect(screen.getByRole("button", { name: /۲۰۲۶.*۲۰۲۶/ })).toBeInTheDocument();
     await act(() => locale.changeLanguage("en"));
     expect(screen.getByRole("button", { name: "20 Nov 2026 - 29 Nov 2026" })).toBeInTheDocument();
   });

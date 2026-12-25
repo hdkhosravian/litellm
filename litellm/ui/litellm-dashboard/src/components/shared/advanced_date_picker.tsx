@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import { Calendar, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cva.config";
@@ -138,7 +139,7 @@ const AdvancedDatePicker: React.FC<AdvancedDatePickerProps> = ({
       const formatDateTime = (date: Date) => {
         if (language.startsWith("en")) return moment(date).format(showTimeRange ? "D MMM, HH:mm" : "D MMM YYYY");
         return new Intl.DateTimeFormat(
-          language,
+          dateLocale(language),
           showTimeRange
             ? { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }
             : { day: "numeric", month: "short", year: "numeric" },
@@ -159,7 +160,7 @@ const AdvancedDatePicker: React.FC<AdvancedDatePickerProps> = ({
       day: "numeric",
       ...(showTimeRange && { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }),
     };
-    return new Intl.DateTimeFormat(language, selectionDateOptions).format(date);
+    return new Intl.DateTimeFormat(dateLocale(language), selectionDateOptions).format(date);
   };
 
   // CRITICAL: Apply the same date adjustment logic as the original component
