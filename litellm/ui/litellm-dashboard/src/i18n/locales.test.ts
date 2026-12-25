@@ -114,6 +114,13 @@ describe("fa.json", () => {
     expect(fa.keyDetail.keyInfoView.deleteModal.alert).toContain("بلافاصله قطع می‌شود");
   });
 
+  it("distinguishes reversible blocking from deletion and identifies the deactivated account", () => {
+    const dialog = fa.keyDetail.keyInfoView.blockDialog;
+    expect(dialog.blockDescription).toContain("401");
+    expect(dialog.blockDescription).toContain("کلید حذف نمی‌شود");
+    expect(fa.apiKeys.keyTableColumns.status.scimBlockedTooltip).toContain("حساب کاربری مالک کلید");
+  });
+
   it("requests only the viewer role when budget access is denied", () => {
     const viewer = fa.utils.roles.adminViewer;
     expect(viewer).toContain("فقط‌خواندنی");
