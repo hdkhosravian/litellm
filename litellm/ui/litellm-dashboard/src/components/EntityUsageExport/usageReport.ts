@@ -132,7 +132,10 @@ export const buildUsageReportHtml = ({
     formatCount(row.completion_tokens),
   ];
   const locale = language.startsWith("en") ? undefined : language;
-  const range = `${dateRange.from?.toLocaleDateString(locale) ?? "-"} - ${dateRange.to?.toLocaleDateString(locale) ?? "-"}`;
+  const persian = /^fa(?:-|$)/i.test(language);
+  const calendar = persian ? { calendar: "gregory" } : undefined;
+  const day = (date?: Date) => date?.toLocaleDateString(locale, calendar) ?? "-";
+  const range = `${day(dateRange.from)} - ${day(dateRange.to)}`;
   const exportTypeLabel = t(EXPORT_TYPE_KEYS[exportType], { entityType: t(`usage.entityLabels.inline.${entityType}`) });
   const meta: readonly (readonly [string, string])[] = [
     [t("usage.export.report.meta.dateRange"), range],
@@ -140,11 +143,11 @@ export const buildUsageReportHtml = ({
     ...(selectedFilters.length > 0
       ? [[t("usage.export.report.meta.filters"), selectedFilters.join(", ")] as const]
       : []),
-    [t("usage.export.report.meta.generated"), generatedAt.toLocaleString(locale)],
+    [t("usage.export.report.meta.generated"), generatedAt.toLocaleString(locale, calendar)],
   ];
 
   return `<!DOCTYPE html>
-<html>
+<html lang="${escapeHtml(language)}" dir="${persian ? "rtl" : "ltr"}">
 <head>
 <meta charset="utf-8">
 <title>${escapeHtml(title)}</title>
@@ -160,7 +163,7 @@ export const buildUsageReportHtml = ({
   .summary .label { font-size: 11px; color: #6b7280; }
   .summary .value { font-size: 16px; font-weight: 600; font-family: ui-monospace, monospace; }
   table { width: 100%; border-collapse: collapse; font-size: 11px; }
-  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #e5e7eb; overflow-wrap: anywhere; }
+  th, td { text-align: start; padding: 4px 6px; border-bottom: 1px solid #e5e7eb; overflow-wrap: anywhere; }
   th { background: #f3f4f6; }
   thead { display: table-header-group; }
   tr { break-inside: avoid; }
@@ -169,12 +172,12 @@ export const buildUsageReportHtml = ({
 </head>
 <body>
 <h1>${escapeHtml(heading)}</h1>
-<div class="meta">${meta.map(([label, value]) => `<div><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</div>`).join("")}</div>
+<div class="meta">${meta.map(([label, value]) => `<div><strong>${escapeHtml(label)}:</strong> <bdi>${escapeHtml(value)}</bdi></div>`).join("")}</div>
 <h2>${escapeHtml(t("usage.export.report.summary.title"))}</h2>
 <div class="summary" data-testid="usage-report-summary">${summaryItems
     .map(
       ([label, value]) =>
-        `<div><div class="label">${escapeHtml(label)}</div><div class="value">${escapeHtml(value)}</div></div>`,
+        `<div><div class="label">${escapeHtml(label)}</div><div class="value" dir="ltr">${escapeHtml(value)}</div></div>`,
     )
     .join("")}</div>
 <h2>${escapeHtml(t("usage.export.report.breakdown"))}</h2>
@@ -196,7 +199,7 @@ ${
           .map(
             (row) =>
               `<tr>${cells(row)
-                .map((cell) => `<td>${escapeHtml(cell)}</td>`)
+                .map((cell) => `<td><bdi>${escapeHtml(cell)}</bdi></td>`)
                 .join("")}</tr>`,
           )
           .join("")

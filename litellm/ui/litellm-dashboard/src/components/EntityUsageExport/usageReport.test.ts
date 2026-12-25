@@ -2,6 +2,7 @@
 import type { TFunction } from "i18next";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import zh from "@/i18n/locales/zh-CN.json";
 import {
   USAGE_REPORT_MAX_ROWS,
@@ -56,6 +57,18 @@ const bodyRows = (doc: Document) =>
   [...doc.querySelectorAll("tbody tr")].map((tr) => [...tr.querySelectorAll("td")].map((cell) => cell.textContent));
 
 describe("buildUsageReportHtml", () => {
+  it("prints Persian usage right-to-left with Gregorian dates and isolated USD amounts", () => {
+    const locale = i18n.cloneInstance({ forkResourceStore: true });
+    locale.addResourceBundle("fa", "translation", fa);
+    const doc = render({ language: "fa", t: locale.getFixedT("fa"), rows: [row({ spend: 0.000123 })] });
+
+    expect(doc.documentElement.lang).toBe("fa");
+    expect(doc.documentElement.dir).toBe("rtl");
+    expect(doc.querySelector(".meta")?.textContent).toContain("۲۰۲۵");
+    expect(doc.querySelector(".summary .value")?.getAttribute("dir")).toBe("ltr");
+    expect(bodyRows(doc)[0]).toContain("$0.000123");
+  });
+
   it("localizes the printed date range and export type", () => {
     const locale = i18n.cloneInstance({ forkResourceStore: true });
     locale.addResourceBundle("zh-CN", "translation", zh);
