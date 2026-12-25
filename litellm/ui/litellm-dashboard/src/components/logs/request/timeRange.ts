@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import type { TFunction } from "i18next";
 import moment from "moment";
 
@@ -41,6 +42,6 @@ export const getTimeRangeDisplay = (
   if (diffHours >= 5 && diffHours < 25) return t("logs.request.timeRange.last24Hours");
   if (diffHours >= 25 && diffHours < 169) return t("logs.request.timeRange.last7Days");
   const monthDay = (date: moment.Moment) =>
-    date.toDate().toLocaleDateString(language, { month: "short", day: "numeric" });
+    date.toDate().toLocaleDateString(dateLocale(language), { month: "short", day: "numeric" });
   return `${monthDay(start)} - ${monthDay(now)}`;
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { dateLocale } from "@/i18n/dateLocale";
 import { useMemo } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -56,7 +57,7 @@ interface ClientUsagePanelProps {
 }
 
 const dateLabel = (date: Date | null, language: string) =>
-  date?.toLocaleDateString(language, { month: "short", day: "numeric" }) ?? "—";
+  date?.toLocaleDateString(dateLocale(language), { month: "short", day: "numeric" }) ?? "—";
 const countLabel = (value: number | null, t: TFunction) =>
   value === null ? t("usage.clientPanel.tokenBreakdown.unavailable") : value.toLocaleString();
 

@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import { useTranslation } from "react-i18next";
 import { Info } from "lucide-react";
 import { BudgetUsageProgress } from "@/components/shared/BudgetUsageProgress";
@@ -31,7 +32,7 @@ function BudgetDetails({
             {window.reset_at && (
               <span className="block opacity-75">
                 {t("apps.resetsOn", {
-                  date: new Date(window.reset_at).toLocaleDateString(i18n.resolvedLanguage, {
+                  date: new Date(window.reset_at).toLocaleDateString(dateLocale(i18n.resolvedLanguage), {
                     month: "short",
                     day: "numeric",
                     timeZone: "UTC",

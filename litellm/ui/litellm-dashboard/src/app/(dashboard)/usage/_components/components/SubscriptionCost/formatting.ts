@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import type { ParseKeys } from "i18next";
 import i18n from "@/i18n/i18n";
 import type { BillingPeriod } from "./types";
@@ -14,12 +15,12 @@ const parseLocalDay = (day: string): Date => {
 export const formatBillingPeriod = ({ start, end }: BillingPeriod, language = i18n.language): string => {
   const startDate = parseLocalDay(start);
   const endDate = parseLocalDay(end);
-  const startLabel = startDate.toLocaleDateString(language, {
+  const startLabel = startDate.toLocaleDateString(dateLocale(language), {
     month: "short",
     day: "numeric",
     year: startDate.getFullYear() !== endDate.getFullYear() ? "numeric" : undefined,
   });
-  const endLabel = endDate.toLocaleDateString(language, { month: "short", day: "numeric", year: "numeric" });
+  const endLabel = endDate.toLocaleDateString(dateLocale(language), { month: "short", day: "numeric", year: "numeric" });
   return `${startLabel} - ${endLabel}`;
 };
 

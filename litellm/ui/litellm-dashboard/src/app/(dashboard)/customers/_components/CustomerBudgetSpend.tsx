@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import { useTranslation } from "react-i18next";
 import { BudgetUsageProgress } from "@/components/shared/BudgetUsageProgress";
 import { formatUsd } from "@/app/(dashboard)/usage/_components/components/overview/overviewData";
@@ -23,7 +24,7 @@ export function CustomerBudgetWindow({
   const label = t(CUSTOMER_BUDGET_LABELS[period]);
   const reset = budget.reset_at
     ? t("customerPortal.analytics.budgetResets", {
-        date: new Date(budget.reset_at).toLocaleString(i18n.resolvedLanguage, { timeZone: "UTC" }),
+        date: new Date(budget.reset_at).toLocaleString(dateLocale(i18n.resolvedLanguage), { timeZone: "UTC" }),
       })
     : null;
   return (

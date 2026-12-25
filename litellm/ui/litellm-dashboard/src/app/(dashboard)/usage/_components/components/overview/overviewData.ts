@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import type { ParseKeys, TFunction } from "i18next";
 import type { DailyData, SpendMetrics } from "@/components/UsagePage/types";
 import i18n from "@/i18n/i18n";
@@ -94,7 +95,7 @@ const seriesKey = (index: number) => `s${index}`;
 export const formatDayLabel = (date: string, language = i18n.language): string => {
   const parsed = new Date(`${date}T00:00:00`);
   if (Number.isNaN(parsed.getTime())) return date;
-  return parsed.toLocaleDateString(language, { month: "short", day: "numeric" });
+  return parsed.toLocaleDateString(dateLocale(language), { month: "short", day: "numeric" });
 };
 
 const sortByDate = (results: readonly DailyData[]) =>

@@ -1,5 +1,6 @@
 "use client";
 
+import { dateLocale } from "@/i18n/dateLocale";
 import React, { useMemo, useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -38,7 +39,7 @@ interface ErrorsTabProps {
 const ENTITY_OPTIONS = ERROR_ENTITY_KINDS.map((kind) => ({ value: kind, labelKey: ERROR_ENTITY_LABEL[kind].plural }));
 
 const shortDate = (iso: string, language: string): string =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString(language, { month: "short", day: "numeric" });
+  new Date(`${iso}T00:00:00`).toLocaleDateString(dateLocale(language), { month: "short", day: "numeric" });
 
 const count = (value: number): string => value.toLocaleString();
 

@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import type { TFunction } from "i18next";
 import i18n from "@/i18n/i18n";
 import type { KeySpendActivityRow } from "@/components/UsagePage/dailyActivityApi";
@@ -34,7 +35,7 @@ export const classificationRatePer1kTurns = (
 export const pct = (ratio: number): string => `${formatNumberWithCommas(ratio * 100, 1)}%`;
 
 export const shortDate = (iso: string, language = i18n.language): string =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString(language, { month: "short", day: "numeric" });
+  new Date(`${iso}T00:00:00`).toLocaleDateString(dateLocale(language), { month: "short", day: "numeric" });
 
 export const compressionOf = (m: SpendMetrics): number => m.compression_savings_spend ?? 0;
 export const cachingOf = (m: SpendMetrics): number => m.prompt_caching_savings_spend ?? 0;
@@ -330,7 +331,7 @@ export const withStartAnchor = (cumulative: readonly SavingsPoint[], startLabel:
 /** "Jul 16 – Jul 23", collapsing to a single date when the range is one day. */
 export const formatRangeLabel = (from: Date | undefined, to: Date | undefined, language = i18n.language): string => {
   if (!from || !to) return "";
-  const short = (d: Date) => d.toLocaleDateString(language, { month: "short", day: "numeric" });
+  const short = (d: Date) => d.toLocaleDateString(dateLocale(language), { month: "short", day: "numeric" });
   const start = short(from);
   const end = short(to);
   return start === end ? start : `${start} – ${end}`;

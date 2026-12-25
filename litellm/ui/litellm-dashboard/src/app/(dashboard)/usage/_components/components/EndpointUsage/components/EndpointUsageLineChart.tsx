@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ChartLine } from "lucide-react";
@@ -23,7 +24,8 @@ function transformDailyDataToChart(dailyData: DailyData[], language: string): Ar
 
   dailyData.forEach((day) => {
     const date = new Date(day.date);
-    const dateStr = date.toLocaleDateString(language, {
+    const dateStr = date.toLocaleDateString(dateLocale(language), {
+      timeZone: "UTC",
       month: "short",
       day: "numeric",
     });
