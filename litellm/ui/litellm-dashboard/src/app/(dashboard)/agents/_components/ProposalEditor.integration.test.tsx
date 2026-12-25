@@ -51,6 +51,9 @@ describe("ProposalEditor", () => {
     renderWithProviders(<Editor team="team-1" agent={agent} onSent={onSent} />);
 
     expect(box("Description")).toHaveValue("Reads invoices");
+    expect(box("Description")).toHaveAttribute("dir", "auto");
+    expect(box("Model")).toHaveAttribute("dir", "ltr");
+    expect(box("Agent URL")).toHaveAttribute("dir", "ltr");
     expect(send()).toBeDisabled();
     write("Model", "new-model");
     fireEvent.click(send());

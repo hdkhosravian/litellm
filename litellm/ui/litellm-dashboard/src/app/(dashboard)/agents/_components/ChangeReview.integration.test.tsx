@@ -176,18 +176,21 @@ describe("ChangeReview", () => {
   });
 
   it("rejects only with a reason", async () => {
-    proxy(change(), () => Response.json(change({ status: "rejected", note: "Wrong model", actions: [] })));
+    const reason = "مدل اشتباه است (model-v2)";
+    proxy(change(), () => Response.json(change({ status: "rejected", note: reason, actions: [] })));
     const onAgentChanged = vi.fn();
     show(true, onAgentChanged);
     const user = userEvent.setup();
 
     const reject = await screen.findByRole("button", { name: "Reject" });
     expect(reject).toBeDisabled();
-    fireEvent.change(screen.getByRole("textbox", { name: /Note to the author/ }), { target: { value: "Wrong model" } });
+    const note = screen.getByRole("textbox", { name: /Note to the author/ });
+    expect(note).toHaveAttribute("dir", "auto");
+    fireEvent.change(note, { target: { value: reason } });
     await user.click(reject);
 
-    expect(await screen.findByText("Wrong model", { selector: "blockquote" })).toBeInTheDocument();
-    expect(sent()).toEqual([["/v1/change_requests/p1/decide", { deploy: false, note: "Wrong model" }]]);
+    expect(await screen.findByText(reason, { selector: "blockquote" })).toHaveAttribute("dir", "auto");
+    expect(sent()).toEqual([["/v1/change_requests/p1/decide", { deploy: false, note: reason }]]);
     expect(onAgentChanged).not.toHaveBeenCalled();
   });
 
