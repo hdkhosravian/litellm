@@ -1,7 +1,7 @@
 import { Bot, Loader2, UserRound } from "lucide-react";
 import React from "react";
 import ReactMarkdown from "react-markdown";
-import { messageBlocks } from "@/components/chat_ui/messageBlocks";
+import { messageBlocks } from "@/components/chat_ui/MessageBlocks";
 import { useTranslation } from "react-i18next";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { coy } from "react-syntax-highlighter/dist/esm/styles/prism";
