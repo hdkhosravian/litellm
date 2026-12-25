@@ -3229,6 +3229,10 @@
       "movedThresholds": "已将告警阈值 {{thresholds}} 从元数据移至“预算告警阈值”行"
     },
     "estimatedOutputTokens": {
+      "entity": {
+        "key": "密钥",
+        "team": "团队"
+      },
       "invalidPerModel": "请输入由正整数组成的 JSON 对象，例如 {\"gpt-4\": 4096}",
       "invalidPositive": "请输入正整数",
       "adminOnlyTooltip": "仅代理管理员可修改。此设置指定请求未提供 max_tokens 时限速器预留的输出 Token 数，这些 Token 会计入团队和组织的 TPM 窗口。",

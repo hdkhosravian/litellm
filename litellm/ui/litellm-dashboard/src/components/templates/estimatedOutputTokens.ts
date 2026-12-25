@@ -38,10 +38,17 @@ export const estimateTooltips = (
   canEdit: boolean,
   entity: "key" | "team" = "key",
   t: TFunction = i18n.t.bind(i18n),
-) => ({
-  estimate: canEdit ? t("keyDetail.estimatedOutputTokens.estimateTooltip", { entity }) : t(ADMIN_ONLY_TOOLTIP),
-  perModel: canEdit ? t("keyDetail.estimatedOutputTokens.perModelTooltip", { entity }) : t(ADMIN_ONLY_TOOLTIP),
-});
+) => {
+  if (!canEdit) {
+    const restricted = t(ADMIN_ONLY_TOOLTIP);
+    return { estimate: restricted, perModel: restricted };
+  }
+  const label = t(`keyDetail.estimatedOutputTokens.entity.${entity}`);
+  return {
+    estimate: t("keyDetail.estimatedOutputTokens.estimateTooltip", { entity: label }),
+    perModel: t("keyDetail.estimatedOutputTokens.perModelTooltip", { entity: label }),
+  };
+};
 
 export const estimateChecks = {
   perModel: {

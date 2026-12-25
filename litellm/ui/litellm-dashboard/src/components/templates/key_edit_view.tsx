@@ -129,7 +129,7 @@ function KeyEditSession({
   const canViewPolicies = !controlPlane && hasCapability(userRole, "viewPolicies");
   const canViewPrompts = !controlPlane && hasCapability(userRole, "viewPrompts");
   const canEditEstimates = userRole != null && isProxyAdminRole(userRole);
-  const estimateTooltip = estimateTooltips(canEditEstimates);
+  const estimateTooltip = estimateTooltips(canEditEstimates, "key", t);
   const form = useZodForm<KeyEditFormValues, KeyEditFormValues>(keyEditFormSchema, {
     // Refresh untouched fields without erasing the user's in-progress edits.
     values: toKeyEditFormValues(keyData),

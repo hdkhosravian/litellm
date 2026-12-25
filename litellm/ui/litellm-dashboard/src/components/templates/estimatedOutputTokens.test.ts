@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { estimateFields, estimateRules, withNormalizedEstimates } from "./estimatedOutputTokens";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
+import zh from "@/i18n/locales/zh-CN.json";
+import { estimateFields, estimateRules, estimateTooltips, withNormalizedEstimates } from "./estimatedOutputTokens";
 
 const expectRejects = async (value: unknown) =>
   expect(estimateRules.perModel.validator(null, value)).rejects.toThrow(/JSON object of positive integers/);
@@ -116,5 +119,20 @@ describe("estimateRules.positive", () => {
     await expect(estimateRules.positive.validator(null, 0)).rejects.toThrow(/positive integer/);
     await expect(estimateRules.positive.validator(null, -5)).rejects.toThrow(/positive integer/);
     await expect(estimateRules.positive.validator(null, 12.5)).rejects.toThrow(/positive integer/);
+  });
+});
+
+describe("estimateTooltips", () => {
+  it("uses the active language for key and team scope while preserving the admin restriction", () => {
+    const locale = i18n.cloneInstance({ forkResourceStore: true });
+    locale.addResourceBundle("fa", "translation", fa);
+    locale.addResourceBundle("zh-CN", "translation", zh);
+    const persian = locale.getFixedT("fa");
+    expect(estimateTooltips(true, "key", persian).estimate).toContain("این کلید");
+    expect(estimateTooltips(true, "team", persian).perModel).toContain("کلی تیم");
+    expect(estimateTooltips(true, "team", locale.getFixedT("zh-CN")).estimate).toContain("团队");
+    const restricted = estimateTooltips(false, "team", persian);
+    expect(restricted.estimate).toContain("فقط مدیر پروکسی");
+    expect(restricted.perModel).toContain("max_tokens");
   });
 });

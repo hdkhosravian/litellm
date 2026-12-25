@@ -3523,6 +3523,10 @@
       "movedThresholds": "Moved alert thresholds {{thresholds}} from metadata to the Budget Alert Thresholds rows"
     },
     "estimatedOutputTokens": {
+      "entity": {
+        "key": "key",
+        "team": "team"
+      },
       "invalidPerModel": "Enter a JSON object of positive integers, e.g. {\"gpt-4\": 4096}",
       "invalidPositive": "Enter a positive integer",
       "adminOnlyTooltip": "Only a proxy admin can change this. It sets how many output tokens the rate limiter reserves for a request that omits max_tokens, which is charged against the team and organization TPM windows.",
