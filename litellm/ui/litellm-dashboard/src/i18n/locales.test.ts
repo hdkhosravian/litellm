@@ -136,6 +136,10 @@ describe("fa.json", () => {
     expect(dialog.confirm).toContain("ابطال");
     expect(dialog.target).toContain("حذف می‌شود");
     expect(dialog.consequence).toContain("دوباره متصل نشود");
+    const chat = fa.chat.mcpCredentialsTab.revokeConfirm;
+    expect(chat.cancel).toBe(dialog.cancel);
+    expect(chat.confirm).toBe("ابطال اتصال");
+    expect(chat.description).toContain("OAuth");
   });
 
   it("requests only the viewer role when budget access is denied", () => {
