@@ -11,6 +11,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { dateLocale } from "@/i18n/dateLocale";
 import { toast } from "@/lib/toast";
 import { filterBySearchTerm } from "@/utils/searchUtils";
 
@@ -124,7 +125,7 @@ function Outdated({ onRetry }: { onRetry: () => void }) {
 }
 
 function SyncAll({ sources, discovery }: { sources: readonly Source[]; discovery: Discovery }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const active = sources.filter((s) => s.state === "active");
   const spinning = sources.some(discovery.isSyncing);
 
@@ -136,7 +137,9 @@ function SyncAll({ sources, discovery }: { sources: readonly Source[]; discovery
     const times = results.flatMap((r) => (r && "eligible" in r ? [Date.parse(r.eligible)] : []));
     const first = Math.min(...times);
     if (times.length && first - Date.now() > 30000)
-      toast.info(t("agents.discovery.queued", { time: new Date(first).toLocaleTimeString() }));
+      toast.info(
+        t("agents.discovery.queued", { time: new Date(first).toLocaleTimeString(dateLocale(i18n.resolvedLanguage)) }),
+      );
   }
 
   return (

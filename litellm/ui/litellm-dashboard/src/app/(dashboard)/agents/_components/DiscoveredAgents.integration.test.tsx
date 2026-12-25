@@ -5,6 +5,7 @@ import { renderWithProviders } from "@/../tests/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { toAgent } from "@/components/agents/types";
 import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import zhCN from "@/i18n/locales/zh-CN.json";
 import { toast } from "@/lib/toast";
 import { DiscoveredAgents } from "./DiscoveredAgents";
@@ -509,7 +510,14 @@ describe("Scanning from the table", () => {
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith(words));
   });
 
-  it("says when a sync will happen if the cloud asked to wait", async () => {
+  it.each([
+    ["en", "Sync", "Will sync at {{time}}"],
+    ["fa", "همگام‌سازی", "در {{time}} همگام‌سازی می‌شود"],
+    ["zh-CN", "同步", "将于 {{time}} 同步"],
+  ])("shows the delayed bulk sync time in %s", async (language, sync, message) => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    i18n.addResourceBundle("zh-CN", "translation", zhCN);
+    await i18n.changeLanguage(language);
     const later = new Date(Date.now() + 600_000).toISOString();
     serve({
       listed: [agent("a")],
@@ -517,8 +525,8 @@ describe("Scanning from the table", () => {
     });
     open();
     await rowOf("a");
-    await userEvent.setup().click(screen.getByRole("button", { name: "Sync" }));
-    const words = `Will sync at ${new Date(later).toLocaleTimeString()}`;
+    await userEvent.setup().click(screen.getByRole("button", { name: sync }));
+    const words = message.replace("{{time}}", new Date(later).toLocaleTimeString(language));
     await waitFor(() => expect(toast.info).toHaveBeenCalledWith(words));
   });
 

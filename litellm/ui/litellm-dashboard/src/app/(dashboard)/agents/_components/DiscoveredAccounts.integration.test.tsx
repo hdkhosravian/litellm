@@ -4,6 +4,7 @@ import { useState } from "react";
 import { renderWithProviders } from "@/../tests/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import zhCN from "@/i18n/locales/zh-CN.json";
 import { DiscoveredAccounts } from "./DiscoveredAccounts";
 import { useDiscovery } from "./useDiscovery";
@@ -60,7 +61,7 @@ async function open(sources: object[] = [finance], { canWrite = true, stopped = 
     return Response.json(listing ? { ...health, rows: [], next: null } : health);
   }) satisfies typeof fetch);
   renderWithProviders(<Accounts canWrite={canWrite} />);
-  await userEvent.setup().click(await screen.findByRole("button", { name: /Accounts|账户/ }));
+  await userEvent.setup().click(await screen.findByRole("button", { name: /Accounts|账户|حساب‌ها/ }));
   return server;
 }
 
@@ -150,12 +151,21 @@ describe("Cloud accounts", () => {
     expect(JSON.parse(String(server.write.mock.calls[1][1]?.body))).toEqual({ revision: 9, state: "paused" });
   });
 
-  it("syncs one account and says when a delayed sync will happen", async () => {
+  it.each([
+    ["en", "Sync Finance", "Will sync at {{time}}"],
+    ["fa", "همگام‌سازی Finance", "در {{time}} همگام‌سازی می‌شود"],
+    ["zh-CN", "同步 Finance", "将于 {{time}} 同步"],
+  ])("shows the delayed account sync time in %s", async (language, sync, message) => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    i18n.addResourceBundle("zh-CN", "translation", zhCN);
+    await i18n.changeLanguage(language);
     const later = new Date(Date.now() + 600_000).toISOString();
     const server = await open([{ ...finance, eligible: later }]);
     server.write.mockImplementation(async () => Response.json({ eligible: later }, { status: 202 }));
-    fireEvent.click(await button("Sync Finance"));
-    expect(await within(panel()).findByText(`Will sync at ${new Date(later).toLocaleTimeString()}`)).toBeVisible();
+    fireEvent.click(await button(sync));
+    expect(
+      await within(panel()).findByText(message.replace("{{time}}", new Date(later).toLocaleTimeString(language))),
+    ).toBeVisible();
     expect(sent(server).url).toMatch(/\/sources\/finance\/sync$/);
   });
 
@@ -182,7 +192,7 @@ describe("Cloud accounts", () => {
     expect(await within(panel()).findByText("Can't reach the gateway")).toBeVisible();
     server.write.mockImplementationOnce(async () => Response.json({ eligible: later }, { status: 202 }));
     fireEvent.click(await button("Sync Finance"));
-    expect(await within(panel()).findByText(`Will sync at ${new Date(later).toLocaleTimeString()}`)).toBeVisible();
+    expect(await within(panel()).findByText(`Will sync at ${new Date(later).toLocaleTimeString("en")}`)).toBeVisible();
     expect(within(panel()).queryByText("Can't reach the gateway")).not.toBeInTheDocument();
     // A screen reader announces a change inside a region only if the region was there before it.
     expect(within(panel()).getAllByRole("status")).toEqual(notes);

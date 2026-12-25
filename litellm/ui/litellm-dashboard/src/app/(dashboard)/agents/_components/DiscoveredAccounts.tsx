@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Logo } from "@/components/molecules/logo/Logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { dateLocale } from "@/i18n/dateLocale";
 import { cn } from "@/lib/cva.config";
 import { accountStatus, CLOUDS, scopeOf, type Tone } from "./discoveryRows";
 import type { Source } from "./discoveryTypes";
@@ -32,7 +33,7 @@ interface RowProps {
 }
 
 function AccountActions({ source, discovery, controls }: RowProps & { controls: Controls }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { paused, busy, problem, toggle, dismiss } = usePauseResume(source, controls);
   const result = discovery.syncResult(source.source_id);
   const syncing = discovery.isSyncing(source);
@@ -43,7 +44,8 @@ function AccountActions({ source, discovery, controls }: RowProps & { controls: 
   const later = result && "eligible" in result && !syncing ? result.eligible : undefined;
   const note = refused
     ? t(`agents.discovery.errors.${refused}`)
-    : later && t("agents.discovery.queued", { time: new Date(later).toLocaleTimeString() });
+    : later &&
+      t("agents.discovery.queued", { time: new Date(later).toLocaleTimeString(dateLocale(i18n.resolvedLanguage)) });
 
   return (
     <>
