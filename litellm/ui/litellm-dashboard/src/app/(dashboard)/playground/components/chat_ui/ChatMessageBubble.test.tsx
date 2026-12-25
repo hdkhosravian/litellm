@@ -117,9 +117,11 @@ describe("ChatMessageBubble", () => {
   });
 
   it("isolates technical content from neighboring Persian and English blocks", () => {
-    const content = "وضعیت درخواست\n\n- Completed\n- پاسخ آماده است\n\n`req-123/abc`";
+    const content = "# نتیجه\n\n## Request details\n\nوضعیت درخواست\n\n- Completed\n- پاسخ آماده است\n\n`req-123/abc`";
     render(<ChatMessageBubble {...defaultProps} message={{ role: "assistant", content }} />);
 
+    expect(screen.getByRole("heading", { name: "نتیجه", level: 1 })).toHaveAttribute("dir", "auto");
+    expect(screen.getByRole("heading", { name: "Request details", level: 2 })).toHaveAttribute("dir", "auto");
     expect(screen.getByText("وضعیت درخواست")).toHaveAttribute("dir", "auto");
     expect(screen.getByText("Completed")).toHaveAttribute("dir", "auto");
     expect(screen.getByText("پاسخ آماده است")).toHaveAttribute("dir", "auto");
