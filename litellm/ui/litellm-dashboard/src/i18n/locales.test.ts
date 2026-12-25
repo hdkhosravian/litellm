@@ -121,6 +121,15 @@ describe("fa.json", () => {
     expect(fa.apiKeys.keyTableColumns.status.scimBlockedTooltip).toContain("حساب کاربری مالک کلید");
   });
 
+  it("requires finite nonnegative budgets and distinguishes the two reset policies", () => {
+    const keys = fa.apiKeys.virtualKeysTable.bulkEdit;
+    const team = fa.teams.virtualKeysTable.bulkActions;
+    expect(keys.invalidBudget).toContain("متناهی و بزرگ‌تر از یا برابر با صفر");
+    expect(team.invalid.budget).toBe(keys.invalidBudget);
+    expect(keys.descriptions.budget).toContain("دورهٔ بازنشانی انتخاب‌شده");
+    expect(team.descriptions.budget).toContain("دورهٔ بازنشانی هر کلید تغییر نمی‌کند");
+  });
+
   it("requests only the viewer role when budget access is denied", () => {
     const viewer = fa.utils.roles.adminViewer;
     expect(viewer).toContain("فقط‌خواندنی");
