@@ -1,7 +1,7 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 import { useEffect, useRef } from "react";
-import { DateCell, formatCellDate, IdentityCell } from "@/components/shared/table_cells";
+import { DateCell, IdentityCell } from "@/components/shared/table_cells";
 import { StateBadge } from "./ChangeFeedback";
 import type { stateKey } from "./changeRequests";
 
@@ -12,6 +12,7 @@ export type ChangeRow = {
   state: ReturnType<typeof stateKey>;
   author: string;
   createdAt: string;
+  dateLabel: string;
   focused: boolean;
   open: () => void;
 };
@@ -32,8 +33,8 @@ export function getChangeColumns(t: TFunction<"translation", "agents.changes">):
           subtitle={
             <span className="flex flex-col wrap-anywhere whitespace-normal">
               {row.original.subtitle}
-              <span className="font-sans sm:hidden">{row.original.author}</span>
-              <span className="font-sans sm:hidden">{formatCellDate(new Date(row.original.createdAt), "date")}</span>
+              <bdi className="font-sans sm:hidden">{row.original.author}</bdi>
+              <bdi className="font-sans sm:hidden">{row.original.dateLabel}</bdi>
             </span>
           }
           onClick={row.original.open}
@@ -48,6 +49,7 @@ export function getChangeColumns(t: TFunction<"translation", "agents.changes">):
     {
       accessorKey: "author",
       header: t("columns.by"),
+      cell: ({ row }) => <bdi>{row.original.author}</bdi>,
       meta: WIDE_ONLY,
     },
     {
@@ -65,7 +67,7 @@ function RowTitle({ title, focused }: { title: string; focused: boolean }) {
     if (focused) ref.current?.closest("button")?.focus();
   }, [focused]);
   return (
-    <span ref={ref} title={title}>
+    <span ref={ref} title={title} dir="auto">
       {title}
     </span>
   );

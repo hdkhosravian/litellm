@@ -25,7 +25,7 @@ type ChangeListProps = Viewer & {
 };
 
 export function ChangeList({ admin, userId, status, resourceId, focusId, onSelect }: ChangeListProps) {
-  const { t } = useTranslation("translation", { keyPrefix: "agents.changes" });
+  const { t, i18n } = useTranslation("translation", { keyPrefix: "agents.changes" });
   const client = useQueryClient();
   const page = useChanges({ status, resourceId });
   const rows = page.data?.pages.flatMap((part) => part.items) ?? [];
@@ -47,12 +47,13 @@ export function ChangeList({ admin, userId, status, resourceId, focusId, onSelec
       state: stateKey(row, resourceId ? newest : undefined),
       author: people.author(row.created_by),
       createdAt: row.created_at,
+      dateLabel: formatCellDate(new Date(row.created_at), "date", "local", i18n.language),
       focused: focusId === row.id,
       open: () => onSelect(row.id, newest),
     }),
   );
   const rowLabel = (row: ChangeRow) =>
-    [row.title, row.subtitle, t(row.state), row.author, formatCellDate(new Date(row.createdAt), "date")]
+    [row.title, row.subtitle, t(row.state), row.author, row.dateLabel]
       .filter(Boolean)
       .join(" ");
   return (

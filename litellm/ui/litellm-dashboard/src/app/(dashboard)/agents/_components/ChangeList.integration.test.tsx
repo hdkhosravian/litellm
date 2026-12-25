@@ -1,6 +1,9 @@
 import userEvent from "@testing-library/user-event";
+import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, renderWithProviders, screen, testQueryClient, waitFor } from "@/../tests/test-utils";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import { ChangeList } from "./ChangeList";
 
 const network = vi.fn<typeof fetch>();
@@ -34,6 +37,27 @@ afterEach(() => {
 });
 
 describe("ChangeList", () => {
+  it("uses the provider's Gregorian date in both the compact and wide layouts", async () => {
+    const locale = i18n.cloneInstance({ forkResourceStore: true });
+    locale.addResourceBundle("fa", "translation", fa);
+    await locale.changeLanguage("fa");
+    const date = new Date(2026, 8, 1, 12);
+    network.mockResolvedValue(page([row("p1", { created_at: date.toISOString() })]));
+    renderWithProviders(
+      <I18nextProvider i18n={locale}>
+        <ChangeList admin={false} userId="alex" status="proposed" onSelect={vi.fn()} />
+      </I18nextProvider>,
+    );
+
+    const label = new Intl.DateTimeFormat("fa", {
+      calendar: "gregory",
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }).format(date);
+    expect(await screen.findAllByText(label)).toHaveLength(2);
+  });
+
   it("names the agent, never by its ID, says who asked and opens the chosen change", async () => {
     const created = row("p2", { resource_id: "new-id", agent_name: null, kind: "proposal_create" });
     const deleted = row("p3", { resource_id: "gone-id", agent_name: null });
