@@ -154,6 +154,16 @@ describe("fa.json", () => {
     expect(fa.users.editView.fields.rolloverCapHint).toContain("برای غیرفعال کردن انتقال مانده");
   });
 
+  it("explains the one-hour write fallback and zero-cost exception in both model forms", () => {
+    const add = fa.addModel.advancedSettings;
+    const edit = fa.modelInfoEditForm.fields.cacheWriteCost1h;
+    expect(add.cacheWriteCost1hPlaceholder).toBe(edit.placeholder);
+    for (const hint of [add.cacheWriteCost1hHint, edit.description]) {
+      expect(hint).toContain("هزینهٔ نوشتن در کش صفر باشد، نرخ صفر است");
+      expect(hint).toContain("دو برابر هزینهٔ ورودی و ۱٫۶ برابر هزینهٔ نوشتن در کش");
+    }
+  });
+
   it("requests only the viewer role when budget access is denied", () => {
     const viewer = fa.utils.roles.adminViewer;
     expect(viewer).toContain("فقط‌خواندنی");
