@@ -130,6 +130,14 @@ describe("fa.json", () => {
     expect(team.descriptions.budget).toContain("دورهٔ بازنشانی هر کلید تغییر نمی‌کند");
   });
 
+  it("separates cancellation from revoking a stored MCP credential", () => {
+    const dialog = fa.mcpServers.serverUserCredentialsPanel.revokeDialog;
+    expect(dialog.cancel).toBe("انصراف");
+    expect(dialog.confirm).toContain("ابطال");
+    expect(dialog.target).toContain("حذف می‌شود");
+    expect(dialog.consequence).toContain("دوباره متصل نشود");
+  });
+
   it("requests only the viewer role when budget access is denied", () => {
     const viewer = fa.utils.roles.adminViewer;
     expect(viewer).toContain("فقط‌خواندنی");
