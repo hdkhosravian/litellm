@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -47,7 +48,7 @@ export function SkillRefreshSchedule({ accessToken }: { accessToken: string }) {
   });
   const current = schedule.data;
   const when = (value: string | null | undefined) =>
-    value ? new Date(value).toLocaleString(i18n.language) : t("skills.autoRefresh.never");
+    value ? new Date(value).toLocaleString(dateLocale(i18n.language)) : t("skills.autoRefresh.never");
 
   return (
     <section aria-label={t("skills.autoRefresh.title")} className="my-4 rounded-md border p-4">

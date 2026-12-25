@@ -1,5 +1,6 @@
 "use client";
 
+import { dateLocale } from "@/i18n/dateLocale";
 import type { ParseKeys } from "i18next";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -114,7 +115,7 @@ export function DashboardResources({ children }: { children?: ReactNode }) {
             >
               <span className="line-clamp-2">{post.title}</span>
               <time dateTime={post.date} className="shrink-0 text-[11px] text-muted-foreground">
-                {new Date(`${post.date}T00:00:00`).toLocaleDateString(i18n.language, {
+                {new Date(`${post.date}T00:00:00`).toLocaleDateString(dateLocale(i18n.language), {
                   month: "short",
                   day: "numeric",
                 })}

@@ -1,5 +1,6 @@
 "use client";
 
+import { dateLocale } from "@/i18n/dateLocale";
 import React, { useState, useEffect, useRef } from "react";
 import { Pencil, Trash2, Clock3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -153,7 +154,7 @@ const ConversationRow: React.FC<ConversationRowProps> = ({ conv, isActive, onSel
               <span dir="auto" className="block truncate">{title}</span>
               <span className="moyai-chat-conversation-meta block truncate text-xs font-normal text-muted-foreground">
                 <bdi dir="ltr">{conv.model}</bdi> ·{" "}
-                {new Date(conv.updatedAt).toLocaleDateString(i18n.language, { month: "short", day: "numeric" })}
+                {new Date(conv.updatedAt).toLocaleDateString(dateLocale(i18n.language), { month: "short", day: "numeric" })}
               </span>
             </span>
           </Button>

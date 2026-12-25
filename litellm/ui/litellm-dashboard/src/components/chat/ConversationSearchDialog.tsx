@@ -1,5 +1,6 @@
 "use client";
 
+import { dateLocale } from "@/i18n/dateLocale";
 import React, { useState } from "react";
 import { MessageSquare, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -73,7 +74,7 @@ const ConversationSearchDialog: React.FC<ConversationSearchDialogProps> = ({
                   <MessageSquare className="h-4 w-4 text-muted-foreground shrink-0" />
                   <span dir="auto" className="text-start text-[13px] flex-1 truncate">{title}</span>
                   <span className="text-[11px] text-muted-foreground shrink-0 ms-auto">
-                    {new Date(conv.updatedAt).toLocaleDateString(i18n.language, { month: "short", day: "numeric" })}
+                    {new Date(conv.updatedAt).toLocaleDateString(dateLocale(i18n.language), { month: "short", day: "numeric" })}
                   </span>
                 </Button>
               );

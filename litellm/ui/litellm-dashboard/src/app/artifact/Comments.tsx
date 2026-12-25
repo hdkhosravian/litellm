@@ -1,5 +1,6 @@
 "use client";
 
+import { dateLocale } from "@/i18n/dateLocale";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Check, MessageSquare, MessageSquarePlus, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useState, useMemo, type RefObject } from "react";
@@ -173,7 +174,7 @@ function Author({ comment }: { comment: Comment }) {
         {name}
       </strong>
       <time className="shrink-0 text-xs text-muted-foreground" dateTime={comment.created_at}>
-        {new Date(comment.created_at).toLocaleString(i18n.language, timestamp)}
+        {new Date(comment.created_at).toLocaleString(dateLocale(i18n.language), timestamp)}
       </time>
     </div>
   );

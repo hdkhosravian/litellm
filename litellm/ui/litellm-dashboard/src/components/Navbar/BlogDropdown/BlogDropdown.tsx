@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import { useBlogPostsHidden } from "@/app/(dashboard)/hooks/blogPosts/useBlogPostsHidden";
 import { useBlogPosts, type BlogPost } from "@/app/(dashboard)/hooks/blogPosts/useBlogPosts";
 import { NAV_PRODUCT_LINK_CLASS } from "@/components/Navbar/navProductLinkClass";
@@ -15,7 +16,7 @@ import { useTranslation } from "react-i18next";
 
 function formatDate(dateStr: string, language: string): string {
   const date = new Date(dateStr + "T00:00:00");
-  return date.toLocaleDateString(language, {
+  return date.toLocaleDateString(dateLocale(language), {
     month: "short",
     day: "numeric",
     year: "numeric",

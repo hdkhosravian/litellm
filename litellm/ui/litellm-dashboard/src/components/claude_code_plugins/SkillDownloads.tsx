@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import { useInfiniteQuery, useMutation, type QueryFunctionContext } from "@tanstack/react-query";
 import { downloadBlob } from "@/components/EntityUsageExport/utils";
 import { RefreshCw } from "lucide-react";
@@ -129,7 +130,7 @@ export function SkillDownloads({ skill, accessToken }: SkillDownloadsProps) {
               <TableRow key={event.id}>
                 <TableCell>
                   <time dateTime={event.downloaded_at}>
-                    {new Date(event.downloaded_at).toLocaleString(i18n.language)}
+                    {new Date(event.downloaded_at).toLocaleString(dateLocale(i18n.language))}
                   </time>
                 </TableCell>
                 <TableCell>
