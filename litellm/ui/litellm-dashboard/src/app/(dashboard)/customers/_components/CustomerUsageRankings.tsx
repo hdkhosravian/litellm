@@ -3,11 +3,7 @@
 import type { ParseKeys } from "i18next";
 import { useTranslation } from "react-i18next";
 import { ChevronRight, Search } from "lucide-react";
-import {
-  type UsageMetric,
-  formatCompact,
-  formatUsd,
-} from "@/app/(dashboard)/usage/_components/components/overview/overviewData";
+import { type UsageMetric, formatUsd } from "@/app/(dashboard)/usage/_components/components/overview/overviewData";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -100,8 +96,11 @@ export default function CustomerUsageRankings({
                       onClick={() => onDrillDown?.("teams", row.id)}
                       className="flex max-w-full items-center gap-2 text-start font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
                     >
-                      <span className="truncate">{row.label}</span>
-                      <ChevronRight aria-hidden="true" className="rtl:-scale-x-100 size-3.5 shrink-0 text-muted-foreground" />
+                      <bdi className="truncate">{row.label}</bdi>
+                      <ChevronRight
+                        aria-hidden="true"
+                        className="rtl:-scale-x-100 size-3.5 shrink-0 text-muted-foreground"
+                      />
                     </button>
                   ) : (
                     <span className="flex min-w-0 items-center gap-3" title={row.label}>
@@ -109,7 +108,7 @@ export default function CustomerUsageRankings({
                         <ModelMark model={row.id} color={colorForModel(row.id, colorByModel)} />
                       )}
                       <span className="min-w-0">
-                        <span className="block truncate font-medium">{row.label}</span>
+                        <bdi className="block truncate font-medium">{row.label}</bdi>
                         {dimension === "models" && providerForModel(row.id) && (
                           <span className="block text-xs text-muted-foreground">
                             {t("usage.breakdown.byProvider", { provider: providerForModel(row.id) })}
@@ -142,16 +141,16 @@ export default function CustomerUsageRankings({
                   <bdi dir="ltr">{formatUsd(row.spend)}</bdi>
                 </TableCell>
                 <TableCell
-                  title={row.tokens.toLocaleString()}
+                  title={t("format.number", { val: row.tokens })}
                   className={cn("text-end tabular-nums", metric !== "tokens" && "text-muted-foreground")}
                 >
-                  {formatCompact(row.tokens)}
+                  <bdi>{t("format.compactNumber", { val: row.tokens })}</bdi>
                 </TableCell>
                 <TableCell
-                  title={row.requests.toLocaleString()}
+                  title={t("format.number", { val: row.requests })}
                   className={cn("pe-0 text-end tabular-nums", metric !== "requests" && "text-muted-foreground")}
                 >
-                  {formatCompact(row.requests)}
+                  <bdi>{t("format.compactNumber", { val: row.requests })}</bdi>
                 </TableCell>
               </TableRow>
             ))}
