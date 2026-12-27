@@ -104,8 +104,8 @@ export function ModelBarChart({
 
   const formatMetric = (row: ModelPromptCachingRow): string => {
     if (barMetric === BarMetric.HitRate) return formatCacheHitRate(row.hitRate, "—", i18n.language);
-    if (barMetric === BarMetric.UncachedTokens) return formatCompact(row.uncachedTokens);
-    return row.estMissedSavings === null ? "—" : formatCompactUsd(row.estMissedSavings);
+    if (barMetric === BarMetric.UncachedTokens) return formatCompact(row.uncachedTokens, i18n.language);
+    return row.estMissedSavings === null ? "—" : formatCompactUsd(row.estMissedSavings, i18n.language);
   };
 
   const getMetricColumnLabel = (): string => {
@@ -148,16 +148,16 @@ export function ModelBarChart({
             </div>
           ) : (
             <div className="flex h-full items-center justify-between text-[11px] text-muted-foreground tabular-nums">
-              <span>{0}</span>
+              <span>{(0).toLocaleString(i18n.language)}</span>
               <span>
                 {barMetric === BarMetric.UncachedTokens
-                  ? formatCompact(maxMetricValue / 2)
-                  : formatCompactUsd(maxMetricValue / 2)}
+                  ? formatCompact(maxMetricValue / 2, i18n.language)
+                  : formatCompactUsd(maxMetricValue / 2, i18n.language)}
               </span>
               <span>
                 {barMetric === BarMetric.UncachedTokens
-                  ? formatCompact(maxMetricValue)
-                  : formatCompactUsd(maxMetricValue)}
+                  ? formatCompact(maxMetricValue, i18n.language)
+                  : formatCompactUsd(maxMetricValue, i18n.language)}
               </span>
             </div>
           )}

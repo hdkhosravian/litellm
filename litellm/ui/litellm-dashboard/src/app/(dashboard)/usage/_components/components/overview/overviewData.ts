@@ -247,15 +247,23 @@ export const dailyTotals = (results: readonly DailyData[], language = i18n.langu
 export const formatUsd = (value: number, digits = 2): string =>
   `$${value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 
-export const formatCompactUsd = (value: number): string => {
-  if (value === 0) return "$0";
-  if (Math.abs(value) < 100) return `$${value.toFixed(2)}`;
-  if (Math.abs(value) < 1000) return `$${value.toFixed(0)}`;
-  return `$${Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(value)}`;
+export const formatCompactUsd = (value: number, language = "en-US"): string => {
+  const compact = Math.abs(value) >= 1000;
+  const digits = value !== 0 && Math.abs(value) < 100 ? 2 : 0;
+  if (language.startsWith("en")) {
+    return `$${compact ? formatCompact(value) : value.toFixed(digits)}`;
+  }
+
+  const precision: Intl.NumberFormatOptions = compact
+    ? { notation: "compact", maximumFractionDigits: 1 }
+    : { minimumFractionDigits: digits, maximumFractionDigits: digits };
+  // Match the existing toFixed rounding before substituting localized digits.
+  const rounded = compact ? value : Number(value.toFixed(digits));
+  return rounded.toLocaleString(language, { style: "currency", currency: "USD", ...precision });
 };
 
-export const formatCompact = (value: number): string =>
-  Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(value);
+export const formatCompact = (value: number, language = "en-US"): string =>
+  Intl.NumberFormat(language, { notation: "compact", maximumFractionDigits: 1 }).format(value);
 
 export interface OverviewTotals {
   spend: number;

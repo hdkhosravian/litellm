@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { DailyData } from "@/components/UsagePage/types";
 import {
   bucketSeries,
+  formatCompact,
+  formatCompactUsd,
   bucketTotals,
   colorForModel,
   labelForDate,
@@ -232,5 +234,20 @@ describe("daily key stacks", () => {
       [80, 70],
     ]);
     expect([...bucketTotals(result).values()]).toEqual([100, 150]);
+  });
+});
+
+describe("compact usage metrics", () => {
+  it("uses the chosen language and preserves the USD precision thresholds", () => {
+    expect(formatCompact(1_000_000, "fa")).toMatch(/۱\s*میلیون/);
+    expect(formatCompact(1_000_000, "zh-CN")).toBe("100万");
+    expect(formatCompactUsd(0, "fa")).toContain("$۰");
+    expect(formatCompactUsd(1.005, "fa")).toContain("$۱٫۰۰");
+    expect(formatCompactUsd(100.5, "fa")).toContain("$۱۰۱");
+    expect(formatCompactUsd(1_500, "fa")).toContain("۱٫۵");
+    expect(formatCompactUsd(0)).toBe("$0");
+    expect(formatCompactUsd(1.005)).toBe("$1.00");
+    expect(formatCompactUsd(100.5)).toBe("$101");
+    expect(formatCompactUsd(1_500)).toBe("$1.5K");
   });
 });

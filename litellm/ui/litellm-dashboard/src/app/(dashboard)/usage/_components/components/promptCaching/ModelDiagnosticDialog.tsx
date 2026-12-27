@@ -235,8 +235,8 @@ export function ModelDiagnosticDialog({
                   </div>
                   <div className="mt-0.5 text-[11px] text-muted-foreground">
                     {t("usage.pageView.promptCaching.dialogInputShareHint", {
-                      read: formatCompact(model.cacheReadTokens),
-                      total: formatCompact(model.promptTokens),
+                      read: formatCompact(model.cacheReadTokens, i18n.language),
+                      total: formatCompact(model.promptTokens, i18n.language),
                     })}
                   </div>
                 </div>
@@ -244,10 +244,10 @@ export function ModelDiagnosticDialog({
                   <div className="text-xs text-muted-foreground">
                     {t("usage.pageView.promptCaching.dialogCacheWriteTokens")}
                   </div>
-                  <div className="mt-1 text-xl font-semibold tabular-nums">{formatCompact(model.cacheWriteTokens)}</div>
+                  <div className="mt-1 text-xl font-semibold tabular-nums">{formatCompact(model.cacheWriteTokens, i18n.language)}</div>
                   <div className="mt-0.5 text-[11px] text-muted-foreground">
                     {t("usage.pageView.promptCaching.dialogRequestsHint", {
-                      requests: model.requests.toLocaleString(),
+                      requests: model.requests.toLocaleString(i18n.language),
                       days: model.activeDays,
                     })}
                   </div>
@@ -257,11 +257,11 @@ export function ModelDiagnosticDialog({
                     {t("usage.pageView.promptCaching.kpiEstMissedSavings")}
                   </div>
                   <div className="mt-1 text-xl font-semibold text-amber-600 tabular-nums">
-                    {model.estMissedSavings === null ? "—" : formatCompactUsd(model.estMissedSavings)}
+                    {model.estMissedSavings === null ? "—" : formatCompactUsd(model.estMissedSavings, i18n.language)}
                   </div>
                   <div className="mt-0.5 text-[11px] text-muted-foreground">
                     {t("usage.pageView.promptCaching.kpiEstMissedSavingsHint", {
-                      realized: formatCompactUsd(model.realizedSavings),
+                      realized: formatCompactUsd(model.realizedSavings, i18n.language),
                     })}
                   </div>
                 </div>
@@ -301,7 +301,7 @@ export function ModelDiagnosticDialog({
                               {formatCacheHitRate(k.hitRate, "—", i18n.language)}
                             </TableCell>
                             <TableCell className="text-end text-xs tabular-nums">
-                              {formatCompact(k.uncachedTokens)}
+                              {formatCompact(k.uncachedTokens, i18n.language)}
                             </TableCell>
                           </TableRow>
                         ))}

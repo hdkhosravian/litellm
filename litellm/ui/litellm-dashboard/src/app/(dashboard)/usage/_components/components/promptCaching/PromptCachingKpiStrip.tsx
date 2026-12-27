@@ -87,14 +87,14 @@ export function PromptCachingKpiStrip({
       >
         <Stat
           label={t("usage.pageView.promptCaching.kpiUncachedTokens")}
-          value={loading ? null : formatCompact(analytics.summary.totalUncachedTokens)}
+          value={loading ? null : formatCompact(analytics.summary.totalUncachedTokens, i18n.language)}
           pending={loading}
           hint={
             loading
               ? undefined
               : t("usage.pageView.promptCaching.kpiUncachedTokensHint", {
-                  read: formatCompact(analytics.summary.totalCacheReadTokens),
-                  write: formatCompact(analytics.summary.totalCacheWriteTokens),
+                  read: formatCompact(analytics.summary.totalCacheReadTokens, i18n.language),
+                  write: formatCompact(analytics.summary.totalCacheWriteTokens, i18n.language),
                 })
           }
         />
@@ -108,13 +108,13 @@ export function PromptCachingKpiStrip({
       >
         <Stat
           label={t("usage.pageView.promptCaching.kpiEstMissedSavings")}
-          value={loading ? null : formatCompactUsd(analytics.summary.totalEstMissedSavings)}
+          value={loading ? null : formatCompactUsd(analytics.summary.totalEstMissedSavings, i18n.language)}
           pending={loading}
           hint={
             loading
               ? undefined
               : t("usage.pageView.promptCaching.kpiEstMissedSavingsHint", {
-                  realized: formatCompactUsd(analytics.summary.totalRealizedSavings),
+                  realized: formatCompactUsd(analytics.summary.totalRealizedSavings, i18n.language),
                 })
           }
         />

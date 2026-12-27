@@ -291,6 +291,8 @@ describe("PromptCachingTab", () => {
     expect(screen.getAllByText(tick).length).toBeGreaterThan(0);
     const row = screen.getByRole("row", { name: /gemini-hydrogen/ });
     expect(within(row).getByText(rate)).toBeInTheDocument();
+    const tokens = (1_000_000).toLocaleString(language, { notation: "compact", maximumFractionDigits: 1 });
+    expect(within(row).getByText(tokens, { normalizer: (text) => text })).toBeInTheDocument();
     fireEvent.click(within(row).getByRole("button", { name: "usage.pageView.promptCaching.inspect" }));
     expect(within(screen.getByRole("dialog")).getAllByText(rate).length).toBeGreaterThan(0);
   });

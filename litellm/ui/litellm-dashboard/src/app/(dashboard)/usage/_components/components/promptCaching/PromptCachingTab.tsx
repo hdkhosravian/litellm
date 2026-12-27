@@ -708,17 +708,17 @@ export default function PromptCachingTab({
                       </span>
                     )}
                   </TableCell>
-                  <TableCell className="text-end text-xs tabular-nums">{formatCompact(row.promptTokens)}</TableCell>
+                  <TableCell className="text-end text-xs tabular-nums">{formatCompact(row.promptTokens, i18n.language)}</TableCell>
                   <TableCell className="text-end text-xs tabular-nums">
-                    {formatCompact(row.cacheReadTokens)}
+                    {formatCompact(row.cacheReadTokens, i18n.language)}
                   </TableCell>
                   <TableCell className="text-end text-xs tabular-nums">
-                    {formatCompact(row.cacheWriteTokens)}
+                    {formatCompact(row.cacheWriteTokens, i18n.language)}
                   </TableCell>
-                  <TableCell className="text-end text-xs tabular-nums">{formatCompact(row.uncachedTokens)}</TableCell>
+                  <TableCell className="text-end text-xs tabular-nums">{formatCompact(row.uncachedTokens, i18n.language)}</TableCell>
                   <TableCell className="text-end text-xs font-medium tabular-nums">
                     <span className={(row.estMissedSavings ?? 0) >= 100 ? "text-amber-600" : "text-muted-foreground"}>
-                      {row.estMissedSavings === null ? "—" : formatCompactUsd(row.estMissedSavings)}
+                      {row.estMissedSavings === null ? "—" : formatCompactUsd(row.estMissedSavings, i18n.language)}
                     </span>
                   </TableCell>
                   <TableCell className="text-end whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
