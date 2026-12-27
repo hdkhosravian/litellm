@@ -185,6 +185,7 @@ export default function MCPToolSearchSettings({ accessToken }: MCPToolSearchSett
                   {({ value, onChange, id }) => (
                     <div className="w-full">
                       <Slider
+                        thumbLabel={t("mcpServers.toolSearchSettings.fields.similarityThreshold.label")}
                         id={id}
                         min={0}
                         max={1}

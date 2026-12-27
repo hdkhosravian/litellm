@@ -322,6 +322,7 @@ export default function MCPSemanticFilterSettings({ accessToken }: MCPSemanticFi
                           {({ value, onChange, id }) => (
                             <div className="w-full">
                               <Slider
+                                thumbLabel={t("mcpServers.semanticFilterSettings.fields.similarityThreshold.label")}
                                 id={id}
                                 min={0}
                                 max={1}

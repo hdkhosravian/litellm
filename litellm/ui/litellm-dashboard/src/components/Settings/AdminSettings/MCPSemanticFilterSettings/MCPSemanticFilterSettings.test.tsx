@@ -117,6 +117,23 @@ describe("MCPSemanticFilterSettings", () => {
     } as any);
   });
 
+  it("names the threshold slider and exposes keyboard changes", async ({ onTestFinished }) => {
+    // Base UI hides edge-aligned thumbs until the control has a measurable width.
+    const bounds = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      return new DOMRect(0, 0, this.dataset.slot === "slider-thumb" ? 16 : 200, 16);
+    });
+    onTestFinished(() => bounds.mockRestore());
+    await renderSettings({ accessToken: "test-token" });
+    const slider = screen.getByRole("slider");
+    expect(slider).toHaveAccessibleName("Similarity Threshold");
+    slider.focus();
+    expect(slider).toHaveFocus();
+    fireEvent.keyDown(slider, { key: "End" });
+    expect(slider).toHaveAttribute("aria-valuenow", "1");
+    fireEvent.keyDown(slider, { key: "Home" });
+    expect(slider).toHaveAttribute("aria-valuenow", "0");
+  });
+
   it("should render", async () => {
     await renderSettings({ accessToken: "test-token" });
     expect(screen.getByText("Semantic Tool Filtering")).toBeInTheDocument();
