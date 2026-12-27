@@ -121,12 +121,13 @@ describe("CompareUI", () => {
 
   it("identifies a PDF attachment without announcing the decorative icon", async () => {
     render(<CompareUI accessToken="test-token" disabledPersonalKeyCreation={false} />);
-    const file = new File(["test content"], "report.pdf", { type: "application/pdf" });
+    const name = "گزارش-هزینه-مدل-2026-usage-summary-نسخه-نهایی.pdf";
+    const file = new File(["test content"], name, { type: "application/pdf" });
     await act(async () => {
       capturedOnImageUpload?.(file);
     });
 
-    expect(await screen.findByText("report.pdf")).toBeInTheDocument();
+    expect(await screen.findByText(name)).toHaveAttribute("dir", "auto");
     expect(screen.getByText("PDF")).toBeInTheDocument();
     expect(screen.queryByLabelText("file-pdf")).not.toBeInTheDocument();
   });

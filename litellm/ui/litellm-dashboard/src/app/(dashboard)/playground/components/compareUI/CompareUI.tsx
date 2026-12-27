@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { suggestionLabel } from "../../suggestionLabel";
 import { v4 as uuidv4 } from "uuid";
 import ChatImageUpload from "../chat_ui/ChatImageUpload";
@@ -841,7 +842,9 @@ export default function CompareUI({ accessToken, disabledPersonalKeyCreation }: 
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm font-medium text-foreground truncate">{uploadedFile.name}</div>
+                      <div dir={USER_TEXT_DIRECTION} className="text-sm font-medium text-foreground truncate">
+                        {uploadedFile.name}
+                      </div>
                       <div className="text-xs text-muted-foreground">
                         {isUploadedFilePdf ? "PDF" : t("playground.compare.attachment.image")}
                       </div>
