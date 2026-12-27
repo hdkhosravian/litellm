@@ -88,6 +88,15 @@ describe("MCPAppsPanel logos", () => {
     expect(screen.getByText("N")).toBeInTheDocument();
   });
 
+  it("isolates technical names and mixed-language tool descriptions", async () => {
+    vi.mocked(fetchMCPServers).mockResolvedValue(servers);
+    vi.mocked(listMCPTools).mockResolvedValue({ tools: [{ name: "docs.search", description: "جست‌وجو در QA-42" }] });
+    renderPanel();
+    fireEvent.click(await screen.findByText("local_logo"));
+    expect(await screen.findByText("docs.search")).toHaveAttribute("dir", "ltr");
+    expect(screen.getByText("جست‌وجو در QA-42")).toHaveAttribute("dir", "auto");
+  });
+
   it("resolves the logo_url in the detail header", async () => {
     setServerRootPath("/litellm");
     vi.mocked(fetchMCPServers).mockResolvedValue(servers);

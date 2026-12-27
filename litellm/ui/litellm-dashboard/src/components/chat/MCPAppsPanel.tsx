@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { useRolesEnabled } from "@/app/(dashboard)/hooks/uiSettings/useRolesEnabled";
 import { Search, ArrowLeft, ChevronRight, Wrench, CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -641,7 +642,13 @@ const MCPAppsPanel: React.FC<Props> = ({
                   <Wrench className="h-3.5 w-3.5 text-muted-foreground" />
                   <span className="text-[13px] font-semibold text-foreground font-mono"><bdi dir="ltr">{tool.name}</bdi></span>
                 </div>
-                {tool.description && <p className="m-0 text-xs text-muted-foreground pl-[21px]">{tool.description}</p>}
+                {tool.description && (
+                  <div className="ps-[21px]">
+                    <p dir={USER_TEXT_DIRECTION} className="m-0 text-xs text-muted-foreground">
+                      {tool.description}
+                    </p>
+                  </div>
+                )}
               </div>
             ))}
           </div>
