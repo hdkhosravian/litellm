@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import CompareUI from "./CompareUI";
@@ -117,6 +117,18 @@ describe("CompareUI", () => {
     // Verify the original 2 panels are still there
     expect(screen.getByTestId("comparison-panel-1")).toBeInTheDocument();
     expect(screen.getByTestId("comparison-panel-2")).toBeInTheDocument();
+  });
+
+  it("identifies a PDF attachment without announcing the decorative icon", async () => {
+    render(<CompareUI accessToken="test-token" disabledPersonalKeyCreation={false} />);
+    const file = new File(["test content"], "report.pdf", { type: "application/pdf" });
+    await act(async () => {
+      capturedOnImageUpload?.(file);
+    });
+
+    expect(await screen.findByText("report.pdf")).toBeInTheDocument();
+    expect(screen.getByText("PDF")).toBeInTheDocument();
+    expect(screen.queryByLabelText("file-pdf")).not.toBeInTheDocument();
   });
 
   it("should handle image upload and send message with attachment", async () => {
