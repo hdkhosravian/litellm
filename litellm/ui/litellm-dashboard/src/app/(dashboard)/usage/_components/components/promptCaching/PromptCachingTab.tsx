@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown, Search, X } from "lucide-react";
-import { formatCacheHitRate, formatCacheHitRateTick } from "@/components/UsagePage/cacheMetrics";
+import { formatCacheHitRateDelta, formatCacheHitRate, formatCacheHitRateTick } from "@/components/UsagePage/cacheMetrics";
 import { useTranslation } from "react-i18next";
 import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceLine, XAxis, YAxis } from "recharts";
 
@@ -182,7 +182,7 @@ function FlaggedAlertStrip({
                 )}
                 {row.isRegression && row.deltaPct !== null && (
                   <span className="text-destructive tabular-nums">
-                    {`(${t("usage.pageView.promptCaching.deltaPp", { delta: row.deltaPct })})`}
+                    {`(${t("usage.pageView.promptCaching.deltaPp", { delta: formatCacheHitRateDelta(row.deltaPct, i18n.language) })})`}
                   </span>
                 )}
               </button>
@@ -703,7 +703,7 @@ export default function PromptCachingTab({
                     ) : (
                       <span className={cn("font-medium", getDeltaTone(row))}>
                         {t("usage.pageView.promptCaching.deltaPp", {
-                          delta: row.deltaPct > 0 ? `+${row.deltaPct}` : row.deltaPct,
+                          delta: formatCacheHitRateDelta(row.deltaPct, i18n.language),
                         })}
                       </span>
                     )}

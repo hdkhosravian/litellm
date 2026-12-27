@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { formatCacheHitRate } from "@/components/UsagePage/cacheMetrics";
+import { formatCacheHitRateDelta, formatCacheHitRate } from "@/components/UsagePage/cacheMetrics";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@/lib/cva.config";
@@ -49,7 +49,7 @@ export function PromptCachingKpiStrip({
           hint={
             analytics.summary.deltaPct !== null
               ? t("usage.pageView.promptCaching.kpiOverallHitRateDelta", {
-                  delta: `${analytics.summary.deltaPct > 0 ? "+" : ""}${analytics.summary.deltaPct}`,
+                  delta: formatCacheHitRateDelta(analytics.summary.deltaPct, i18n.language),
                 })
               : t("usage.pageView.promptCaching.kpiOverallHitRateHint")
           }

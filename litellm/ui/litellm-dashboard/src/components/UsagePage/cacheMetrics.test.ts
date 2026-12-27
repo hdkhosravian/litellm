@@ -5,6 +5,7 @@ import {
   cacheHitRatio,
   calculateCacheHitRate,
   formatCacheHitRate,
+  formatCacheHitRateDelta,
   formatCacheHitRateTick,
   netCacheSavingsRate,
   positiveCacheSavingsRate,
@@ -137,4 +138,12 @@ describe("cacheMetrics", () => {
     expect(formatCacheHitRateTick(50)).toBe("50%");
     expect(formatCacheHitRateTick(54.5)).toBe("54.5%");
   });
+});
+
+it("localizes percentage-point changes without scaling or signing zero", () => {
+  expect(formatCacheHitRateDelta(1.5, "fa")).toContain("+۱٫۵");
+  expect(formatCacheHitRateDelta(-2.5, "fa")).toContain("−۲٫۵");
+  expect(formatCacheHitRateDelta(-0, "fa")).toBe("۰");
+  expect(formatCacheHitRateDelta(1.5, "en")).toBe("+1.5");
+  expect(formatCacheHitRateDelta(-2, "zh-CN")).toBe("-2");
 });

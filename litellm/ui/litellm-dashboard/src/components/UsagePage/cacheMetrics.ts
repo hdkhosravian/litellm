@@ -104,3 +104,6 @@ export const formatCacheHitRateTick = (value: number, language = "en"): string =
   if (!Number.isFinite(value)) return "";
   return displayPercentage(value, Number.isInteger(value) ? 0 : 1, language);
 };
+
+export const formatCacheHitRateDelta = (points: number, language: string): string =>
+  points.toLocaleString(language, { signDisplay: "exceptZero" });
