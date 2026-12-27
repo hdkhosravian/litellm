@@ -330,12 +330,12 @@ export default function MCPSemanticFilterSettings({ accessToken }: MCPSemanticFi
                                 onValueChange={(next) => commitChange(onChange, Array.isArray(next) ? next[0] : next)}
                                 disabled={isUpdating}
                               />
-                              <div className="relative mt-2 h-4 text-xs text-muted-foreground">
+                              <div className="relative mx-2 mt-2 h-4 text-xs text-muted-foreground">
                                 {SIMILARITY_THRESHOLD_MARKS.map((mark) => (
                                   <span
                                     key={mark.value}
-                                    className="absolute -translate-x-1/2"
-                                    style={{ left: `${mark.value * 100}%` }}
+                                    className="absolute -translate-x-1/2 rtl:translate-x-1/2"
+                                    style={{ insetInlineStart: `${mark.value * 100}%` }}
                                   >
                                     {mark.label}
                                   </span>

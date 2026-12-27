@@ -193,9 +193,13 @@ export default function MCPToolSearchSettings({ accessToken }: MCPToolSearchSett
                         onValueChange={(next) => onChange(Array.isArray(next) ? next[0] : next)}
                         disabled={isUpdating}
                       />
-                      <div className="relative mt-2 h-4 text-xs text-muted-foreground">
+                      <div className="relative mx-2 mt-2 h-4 text-xs text-muted-foreground">
                         {SIMILARITY_THRESHOLD_MARKS.map((mark) => (
-                          <span key={mark} className="absolute -translate-x-1/2" style={{ left: `${mark * 100}%` }}>
+                          <span
+                            key={mark}
+                            className="absolute -translate-x-1/2 rtl:translate-x-1/2"
+                            style={{ insetInlineStart: `${mark * 100}%` }}
+                          >
                             {mark.toFixed(1)}
                           </span>
                         ))}
