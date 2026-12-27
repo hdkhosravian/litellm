@@ -8,6 +8,8 @@ export type LanguageStore = { readonly read: () => string | null; readonly write
 
 // Let the first strong character determine the direction of user-authored text.
 export const USER_TEXT_DIRECTION = "auto";
+// Keep protocol values, source paths and identifiers readable in RTL forms.
+export const TECHNICAL_TEXT_DIRECTION = "ltr";
 
 export const LANGUAGE_STORAGE_KEY = "litellm_language";
 

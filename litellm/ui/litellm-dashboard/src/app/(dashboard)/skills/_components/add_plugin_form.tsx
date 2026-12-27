@@ -1,3 +1,4 @@
+import { TECHNICAL_TEXT_DIRECTION } from "@/i18n/languages";
 import { useState } from "react";
 import DraftSkillScan from "./DraftSkillScan";
 import type { UseFormReturn } from "react-hook-form";
@@ -184,7 +185,7 @@ function SkillSourceSelectors({ form, mode }: SkillSourceSelectorsProps) {
           {(field) => (
             <Input
               {...field}
-              dir="ltr"
+              dir={TECHNICAL_TEXT_DIRECTION}
               disabled={lockedValues[name] !== undefined}
               value={lockedValues[name] ?? field.value}
               placeholder={name === "ref" ? displayPreview?.parsed.ref ?? displayPreview?.parsed.sha : undefined}
@@ -244,7 +245,7 @@ function SkillSourceFields({
         {(field) => (
           <Input
             {...field}
-            dir="ltr"
+            dir={TECHNICAL_TEXT_DIRECTION}
             onChange={(event) => {
               field.onChange(event);
               changeSourceMode(event.target.value);
@@ -327,7 +328,7 @@ function SkillMetadataFields({ form, skill }: SkillFormFieldsProps) {
           ))}
           {sourcePreview?.parsed.source === "archive" && (
             <FormField control={form.control} name="sha256" label={t("skills.addForm.labels.sha256")}>
-              {(field) => <Input {...field} dir="ltr" />}
+              {(field) => <Input {...field} dir={TECHNICAL_TEXT_DIRECTION} />}
             </FormField>
           )}
         </FieldGroup>

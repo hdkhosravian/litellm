@@ -1,3 +1,4 @@
+import { TECHNICAL_TEXT_DIRECTION } from "@/i18n/languages";
 import type { ParseKeys } from "i18next";
 import { Info } from "lucide-react";
 import React from "react";
@@ -74,7 +75,7 @@ const UpstreamResourceField: React.FC = () => {
       {(control) => (
         <Input
           {...textControl(control)}
-          dir="ltr"
+          dir={TECHNICAL_TEXT_DIRECTION}
           placeholder={t("mcpServers.oauthFormFields.upstreamResource.placeholder")}
           className={fieldClassName}
         />
@@ -198,7 +199,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
             {(control) => (
               <Input
                 {...textControl(control)}
-                dir="ltr"
+                dir={TECHNICAL_TEXT_DIRECTION}
                 placeholder="https://auth.example.com/oauth/token"
                 className={fieldClassName}
               />
@@ -313,7 +314,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
             {(control) => (
               <Input
                 {...textControl(control)}
-                dir="ltr"
+                dir={TECHNICAL_TEXT_DIRECTION}
                 placeholder="https://issuer.example.com"
                 className={fieldClassName}
               />
@@ -331,7 +332,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
             {(control) => (
               <Input
                 {...textControl(control)}
-                dir="ltr"
+                dir={TECHNICAL_TEXT_DIRECTION}
                 placeholder="https://example.com/oauth/authorize"
                 className={fieldClassName}
               />
@@ -349,7 +350,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
             {(control) => (
               <Input
                 {...textControl(control)}
-                dir="ltr"
+                dir={TECHNICAL_TEXT_DIRECTION}
                 placeholder="https://example.com/oauth/token"
                 className={fieldClassName}
               />
@@ -368,7 +369,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
             {(control) => (
               <Input
                 {...textControl(control)}
-                dir="ltr"
+                dir={TECHNICAL_TEXT_DIRECTION}
                 placeholder="https://example.com/oauth/register"
                 className={fieldClassName}
               />
