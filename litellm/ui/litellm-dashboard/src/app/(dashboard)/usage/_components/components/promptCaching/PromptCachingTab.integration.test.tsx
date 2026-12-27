@@ -1,4 +1,6 @@
 import React from "react";
+import { createInstance } from "i18next";
+import fa from "@/i18n/locales/fa.json";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { apiClient, getGeneralSettingsCall, modelCostMap } from "@/components/networking";
@@ -7,12 +9,13 @@ import { renderWithProviders, testQueryClient } from "../../../../../../../tests
 import PromptCachingTab from "./PromptCachingTab";
 import { computePromptCachingAnalytics } from "./promptCachingData";
 
-const locale = vi.hoisted(() => ({ language: "en" }));
+const locale = vi.hoisted(() => ({ language: "en", useCatalog: false }));
+const persian = createInstance();
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     i18n: locale,
-    t: (key: string, params?: Record<string, unknown>) => {
+    t: locale.useCatalog ? persian.t : (key: string, params?: Record<string, unknown>) => {
       if (!params) return key;
       return `${key}:${JSON.stringify(params)}`;
     },
@@ -139,6 +142,7 @@ function inspectClaude(accessToken: string | null = "test-token", view: "model_g
 describe("PromptCachingTab", () => {
   beforeEach(() => {
     locale.language = "en";
+    locale.useCatalog = false;
     testQueryClient.clear();
     vi.resetAllMocks();
   });
@@ -280,6 +284,18 @@ describe("PromptCachingTab", () => {
     expect(await screen.findByRole("link", { name: settingsLabel })).toBeInTheDocument();
     expect(screen.queryByText(/dialogClaudeAutoInjection/)).not.toBeInTheDocument();
   });
+  it("displays Persian counts in the flagged banner and model filters", async () => {
+    await persian.init({ lng: "fa", resources: { fa: { translation: fa } } });
+    locale.language = "fa";
+    locale.useCatalog = true;
+    render(<PromptCachingTab analytics={analytics} loading={false} thresholdPct={20} onThresholdChange={vi.fn()} />);
+
+    expect(screen.getByText("۱ مدل به‌دلیل استفادهٔ کم از کش پرامپت علامت‌گذاری شد")).toBeInTheDocument();
+    expect(screen.getByText("نمایش مدل‌های علامت‌گذاری‌شده (۱)")).toBeInTheDocument();
+    expect(screen.getByText("همه (۲)")).toBeInTheDocument();
+    expect(screen.getByText("علامت‌گذاری‌شده (۱)")).toBeInTheDocument();
+  });
+
   it.each([
     ["fa", "۴۱٫۰٪", "۲٫۰٪", "۲۵٪"],
     ["en", "41.0%", "2.0%", "25%"],

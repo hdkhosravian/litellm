@@ -156,6 +156,7 @@ function FlaggedAlertStrip({
             <span>
               {t("usage.pageView.promptCaching.flaggedBannerTitle", {
                 count: flaggedRows.length,
+                displayCount: flaggedRows.length.toLocaleString(i18n.language),
               })}
             </span>{" "}
             <span className="font-normal text-muted-foreground">
@@ -208,7 +209,7 @@ function FlaggedAlertStrip({
         >
           {filterMode === FilterMode.Flagged
             ? t("usage.pageView.promptCaching.showAllModels")
-            : t("usage.pageView.promptCaching.filterFlagged", { count: flaggedRows.length })}
+            : t("usage.pageView.promptCaching.filterFlagged", { displayCount: flaggedRows.length.toLocaleString(i18n.language) })}
         </Button>
       </div>
     </div>
@@ -501,19 +502,27 @@ export default function PromptCachingTab({
               options={[
                 {
                   value: FilterMode.All,
-                  label: t("usage.pageView.promptCaching.filterAll", { count: filterCounts.all }),
+                  label: t("usage.pageView.promptCaching.filterAll", {
+                    displayCount: filterCounts.all.toLocaleString(i18n.language),
+                  }),
                 },
                 {
                   value: FilterMode.Flagged,
-                  label: t("usage.pageView.promptCaching.filterFlaggedTab", { count: filterCounts.flagged }),
+                  label: t("usage.pageView.promptCaching.filterFlaggedTab", {
+                    displayCount: filterCounts.flagged.toLocaleString(i18n.language),
+                  }),
                 },
                 {
                   value: FilterMode.New,
-                  label: t("usage.pageView.promptCaching.filterNew", { count: filterCounts.new }),
+                  label: t("usage.pageView.promptCaching.filterNew", {
+                    displayCount: filterCounts.new.toLocaleString(i18n.language),
+                  }),
                 },
                 {
                   value: FilterMode.Regressions,
-                  label: t("usage.pageView.promptCaching.filterDrops", { count: filterCounts.regressions }),
+                  label: t("usage.pageView.promptCaching.filterDrops", {
+                    displayCount: filterCounts.regressions.toLocaleString(i18n.language),
+                  }),
                 },
               ]}
               onChange={setFilterMode}
