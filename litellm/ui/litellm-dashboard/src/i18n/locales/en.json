@@ -10332,6 +10332,7 @@
     }
   },
   "shared": {
+    "moreInformation": "More information",
     "semanticCaching": {
       "title": "Response cache",
       "mode": "Cache mode",

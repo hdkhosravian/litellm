@@ -1,12 +1,25 @@
 import { describe, it, expect } from "vitest";
+import fa from "@/i18n/locales/fa.json";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import i18n from "@/i18n/i18n";
 import { SimpleTooltip } from "./tooltip";
 
 describe("SimpleTooltip", () => {
+  it("labels the help icon in Persian", async () => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    try {
+      render(<SimpleTooltip content="Help text" />);
+      expect(screen.getByLabelText("اطلاعات بیشتر")).toBeInTheDocument();
+    } finally {
+      await i18n.changeLanguage("en");
+    }
+  });
+
   it("should render", () => {
     render(<SimpleTooltip content="Help text" />);
-    expect(screen.getByLabelText("question-circle")).toBeInTheDocument();
+    expect(screen.getByLabelText("More information")).toBeInTheDocument();
   });
 
   it("should render children instead of the default icon when provided", () => {
@@ -16,14 +29,14 @@ describe("SimpleTooltip", () => {
       </SimpleTooltip>,
     );
     expect(screen.getByRole("button", { name: /info/i })).toBeInTheDocument();
-    expect(screen.queryByLabelText("question-circle")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("More information")).not.toBeInTheDocument();
   });
 
   it("should show tooltip content on mouse enter", async () => {
     const user = userEvent.setup();
     render(<SimpleTooltip content="Help text" />);
 
-    await user.hover(screen.getByLabelText("question-circle"));
+    await user.hover(screen.getByLabelText("More information"));
 
     expect(screen.getByText("Help text")).toBeInTheDocument();
   });
@@ -32,10 +45,10 @@ describe("SimpleTooltip", () => {
     const user = userEvent.setup();
     render(<SimpleTooltip content="Help text" />);
 
-    await user.hover(screen.getByLabelText("question-circle"));
+    await user.hover(screen.getByLabelText("More information"));
     expect(screen.getByText("Help text")).toBeInTheDocument();
 
-    await user.unhover(screen.getByLabelText("question-circle"));
+    await user.unhover(screen.getByLabelText("More information"));
     expect(screen.queryByText("Help text")).not.toBeInTheDocument();
   });
 
@@ -63,7 +76,7 @@ describe("SimpleTooltip", () => {
     const user = userEvent.setup();
     render(<SimpleTooltip content="Help text" side="right" />);
 
-    await user.hover(screen.getByLabelText("question-circle"));
+    await user.hover(screen.getByLabelText("More information"));
 
     expect(await screen.findByText("Help text")).toHaveAttribute("data-side", "right");
   });

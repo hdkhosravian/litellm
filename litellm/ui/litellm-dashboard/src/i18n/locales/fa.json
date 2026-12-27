@@ -10332,6 +10332,7 @@
     }
   },
   "shared": {
+    "moreInformation": "اطلاعات بیشتر",
     "semanticCaching": {
       "title": "کش پاسخ‌ها",
       "mode": "حالت کش",

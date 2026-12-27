@@ -10030,6 +10030,7 @@
     }
   },
   "shared": {
+    "moreInformation": "更多信息",
     "fieldInformation": "{{label}}信息",
     "resourceActivity": {
       "title": "活动",
