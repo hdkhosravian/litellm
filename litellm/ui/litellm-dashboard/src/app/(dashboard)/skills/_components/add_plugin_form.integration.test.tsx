@@ -61,6 +61,13 @@ describe("AddPluginForm", () => {
     );
   });
 
+  it("keeps technical source fields left-to-right when importing a skill", () => {
+    openImport();
+    for (const label of ["Source URL", "Git ref", "Path (optional)", "Skill selector (optional)"]) {
+      expect(screen.getByLabelText(label)).toHaveAttribute("dir", "ltr");
+    }
+  });
+
   it("offers ZIP or URL, with managed copies available for supported URL hosts", () => {
     renderWithProviders(<AddPluginForm {...props} />);
     expect(screen.getByRole("radio", { name: "Upload ZIP" })).toBeChecked();

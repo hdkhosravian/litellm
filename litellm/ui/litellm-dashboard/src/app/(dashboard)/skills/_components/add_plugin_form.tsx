@@ -184,6 +184,7 @@ function SkillSourceSelectors({ form, mode }: SkillSourceSelectorsProps) {
           {(field) => (
             <Input
               {...field}
+              dir="ltr"
               disabled={lockedValues[name] !== undefined}
               value={lockedValues[name] ?? field.value}
               placeholder={name === "ref" ? displayPreview?.parsed.ref ?? displayPreview?.parsed.sha : undefined}
@@ -243,6 +244,7 @@ function SkillSourceFields({
         {(field) => (
           <Input
             {...field}
+            dir="ltr"
             onChange={(event) => {
               field.onChange(event);
               changeSourceMode(event.target.value);
@@ -325,7 +327,7 @@ function SkillMetadataFields({ form, skill }: SkillFormFieldsProps) {
           ))}
           {sourcePreview?.parsed.source === "archive" && (
             <FormField control={form.control} name="sha256" label={t("skills.addForm.labels.sha256")}>
-              {(field) => <Input {...field} />}
+              {(field) => <Input {...field} dir="ltr" />}
             </FormField>
           )}
         </FieldGroup>
