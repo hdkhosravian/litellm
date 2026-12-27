@@ -358,7 +358,7 @@ describe("PromptCachingTab", () => {
       <PromptCachingTab analytics={analytics} loading={false} thresholdPct={20} onThresholdChange={vi.fn()} />,
     );
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: "Anthropic", exact: true }));
+      fireEvent.click(screen.getByRole("button", { name: "Anthropic" }));
     });
     expect(screen.queryByRole("row", { name: /gemini-hydrogen/ })).not.toBeInTheDocument();
     expect(screen.getByRole("row", { name: /claude-sonnet-5-5/ })).toBeInTheDocument();
