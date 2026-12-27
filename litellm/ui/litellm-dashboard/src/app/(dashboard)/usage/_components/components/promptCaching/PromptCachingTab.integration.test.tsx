@@ -288,6 +288,7 @@ describe("PromptCachingTab", () => {
     locale.language = language;
     render(<PromptCachingTab analytics={analytics} loading={false} thresholdPct={20} onThresholdChange={vi.fn()} />);
     expect(screen.getByText(overall)).toBeInTheDocument();
+    expect(screen.getByText(language === "fa" ? "۱ / ۲" : "1 / 2")).toBeInTheDocument();
     const slider = screen.getByRole("slider");
     expect(slider).toHaveTextContent((20).toLocaleString(language));
     expect(slider).toHaveAttribute("aria-valuenow", "20");

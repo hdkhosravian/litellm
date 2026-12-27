@@ -30,6 +30,7 @@ export function PromptCachingKpiStrip({
   thresholdPct: number;
 }) {
   const { t, i18n } = useTranslation();
+  const count = (value: number) => value.toLocaleString(i18n.language);
   const hasSparklines = analytics.dailySparklines.length > 1;
   const lowCount = analytics.rows.filter((r) => r.isLow).length;
 
@@ -64,16 +65,16 @@ export function PromptCachingKpiStrip({
       >
         <Stat
           label={t("usage.pageView.promptCaching.kpiFlaggedModels")}
-          value={loading ? null : `${analytics.summary.flaggedCount} / ${analytics.summary.totalModels}`}
+          value={loading ? null : `${count(analytics.summary.flaggedCount)} / ${count(analytics.summary.totalModels)}`}
           pending={loading}
           tone={analytics.summary.flaggedCount > 0 ? "destructive" : undefined}
           hint={
             loading
               ? undefined
               : t("usage.pageView.promptCaching.kpiFlaggedModelsHint", {
-                  low: lowCount,
+                  low: count(lowCount),
                   threshold: thresholdPct.toLocaleString(i18n.language),
-                  drops: analytics.summary.regressionCount,
+                  drops: count(analytics.summary.regressionCount),
                 })
           }
         />
