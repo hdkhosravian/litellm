@@ -9,12 +9,14 @@ import { toast } from "@/lib/toast";
 import { fetchAvailableModelsForTeamOrKey } from "./key_team_helpers/fetch_available_models_team_key";
 import { MODEL_MAX_BUDGET_PREMIUM_HINT } from "./key_team_helpers/ModelMaxBudgetEditor";
 import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import {
   fetchMCPAccessGroups,
   getDefaultTeamSettings,
   getGuardrailsList,
   getPoliciesList,
   teamCreateCall,
+  teamDeleteCall,
 } from "./networking";
 import Teams from "./Teams";
 import { chooseSelectOption } from "../../tests/test-utils";
@@ -1020,8 +1022,34 @@ describe("Teams - delete team warning copy", () => {
     await act(async () => {
       mockTeamsTableProps.onDeleteTeam(team);
     });
-    expect(screen.getByText("Delete Team?")).toBeInTheDocument();
+    expect(screen.getByText(i18n.t("teams.page.deleteModal.title"))).toBeInTheDocument();
   };
+
+  it("shows Persian counts and irreversible deletion scope without deleting on cancel", async () => {
+    const user = userEvent.setup();
+    const previous = i18n.language;
+    i18n.addResourceBundle("fa", "translation", fa);
+    try {
+      await i18n.changeLanguage("fa");
+      await openDeleteModal({ ...baseTableTeam, keys_count: 1234, members_with_roles: [{ role: "admin" }] });
+      const dialog = within(screen.getByRole("dialog"));
+      const warning = dialog.getByText(/این تیم ۱٬۲۳۴ کلید دارد/);
+      expect(warning).toHaveTextContent("همهٔ کلیدهای مرتبط");
+      expect(warning).toHaveTextContent("مدل‌هایی که برای این تیم ساخته شده‌اند");
+      expect(warning).toHaveTextContent("قابل بازگشت نیست");
+      expect(dialog.getByText("۱٬۲۳۴")).toBeInTheDocument();
+      expect(dialog.getByText("۱")).toBeInTheDocument();
+      expect(dialog.getByRole("button", { name: "حذف" })).toBeDisabled();
+      await user.click(dialog.getByRole("button", { name: "لغو" }));
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      expect(teamDeleteCall).not.toHaveBeenCalled();
+    } finally {
+      await act(async () => {
+        await i18n.changeLanguage(previous);
+      });
+      i18n.removeResourceBundle("fa", "translation");
+    }
+  });
 
   it("warns that the team's models are deleted when the team has keys", async () => {
     await openDeleteModal({ ...baseTableTeam, keys: [], keys_count: 5 });

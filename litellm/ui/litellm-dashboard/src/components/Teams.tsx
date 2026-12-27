@@ -22,6 +22,7 @@ import { TabsContent } from "@/components/ui/tabs";
 import { ChevronDown, Plus, Users } from "lucide-react";
 import type { TFunction } from "i18next";
 import React, { useEffect, useMemo, useState } from "react";
+import { localizedCount } from "@/i18n/formats";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -618,6 +619,8 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
     return false;
   };
 
+  const deleteKeyCount = teamToDelete?.keys_count ?? teamToDelete?.keys?.length ?? 0;
+  const deleteMemberCount = teamToDelete?.members_with_roles?.length;
   const tabItems = [
     {
       key: "your-teams",
@@ -646,12 +649,11 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
           <DeleteResourceModal
             isOpen={isDeleteModalOpen}
             title={t("teams.page.deleteModal.title")}
-            alertMessage={(() => {
-              const deleteKeyCount = teamToDelete?.keys_count ?? teamToDelete?.keys?.length ?? 0;
-              return deleteKeyCount === 0
+            alertMessage={
+              deleteKeyCount === 0
                 ? undefined
-                : t("teams.page.deleteModal.keysWarning", { count: deleteKeyCount });
-            })()}
+                : t("teams.page.deleteModal.keysWarning", localizedCount(t, deleteKeyCount))
+            }
             message={t("teams.page.deleteModal.message")}
             resourceInformationTitle={t("teams.page.deleteModal.informationTitle")}
             resourceInformation={[
@@ -659,9 +661,12 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
               { label: t("teams.page.deleteModal.teamName"), value: teamToDelete?.team_alias },
               {
                 label: t("teams.page.deleteModal.keys"),
-                value: teamToDelete?.keys_count ?? teamToDelete?.keys?.length ?? 0,
+                value: t("format.number", { val: deleteKeyCount }),
               },
-              { label: t("teams.page.deleteModal.members"), value: teamToDelete?.members_with_roles?.length },
+              {
+                label: t("teams.page.deleteModal.members"),
+                value: deleteMemberCount === undefined ? undefined : t("format.number", { val: deleteMemberCount }),
+              },
             ]}
             requiredConfirmation={teamToDelete?.team_alias}
             onCancel={cancelDelete}

@@ -19214,8 +19214,8 @@
       },
       "deleteModal": {
         "title": "Delete Team?",
-        "keysWarning_one": "Warning: This team has {{count}} keys associated with it. Deleting the team will also delete all associated keys, along with any models created for this team. This action is irreversible.",
-        "keysWarning_other": "Warning: This team has {{count}} keys associated with it. Deleting the team will also delete all associated keys, along with any models created for this team. This action is irreversible.",
+        "keysWarning_one": "Warning: This team has {{displayCount}} keys associated with it. Deleting the team will also delete all associated keys, along with any models created for this team. This action is irreversible.",
+        "keysWarning_other": "Warning: This team has {{displayCount}} keys associated with it. Deleting the team will also delete all associated keys, along with any models created for this team. This action is irreversible.",
         "message": "Are you sure you want to delete this team, all its keys, and any models created for it? This action cannot be undone.",
         "informationTitle": "Team Information",
         "teamId": "Team ID",
