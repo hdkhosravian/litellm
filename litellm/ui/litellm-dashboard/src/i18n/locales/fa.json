@@ -10971,27 +10971,27 @@
         "loadFailed": "دسترسی به سرورهای MCP شما امکان‌پذیر نشد. برای تلاش مجدد، صفحه را دوباره باز کنید.",
         "noServers": "هیچ سرور MCP تنظیم نشده است. سرورها را در Tools -> MCP Servers اضافه کنید.",
         "noneConnected": "هنوز هیچ سروری متصل نشده است.",
-        "noMatch": "هیچ سروری با جستجای شما مطابقت ندارد."
+        "noMatch": "هیچ سروری با جست‌وجوی شما مطابقت ندارد."
       },
       "authorized": "مجاز",
       "signInToUse": "برای استفاده وارد شوید",
-      "requiredByClient": "توسط این کلاینت درخواست شده است",
-      "useServer": "در این اتصال، {{serverName}} را درج کنید",
+      "requiredByClient": "برای این کلاینت الزامی است",
+      "useServer": "از {{serverName}} در این اتصال استفاده کنید",
       "disconnect": "قطع اتصال",
       "back": "بازگشت",
       "defaultDescription": "سرور MCP",
       "information": "اطلاعات",
       "info": {
-        "serverId": "سرور ID",
-        "transport": "حمل‌ونقل",
+        "serverId": "شناسهٔ سرور",
+        "transport": "روش انتقال داده",
         "status": "وضعیت",
         "connected": "متصل",
         "notConnected": "اتصال ندارد",
-        "on": "روی",
-        "off": "خاموش"
+        "on": "فعال",
+        "off": "غیرفعال"
       },
       "availableTools": "ابزارهای موجود",
-      "noTools": "هیچ ابزار موجود نیست",
+      "noTools": "هیچ ابزاری در دسترس نیست",
       "title": "سرورهای MCP",
       "beta": "آزمایشی",
       "connectModeSubtitle": "سرورهایی را که این اتصال نباید از آن‌ها استفاده کند، غیرفعال کنید. روی یک سرور کلیک کنید تا ابزارهای آن را مشاهده کنید یا وارد شوید",
@@ -10999,11 +10999,11 @@
       "loadingTools": "ابزارها در حال بارگذاری هستند...",
       "toolsAvailable_one": "{{displayCount}} ابزار موجود",
       "toolsAvailable_other": "{{displayCount}} ابزار در دسترس",
-      "searchPlaceholder": "سرورهای جست‌وجو...",
+      "searchPlaceholder": "جست‌وجو در سرورها…",
       "tabs": {
         "all": "همه",
         "connected": "متصل",
-        "on": "روی"
+        "on": "فعال‌ها"
       }
     },
     "connectFlowBanner": {
