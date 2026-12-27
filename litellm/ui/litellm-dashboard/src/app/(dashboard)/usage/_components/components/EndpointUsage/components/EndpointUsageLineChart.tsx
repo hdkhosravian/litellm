@@ -73,7 +73,7 @@ export function EndpointUsageLineChart({ dailyData }: EndpointUsageLineChartProp
         index="date"
         categories={categories}
         colors={colors}
-        valueFormatter={(value) => value.toLocaleString()}
+        valueFormatter={(value) => value.toLocaleString(i18n.language)}
         showLegend={true}
         showGridLines={true}
         yAxisWidth={56}

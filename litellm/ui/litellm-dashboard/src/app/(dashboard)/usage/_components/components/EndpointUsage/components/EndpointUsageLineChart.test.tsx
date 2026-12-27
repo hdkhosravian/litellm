@@ -1,3 +1,5 @@
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { renderWithProviders } from "@/../tests/test-utils";
@@ -48,6 +50,17 @@ const dailyData = {
 };
 
 describe("EndpointUsageLineChart", () => {
+  it("formats request counts in Persian", async () => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    try {
+      renderWithProviders(<EndpointUsageLineChart dailyData={dailyData} />);
+      expect(screen.getByText("۴٬۰۰۰")).toBeInTheDocument();
+    } finally {
+      await i18n.changeLanguage("en");
+    }
+  });
+
   it("renders the title", () => {
     renderWithProviders(<EndpointUsageLineChart dailyData={dailyData} />);
 
