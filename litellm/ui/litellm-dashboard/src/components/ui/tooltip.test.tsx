@@ -6,6 +6,20 @@ import i18n from "@/i18n/i18n";
 import { SimpleTooltip } from "./tooltip";
 
 describe("SimpleTooltip", () => {
+  it("opens on keyboard focus and dismisses on Escape without losing focus", async () => {
+    const user = userEvent.setup();
+    render(<SimpleTooltip content="Help text" />);
+    const trigger = screen.getByLabelText("More information");
+
+    await user.tab();
+    expect(trigger).toHaveFocus();
+    expect(await screen.findByRole("tooltip")).toBeInTheDocument();
+    expect(trigger).toHaveAccessibleDescription(/Help text/);
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
   it("labels the help icon in Persian", async () => {
     i18n.addResourceBundle("fa", "translation", fa);
     await i18n.changeLanguage("fa");

@@ -55,6 +55,7 @@ function TooltipContent({
 }
 
 interface SimpleTooltipProps {
+  iconLabel?: string;
   content: React.ReactNode;
   children?: React.ReactNode;
   width?: string;
@@ -74,25 +75,44 @@ const triggerClassName = (className?: string): string =>
     className,
   );
 
-function DefaultTrigger() {
+const SimpleTooltip: React.FC<SimpleTooltipProps> = ({ content, children, iconLabel, width = "auto", className, side }) => {
   const { t } = useTranslation();
-  return <CircleHelp aria-label={t("shared.moreInformation")} className="ms-1 size-4 text-muted-foreground" />;
-}
+  const descriptionId = React.useId();
+  const label = iconLabel ?? t("shared.moreInformation");
+  const classes = triggerClassName(className);
+  if (content === undefined || content === null || content === "") {
+    return (
+      <span className={classes}>
+        {children ?? <CircleHelp aria-label={label} className="ms-1 size-4 text-muted-foreground" />}
+      </span>
+    );
+  }
 
-const SimpleTooltip: React.FC<SimpleTooltipProps> = ({ content, children, width = "auto", className, side }) =>
-  content === undefined || content === null || content === "" ? (
-    <span className={triggerClassName(className)}>{children ?? <DefaultTrigger />}</span>
-  ) : (
+  return (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger render={<span className={triggerClassName(className)} />}>
-          {children ?? <DefaultTrigger />}
+        <TooltipTrigger
+          render={
+            children == null ? (
+              <span className={classes} role="img" aria-label={label} aria-describedby={descriptionId} tabIndex={0} />
+            ) : (
+              <span className={classes} />
+            )
+          }
+        >
+          {children ?? <CircleHelp aria-hidden="true" className="ms-1 size-4 text-muted-foreground" />}
         </TooltipTrigger>
-        <TooltipContent side={side} className={cn("whitespace-normal", widthClassNames[width] ?? "max-w-xs")}>
+        <TooltipContent
+          id={descriptionId}
+          role="tooltip"
+          side={side}
+          className={cn("whitespace-normal", widthClassNames[width] ?? "max-w-xs")}
+        >
           {content}
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>
   );
+};
 
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, SimpleTooltip };

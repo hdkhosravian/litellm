@@ -83,6 +83,20 @@ describe("budgetPeriodLines", () => {
 });
 
 describe("BudgetPeriodTooltip", () => {
+  it("opens on keyboard focus and dismisses on Escape without losing focus", async () => {
+    const user = userEvent.setup();
+    render(<BudgetPeriodTooltip {...scheduled} />);
+    const trigger = screen.getByLabelText("Budget period details");
+
+    await user.tab();
+    expect(trigger).toHaveFocus();
+    expect(await screen.findByRole("tooltip")).toBeInTheDocument();
+    expect(trigger).toHaveAccessibleDescription(/Max Budget/);
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
   it("labels the help icon in Persian", async () => {
     i18n.addResourceBundle("fa", "translation", fa);
     await i18n.changeLanguage("fa");
