@@ -2,6 +2,7 @@ import { useDirection } from "@base-ui/react/direction-provider";
 import { act, render, screen } from "@testing-library/react";
 import i18next, { type InitOptions } from "i18next";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { I18nextProvider, initReactI18next, useTranslation } from "react-i18next";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -84,6 +85,29 @@ describe("LanguageGate", () => {
     expect(screen.getByTestId("logout")).toHaveAttribute("dir", "rtl");
     expect(document.documentElement.lang).toBe("fa");
     expect(document.documentElement.dir).toBe("rtl");
+  });
+
+  it.each([
+    ["fa", "rtl", "خروج"],
+    ["en", "ltr", "Logout"],
+    ["zh-CN", "ltr", "退出登录"],
+  ])("keeps a portalled menu aligned with the active %s document", async (language, direction, label) => {
+    const instance = createI18n();
+    const { container } = render(
+      <I18nextProvider i18n={instance}>
+        <LanguageGate i18n={instance} locales={LOCALES} store={{ read: () => language, write: vi.fn() }}>
+          {createPortal(<AccountMenuLabels />, document.body)}
+        </LanguageGate>
+      </I18nextProvider>,
+    );
+
+    const logout = await screen.findByTestId("logout");
+    expect(container).not.toContainElement(logout);
+    expect(logout).toHaveTextContent(label);
+    expect(logout).toHaveAttribute("dir", direction);
+    expect(instance.resolvedLanguage).toBe(language);
+    expect(document.documentElement.lang).toBe(language);
+    expect(document.documentElement.dir).toBe(direction);
   });
 
   it("ignores a translation that arrives after the gate unmounts", async () => {
