@@ -288,6 +288,9 @@ describe("PromptCachingTab", () => {
     locale.language = language;
     render(<PromptCachingTab analytics={analytics} loading={false} thresholdPct={20} onThresholdChange={vi.fn()} />);
     expect(screen.getByText(overall)).toBeInTheDocument();
+    const slider = screen.getByRole("slider");
+    expect(slider).toHaveTextContent((20).toLocaleString(language));
+    expect(slider).toHaveAttribute("aria-valuenow", "20");
     expect(screen.getAllByText(tick).length).toBeGreaterThan(0);
     const row = screen.getByRole("row", { name: /gemini-hydrogen/ });
     expect(within(row).getByText(rate)).toBeInTheDocument();

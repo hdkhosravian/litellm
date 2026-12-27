@@ -159,7 +159,7 @@ function FlaggedAlertStrip({
               })}
             </span>{" "}
             <span className="font-normal text-muted-foreground">
-              {t("usage.pageView.promptCaching.flaggedBannerCriteria", { threshold: thresholdPct })}
+              {t("usage.pageView.promptCaching.flaggedBannerCriteria", { threshold: thresholdPct.toLocaleString(i18n.language) })}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -385,7 +385,7 @@ export default function PromptCachingTab({
               stroke={ALERT_RED}
               strokeDasharray="4 4"
               label={{
-                value: t("usage.pageView.promptCaching.alertLineLabel", { threshold: thresholdPct }),
+                value: t("usage.pageView.promptCaching.alertLineLabel", { threshold: thresholdPct.toLocaleString(i18n.language) }),
                 position: "insideBottomRight",
                 dy: -4,
                 fill: ALERT_RED,

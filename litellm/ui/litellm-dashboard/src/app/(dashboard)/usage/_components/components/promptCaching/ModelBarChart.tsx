@@ -143,7 +143,7 @@ export function ModelBarChart({
             >
               <GripVertical className="size-3 opacity-75" />
               <span className="tabular-nums">
-                {t("usage.pageView.promptCaching.thresholdOption", { threshold: thresholdPct })}
+                {t("usage.pageView.promptCaching.thresholdOption", { threshold: thresholdPct.toLocaleString(i18n.language) })}
               </span>
             </div>
           ) : (

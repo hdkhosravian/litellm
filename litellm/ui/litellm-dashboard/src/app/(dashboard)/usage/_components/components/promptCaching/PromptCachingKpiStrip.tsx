@@ -72,7 +72,7 @@ export function PromptCachingKpiStrip({
               ? undefined
               : t("usage.pageView.promptCaching.kpiFlaggedModelsHint", {
                   low: lowCount,
-                  threshold: thresholdPct,
+                  threshold: thresholdPct.toLocaleString(i18n.language),
                   drops: analytics.summary.regressionCount,
                 })
           }
