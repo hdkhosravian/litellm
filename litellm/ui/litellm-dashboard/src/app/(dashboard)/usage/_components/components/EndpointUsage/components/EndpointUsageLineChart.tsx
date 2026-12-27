@@ -68,7 +68,8 @@ export function EndpointUsageLineChart({ dailyData }: EndpointUsageLineChartProp
   return (
     <Panel icon={ChartLine} title={t("usage.endpointUsage.lineChart.title")}>
       <LineChart
-        className="h-64"
+        className="h-64 wrap-anywhere [&_.recharts-tooltip-wrapper]:max-w-3/4 [&_.recharts-tooltip-wrapper_.tabular-nums]:whitespace-nowrap"
+        style={{ direction: "ltr" }}
         data={chartData}
         index="date"
         categories={categories}
