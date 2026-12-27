@@ -2,6 +2,7 @@
 
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { GripVertical } from "lucide-react";
+import { formatCacheHitRate, formatCacheHitRateTick } from "@/components/UsagePage/cacheMetrics";
 import { useTranslation } from "react-i18next";
 
 import { ProviderLogo } from "@/components/molecules/models/ProviderLogo";
@@ -42,7 +43,7 @@ export function ModelBarChart({
   onThresholdChange: (next: number) => void;
   onInspect: (modelName: string) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const trackContainerRef = useRef<HTMLDivElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -102,7 +103,7 @@ export function ModelBarChart({
   };
 
   const formatMetric = (row: ModelPromptCachingRow): string => {
-    if (barMetric === BarMetric.HitRate) return `${row.hitRate.toFixed(1)}%`;
+    if (barMetric === BarMetric.HitRate) return formatCacheHitRate(row.hitRate, "—", i18n.language);
     if (barMetric === BarMetric.UncachedTokens) return formatCompact(row.uncachedTokens);
     return row.estMissedSavings === null ? "—" : formatCompactUsd(row.estMissedSavings);
   };
@@ -239,7 +240,7 @@ export function ModelBarChart({
           <div className="w-[176px] shrink-0" />
           <div className="relative flex flex-1 justify-between text-[11px] text-muted-foreground tabular-nums">
             {AXIS_TICKS.map((tick) => (
-              <span key={tick}>{`${tick}%`}</span>
+              <span key={tick}>{formatCacheHitRateTick(tick, i18n.language)}</span>
             ))}
           </div>
           <div className="w-14 shrink-0" />

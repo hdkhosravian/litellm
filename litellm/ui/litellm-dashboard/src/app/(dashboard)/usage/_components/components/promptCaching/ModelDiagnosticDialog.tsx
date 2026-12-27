@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
+import { formatCacheHitRate } from "@/components/UsagePage/cacheMetrics";
 import { useTranslation } from "react-i18next";
 
 import { useModelCostMap } from "@/app/(dashboard)/hooks/models/useModelCostMap";
@@ -167,7 +168,7 @@ export function ModelDiagnosticDialog({
   thresholdPct: number;
   onClose: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <Dialog
@@ -201,7 +202,7 @@ export function ModelDiagnosticDialog({
                     {model.isFlagged && (
                       <Badge variant="destructive" className="font-sans text-xs">
                         {t("usage.pageView.promptCaching.badgeFlaggedWithRate", {
-                          rate: `${model.hitRate.toFixed(1)}%`,
+                          rate: formatCacheHitRate(model.hitRate, "—", i18n.language),
                         })}
                       </Badge>
                     )}
@@ -211,7 +212,7 @@ export function ModelDiagnosticDialog({
                         className="border-emerald-500/40 bg-emerald-500/10 font-sans text-xs text-emerald-700 dark:text-emerald-400"
                       >
                         {t("usage.pageView.promptCaching.badgeHealthyWithRate", {
-                          rate: `${model.hitRate.toFixed(1)}%`,
+                          rate: formatCacheHitRate(model.hitRate, "—", i18n.language),
                         })}
                       </Badge>
                     )}
@@ -230,7 +231,7 @@ export function ModelDiagnosticDialog({
                     {t("usage.pageView.promptCaching.dialogCacheReadShare")}
                   </div>
                   <div className={cn("mt-1 text-xl font-semibold tabular-nums", getHitRateTone(model))}>
-                    {`${model.hitRate.toFixed(1)}%`}
+                    {formatCacheHitRate(model.hitRate, "—", i18n.language)}
                   </div>
                   <div className="mt-0.5 text-[11px] text-muted-foreground">
                     {t("usage.pageView.promptCaching.dialogInputShareHint", {
@@ -297,7 +298,7 @@ export function ModelDiagnosticDialog({
                                 k.hitRate < thresholdPct ? "text-destructive" : "text-foreground",
                               )}
                             >
-                              {`${k.hitRate.toFixed(1)}%`}
+                              {formatCacheHitRate(k.hitRate, "—", i18n.language)}
                             </TableCell>
                             <TableCell className="text-end text-xs tabular-nums">
                               {formatCompact(k.uncachedTokens)}

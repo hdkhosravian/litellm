@@ -7,8 +7,11 @@ import { renderWithProviders, testQueryClient } from "../../../../../../../tests
 import PromptCachingTab from "./PromptCachingTab";
 import { computePromptCachingAnalytics } from "./promptCachingData";
 
+const locale = vi.hoisted(() => ({ language: "en" }));
+
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
+    i18n: locale,
     t: (key: string, params?: Record<string, unknown>) => {
       if (!params) return key;
       return `${key}:${JSON.stringify(params)}`;
@@ -135,6 +138,7 @@ function inspectClaude(accessToken: string | null = "test-token", view: "model_g
 
 describe("PromptCachingTab", () => {
   beforeEach(() => {
+    locale.language = "en";
     testQueryClient.clear();
     vi.resetAllMocks();
   });
@@ -276,6 +280,21 @@ describe("PromptCachingTab", () => {
     expect(await screen.findByRole("link", { name: settingsLabel })).toBeInTheDocument();
     expect(screen.queryByText(/dialogClaudeAutoInjection/)).not.toBeInTheDocument();
   });
+  it.each([
+    ["fa", "۴۱٫۰٪", "۲٫۰٪", "۲۵٪"],
+    ["en", "41.0%", "2.0%", "25%"],
+    ["zh-CN", "41.0%", "2.0%", "25%"],
+  ])("formats summary, scale and model hit rates in %s", (language, overall, rate, tick) => {
+    locale.language = language;
+    render(<PromptCachingTab analytics={analytics} loading={false} thresholdPct={20} onThresholdChange={vi.fn()} />);
+    expect(screen.getByText(overall)).toBeInTheDocument();
+    expect(screen.getAllByText(tick).length).toBeGreaterThan(0);
+    const row = screen.getByRole("row", { name: /gemini-hydrogen/ });
+    expect(within(row).getByText(rate)).toBeInTheDocument();
+    fireEvent.click(within(row).getByRole("button", { name: "usage.pageView.promptCaching.inspect" }));
+    expect(within(screen.getByRole("dialog")).getAllByText(rate).length).toBeGreaterThan(0);
+  });
+
   it("should render the prompt caching overview and model breakdown", () => {
     render(<PromptCachingTab analytics={analytics} loading={false} thresholdPct={20} onThresholdChange={vi.fn()} />);
 

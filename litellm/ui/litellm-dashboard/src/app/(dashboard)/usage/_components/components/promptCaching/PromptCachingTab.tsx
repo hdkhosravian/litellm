@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown, Search, X } from "lucide-react";
+import { formatCacheHitRate, formatCacheHitRateTick } from "@/components/UsagePage/cacheMetrics";
 import { useTranslation } from "react-i18next";
 import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceLine, XAxis, YAxis } from "recharts";
 
@@ -78,6 +79,7 @@ function SortDirectionIcon({ active, sortDir }: { active: boolean; sortDir: Sort
 }
 
 function HitRateBar({ row }: { row: ModelPromptCachingRow }) {
+  const { i18n } = useTranslation();
   const width = Math.min(100, Math.max(row.hitRate, row.hitRate > 0 ? 3 : 0));
   return (
     <div className="flex items-center justify-end gap-2">
@@ -85,7 +87,7 @@ function HitRateBar({ row }: { row: ModelPromptCachingRow }) {
         <div className={cn("h-full rounded-full", getHitRateBarColor(row))} style={{ width: `${width}%` }} />
       </div>
       <span className={cn("w-12 text-end font-medium tabular-nums", getHitRateLabelTone(row))}>
-        {`${row.hitRate.toFixed(1)}%`}
+        {formatCacheHitRate(row.hitRate, "—", i18n.language)}
       </span>
     </div>
   );
@@ -137,7 +139,7 @@ function FlaggedAlertStrip({
   onInspect: (modelName: string) => void;
   onToggleFlaggedFilter: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const primaryFlagged = flaggedRows[0] ?? null;
 
   return (
@@ -170,7 +172,9 @@ function FlaggedAlertStrip({
               >
                 <ProviderLogo provider={row.provider} className="size-3.5 rounded-[3px]" />
                 <span className="font-mono font-medium">{row.model}</span>
-                <span className="font-semibold text-destructive tabular-nums">{`${row.hitRate.toFixed(1)}%`}</span>
+                <span className="font-semibold text-destructive tabular-nums">
+                  {formatCacheHitRate(row.hitRate, "—", i18n.language)}
+                </span>
                 {row.isNew && (
                   <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
                     {t("usage.pageView.promptCaching.badgeNew")}
@@ -249,7 +253,7 @@ export default function PromptCachingTab({
   dimension = "model_groups",
   claudeSettingsAccessToken,
 }: PromptCachingTabProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [barMetric, setBarMetric] = useState<BarMetric>(BarMetric.HitRate);
   const [filterMode, setFilterMode] = useState<FilterMode>(FilterMode.All);
   const [selectedProvider, setSelectedProvider] = useState<string | null>(null);
@@ -370,7 +374,7 @@ export default function PromptCachingTab({
             <XAxis dataKey="label" tickLine={false} axisLine={false} minTickGap={32} />
             <YAxis
               domain={[0, 100]}
-              tickFormatter={(v: number) => `${v}%`}
+              tickFormatter={(v: number) => formatCacheHitRateTick(v, i18n.language)}
               tickLine={false}
               axisLine={false}
               width={42}
@@ -399,7 +403,7 @@ export default function PromptCachingTab({
                         {trendChartConfig[String(name)]?.label ?? String(name)}
                       </span>
                       <span className="ms-3 font-medium tabular-nums text-foreground">
-                        {`${Number(value ?? 0).toFixed(1)}%`}
+                        {formatCacheHitRate(Number(value ?? 0), "—", i18n.language)}
                       </span>
                     </div>
                   )}

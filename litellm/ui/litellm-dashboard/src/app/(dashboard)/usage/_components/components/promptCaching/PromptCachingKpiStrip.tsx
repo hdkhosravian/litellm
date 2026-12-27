@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { formatCacheHitRate } from "@/components/UsagePage/cacheMetrics";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@/lib/cva.config";
@@ -28,7 +29,7 @@ export function PromptCachingKpiStrip({
   loading: boolean;
   thresholdPct: number;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const hasSparklines = analytics.dailySparklines.length > 1;
   const lowCount = analytics.rows.filter((r) => r.isLow).length;
 
@@ -43,7 +44,7 @@ export function PromptCachingKpiStrip({
       >
         <Stat
           label={t("usage.pageView.promptCaching.kpiOverallHitRate")}
-          value={loading ? null : `${analytics.summary.overallHitRate.toFixed(1)}%`}
+          value={loading ? null : formatCacheHitRate(analytics.summary.overallHitRate, "—", i18n.language)}
           pending={loading}
           hint={
             analytics.summary.deltaPct !== null
