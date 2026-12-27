@@ -919,6 +919,7 @@ const PipelineTestPanel: React.FC<PipelineTestPanelProps> = ({ pipeline, accessT
           {t("policies.flowBuilder.testPanel.title")}
         </span>
         <button
+          aria-label={t("policies.flowBuilder.page.hideTest")}
           onClick={onClose}
           style={{
             background: "none",

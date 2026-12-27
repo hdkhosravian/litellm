@@ -169,6 +169,26 @@ describe("PipelineFlowBuilder", () => {
 });
 
 describe("FlowBuilderPage", () => {
+  it("names the test panel close control and lets the user dismiss the panel", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <FlowBuilderPage
+        onBack={vi.fn()}
+        onSuccess={vi.fn()}
+        accessToken="fixture"
+        availableGuardrails={guardrails}
+        createPolicy={vi.fn()}
+        updatePolicy={vi.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Test Pipeline" }));
+    const close = screen.getByText("x");
+    expect(close).toHaveAccessibleName("Hide Test");
+    await user.click(close);
+    expect(screen.queryByText("x")).not.toBeInTheDocument();
+  });
+
   it("renders its shell in flow with no stacking level, so it can never cover the portalled popup layer", () => {
     const { container } = renderWithProviders(
       <FlowBuilderPage
