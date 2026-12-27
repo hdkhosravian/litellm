@@ -1,5 +1,6 @@
 "use client";
 
+import { localizedCount } from "@/i18n/formats";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -180,7 +181,7 @@ export function CacheFooter({ cache }: { cache: CacheUse | null }) {
       </p>
       <p className="text-sm leading-5 text-muted-foreground">
         {cache
-          ? t("lensSpendInsights.cache.improvable", { count: cache.improvableSessions })
+          ? t("lensSpendInsights.cache.improvable", localizedCount(t, cache.improvableSessions))
           : t("lensSpendInsights.unavailable.notConnected")}
       </p>
     </footer>

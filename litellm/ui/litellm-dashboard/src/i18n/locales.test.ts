@@ -1,6 +1,7 @@
 import i18next from "i18next";
 import { describe, expect, it } from "vitest";
 
+import { localizedCount } from "./formats";
 import i18n from "./i18n";
 import en from "./locales/en.json";
 import fa from "./locales/fa.json";
@@ -104,6 +105,21 @@ describe("fa.json", () => {
     for (const count of [0, 1, 2, 1.5]) {
       expect(instance.t("workflows.drawer.eventCount", { count })).toBe(`${count} رویداد`);
     }
+  });
+
+  it("localizes discovery, Lens and MCP counts while selecting plurals numerically", async () => {
+    const instance = i18next.createInstance();
+    await instance.init({
+      lng: "fa",
+      fallbackLng: false,
+      resources: { fa: { translation: fa }, en: { translation: en } },
+    });
+    expect(instance.t("agents.discovery.ago.minutes", localizedCount(instance.t, 12))).toBe("۱۲ دقیقه پیش");
+    expect(instance.t("lensSpendInsights.takeaway.cycle.up", localizedCount(instance.t, 1.5))).toContain("۱٫۵ ساعت");
+    expect(instance.t("mcpServers.catalog.addedForGroups", localizedCount(instance.t, 1234))).toContain("۱٬۲۳۴ گروه");
+    await instance.changeLanguage("en");
+    expect(instance.t("mcpServers.catalog.addedForGroups", localizedCount(instance.t, 1))).toBe("Installed for 1 group");
+    expect(instance.t("mcpServers.catalog.addedForGroups", localizedCount(instance.t, 2))).toBe("Installed for 2 groups");
   });
 
   it("identifies the exact deletion scope and warns that keys stop working immediately", () => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { localizedCount } from "@/i18n/formats";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { buttonVariants } from "@/components/ui/button";
@@ -42,7 +43,7 @@ export function FilterMenu({
   const chosen = selected.map((value) => options.find((option) => option.value === value) ?? { value, label: value });
   const active = chosen.length > 0;
   const summary =
-    chosen.length === 1 ? chosen[0].label : t("lensSpendInsights.filters.count", { count: chosen.length });
+    chosen.length === 1 ? chosen[0].label : t("lensSpendInsights.filters.count", localizedCount(t, chosen.length));
   const names = chosen.map((option) => option.label).join(", ");
   return (
     <Combobox

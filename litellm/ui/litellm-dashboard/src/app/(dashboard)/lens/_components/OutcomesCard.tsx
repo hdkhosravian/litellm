@@ -1,5 +1,6 @@
 "use client";
 
+import { localizedCount } from "@/i18n/formats";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { formatUsd } from "@/app/(dashboard)/usage/_components/components/overview/overviewData";
@@ -106,7 +107,7 @@ function OutcomeKpis({ outcomes }: { outcomes: OutcomesReport }) {
       ]}
       note={
         outcomes.unlinkedPrs > 0
-          ? t("lensSpendInsights.outcomes.unlinkedPrs", { count: outcomes.unlinkedPrs })
+          ? t("lensSpendInsights.outcomes.unlinkedPrs", localizedCount(t, outcomes.unlinkedPrs))
           : undefined
       }
     />
@@ -181,10 +182,10 @@ function Takeaway({ outcomes }: { outcomes: OutcomesReport }) {
   const spendAndOutputRose = (spendChange ?? 0) > 0 && (prs ?? 0) > 0;
   const costDirection = (change: number) => (change > 0 && spendAndOutputRose ? "outpaced" : direction(change));
   const sentences = [
-    prs !== null && prs !== 0 && t(`lensSpendInsights.takeaway.prs.${direction(prs)}`, { name, count: Math.abs(prs) }),
+    prs !== null && prs !== 0 && t(`lensSpendInsights.takeaway.prs.${direction(prs)}`, { name, ...localizedCount(t, Math.abs(prs)) }),
     cycle !== null &&
       cycle !== 0 &&
-      t(`lensSpendInsights.takeaway.cycle.${direction(cycle)}`, { count: Number(Math.abs(cycle).toFixed(1)) }),
+      t(`lensSpendInsights.takeaway.cycle.${direction(cycle)}`, localizedCount(t, Number(Math.abs(cycle).toFixed(1)))),
     perPr !== null &&
       Math.abs(perPr) >= 0.005 &&
       t(`lensSpendInsights.takeaway.cost.${costDirection(perPr)}`, {

@@ -1,3 +1,4 @@
+import { localizedCount } from "@/i18n/formats";
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MultiSelect } from "@/components/shared/MultiSelect";
@@ -129,7 +130,7 @@ export const useCatalogInstall = ({ accessToken, accessGroups, onInstalled }: Ca
   const audience = {
     admins: t("mcpServers.catalog.changeToAdmins"),
     everyone: t("mcpServers.catalog.changeToEveryone"),
-    groups: t("mcpServers.catalog.changeToGroups", { count: groups.length }),
+    groups: t("mcpServers.catalog.changeToGroups", localizedCount(t, groups.length)),
   }[access];
 
   /** Escape on a closed multi-select empties it, so it must not get the key while groups are chosen. */

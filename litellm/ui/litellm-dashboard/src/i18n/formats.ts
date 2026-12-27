@@ -1,4 +1,4 @@
-import type { Formatter } from "i18next";
+import type { Formatter, TFunction } from "i18next";
 
 import { DEFAULT_LANGUAGE } from "./defaultLanguage";
 
@@ -92,6 +92,11 @@ const NUMERIC_DATE_TIME = {
   minute: "2-digit",
   second: "2-digit",
 } as const;
+
+export const localizedCount = (t: TFunction, count: number) => ({
+  count,
+  displayCount: t("format.number", { val: count }),
+});
 
 const FORMATS = {
   number: cachedFormat((lng, options: Intl.NumberFormatOptions) => {

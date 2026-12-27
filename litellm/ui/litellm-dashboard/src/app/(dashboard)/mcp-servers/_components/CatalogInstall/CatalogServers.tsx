@@ -1,3 +1,4 @@
+import { localizedCount } from "@/i18n/formats";
 import { Check } from "lucide-react";
 import React, { useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -107,7 +108,7 @@ export const CatalogServers: React.FC<CatalogServersProps> = (props) => {
     if (!saved) return t("mcpServers.catalog.added");
     if (saved.allow_all_keys) return t("mcpServers.catalog.addedForEveryone");
     const count = saved.mcp_access_groups?.length ?? 0;
-    return count > 0 ? t("mcpServers.catalog.addedForGroups", { count }) : t("mcpServers.catalog.addedForAdmins");
+    return count > 0 ? t("mcpServers.catalog.addedForGroups", localizedCount(t, count)) : t("mcpServers.catalog.addedForAdmins");
   };
 
   const needOf = (server: DiscoverableMCPServer) => {

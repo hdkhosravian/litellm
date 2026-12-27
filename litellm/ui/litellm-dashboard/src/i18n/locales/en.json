@@ -750,8 +750,8 @@
         "removed": "Removed"
       },
       "accounts": "Accounts",
-      "accountsFailed_one": "Accounts, {{count}} failed",
-      "accountsFailed_other": "Accounts, {{count}} failed",
+      "accountsFailed_one": "Accounts, {{displayCount}} failed",
+      "accountsFailed_other": "Accounts, {{displayCount}} failed",
       "sync": "Sync",
       "syncAccount": "Sync {{name}}",
       "pause": "Pause",
@@ -779,9 +779,9 @@
       "openAgent": "Open agent",
       "ago": {
         "now": "just now",
-        "minutes": "{{count}} min ago",
-        "hours": "{{count}} h ago",
-        "days": "{{count}} d ago"
+        "minutes": "{{displayCount}} min ago",
+        "hours": "{{displayCount}} h ago",
+        "days": "{{displayCount}} d ago"
       },
       "status": {
         "synced": "Synced {{ago}}",
@@ -15908,12 +15908,12 @@
       },
       "addedForEveryone": "Installed for everyone",
       "addedForAdmins": "Installed for admins",
-      "addedForGroups_one": "Installed for {{count}} group",
-      "addedForGroups_other": "Installed for {{count}} groups",
+      "addedForGroups_one": "Installed for {{displayCount}} group",
+      "addedForGroups_other": "Installed for {{displayCount}} groups",
       "changeToAdmins": "Change to admins",
       "changeToEveryone": "Change to everyone",
-      "changeToGroups_one": "Change to {{count}} group",
-      "changeToGroups_other": "Change to {{count}} groups"
+      "changeToGroups_one": "Change to {{displayCount}} group",
+      "changeToGroups_other": "Change to {{displayCount}} groups"
     },
     "activityTab": {
       "title": "Tool calls",
@@ -15924,8 +15924,8 @@
       "loadMore": "Load more",
       "range": {
         "label": "Time range",
-        "days_one": "Last {{count}} day",
-        "days_other": "Last {{count}} days"
+        "days_one": "Last {{displayCount}} day",
+        "days_other": "Last {{displayCount}} days"
       },
       "status": {
         "all": "All statuses",
@@ -23571,8 +23571,8 @@
       },
       "search": "Search {{label}}",
       "noOptions": "Nothing matches",
-      "count_one": "{{count}} selected",
-      "count_other": "{{count}} selected",
+      "count_one": "{{displayCount}} selected",
+      "count_other": "{{displayCount}} selected",
       "activeLabel": "{{label}}: {{names}}",
       "otherClient": "Other clients",
       "outsideGateway": "Runs outside the gateway, so its use is not measured",
@@ -23628,8 +23628,8 @@
       "spendByTask": "Spend by task",
       "classified": "{{spend}} classified gateway spend",
       "classifiedAndSubscriptions": "{{spend}} classified gateway spend · {{subscriptions}} in subscriptions",
-      "unlinkedPrs_one": "Other clients includes {{count}} merged PR with no linked session.",
-      "unlinkedPrs_other": "Other clients includes {{count}} merged PRs with no linked session.",
+      "unlinkedPrs_one": "Other clients includes {{displayCount}} merged PR with no linked session.",
+      "unlinkedPrs_other": "Other clients includes {{displayCount}} merged PRs with no linked session.",
       "noDelivery": "Outcomes cover teams with linked GitHub and Jira data. None of them match these filters."
     },
     "takeaway": {
@@ -23638,16 +23638,16 @@
       "narrowed": "With these filters, {{takeaway}}",
       "noPrs": "Merged PRs: {{reason}}.",
       "prs": {
-        "up_one": "{{name}} merged {{count}} more PR.",
-        "up_other": "{{name}} merged {{count}} more PRs.",
-        "down_one": "{{name}} merged {{count}} fewer PR.",
-        "down_other": "{{name}} merged {{count}} fewer PRs."
+        "up_one": "{{name}} merged {{displayCount}} more PR.",
+        "up_other": "{{name}} merged {{displayCount}} more PRs.",
+        "down_one": "{{name}} merged {{displayCount}} fewer PR.",
+        "down_other": "{{name}} merged {{displayCount}} fewer PRs."
       },
       "cycle": {
-        "up_one": "Median cycle time rose by {{count}} hour.",
-        "up_other": "Median cycle time rose by {{count}} hours.",
-        "down_one": "Median cycle time fell by {{count}} hour.",
-        "down_other": "Median cycle time fell by {{count}} hours."
+        "up_one": "Median cycle time rose by {{displayCount}} hour.",
+        "up_other": "Median cycle time rose by {{displayCount}} hours.",
+        "down_one": "Median cycle time fell by {{displayCount}} hour.",
+        "down_other": "Median cycle time fell by {{displayCount}} hours."
       },
       "cost": {
         "outpaced": "Spend rose faster than output, adding {{amount}} per PR.",
@@ -23666,8 +23666,8 @@
     },
     "cache": {
       "share": "{{share}} of input tokens came from cache",
-      "improvable_one": "{{count}} session could reuse more input",
-      "improvable_other": "{{count}} sessions could reuse more input",
+      "improvable_one": "{{displayCount}} session could reuse more input",
+      "improvable_other": "{{displayCount}} sessions could reuse more input",
       "unavailable": "Cache use"
     },
     "teams": {

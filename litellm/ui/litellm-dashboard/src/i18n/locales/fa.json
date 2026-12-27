@@ -750,8 +750,8 @@
         "removed": "حذف شد"
       },
       "accounts": "حساب‌ها",
-      "accountsFailed_one": "حساب‌ها، {{count}} مورد ناموفق",
-      "accountsFailed_other": "حساب‌ها، {{count}} مورد ناموفق",
+      "accountsFailed_one": "حساب‌ها، {{displayCount}} مورد ناموفق",
+      "accountsFailed_other": "حساب‌ها، {{displayCount}} مورد ناموفق",
       "sync": "همگام‌سازی",
       "syncAccount": "همگام‌سازی {{name}}",
       "pause": "توقف موقت",
@@ -779,9 +779,9 @@
       "openAgent": "باز کردن عامل",
       "ago": {
         "now": "همین حالا",
-        "minutes": "{{count}} دقیقه پیش",
-        "hours": "{{count}} ساعت پیش",
-        "days": "{{count}} روز پیش"
+        "minutes": "{{displayCount}} دقیقه پیش",
+        "hours": "{{displayCount}} ساعت پیش",
+        "days": "{{displayCount}} روز پیش"
       },
       "status": {
         "synced": "{{ago}} همگام شد",
@@ -15908,12 +15908,12 @@
       },
       "addedForEveryone": "برای همه نصب شده است",
       "addedForAdmins": "برای مدیران نصب شده است",
-      "addedForGroups_one": "برای {{count}} گروه نصب شده است",
-      "addedForGroups_other": "برای {{count}} گروه نصب شده است",
+      "addedForGroups_one": "برای {{displayCount}} گروه نصب شده است",
+      "addedForGroups_other": "برای {{displayCount}} گروه نصب شده است",
       "changeToAdmins": "تغییر دسترسی به مدیران",
       "changeToEveryone": "تغییر دسترسی به همه",
-      "changeToGroups_one": "تغییر دسترسی به {{count}} گروه",
-      "changeToGroups_other": "تغییر دسترسی به {{count}} گروه"
+      "changeToGroups_one": "تغییر دسترسی به {{displayCount}} گروه",
+      "changeToGroups_other": "تغییر دسترسی به {{displayCount}} گروه"
     },
     "activityTab": {
       "title": "فراخوانی‌های ابزار",
@@ -15924,8 +15924,8 @@
       "loadMore": "نمایش بیشتر",
       "range": {
         "label": "بازهٔ زمانی",
-        "days_one": "{{count}} روز گذشته",
-        "days_other": "{{count}} روز گذشته"
+        "days_one": "{{displayCount}} روز گذشته",
+        "days_other": "{{displayCount}} روز گذشته"
       },
       "status": {
         "all": "تمام وضعیت‌ها",
@@ -23571,8 +23571,8 @@
       },
       "search": "جست‌وجوی {{label}}",
       "noOptions": "هیچ چیز مطابقت ندارد",
-      "count_one": "{{count}} مورد انتخاب شده است",
-      "count_other": "{{count}} مورد انتخاب شده است",
+      "count_one": "{{displayCount}} مورد انتخاب شده است",
+      "count_other": "{{displayCount}} مورد انتخاب شده است",
       "activeLabel": "{{label}}: {{names}}",
       "otherClient": "سایر کلاینت‌ها",
       "outsideGateway": "خارج از درگاه اجرا می‌شود و مصرف آن اندازه‌گیری نمی‌شود",
@@ -23628,8 +23628,8 @@
       "spendByTask": "هزینه به تفکیک کار",
       "classified": "{{spend}} هزینهٔ طبقه‌بندی‌شدهٔ درگاه",
       "classifiedAndSubscriptions": "{{spend}} هزینهٔ طبقه‌بندی‌شدهٔ درگاه · {{subscriptions}} هزینهٔ اشتراک‌ها",
-      "unlinkedPrs_one": "سایر کلاینت‌ها شامل {{count}} PR ادغام‌شدهٔ بدون نشست مرتبط است.",
-      "unlinkedPrs_other": "سایر کلاینت‌ها شامل {{count}} PR ادغام‌شدهٔ بدون نشست مرتبط است.",
+      "unlinkedPrs_one": "سایر کلاینت‌ها شامل {{displayCount}} PR ادغام‌شدهٔ بدون نشست مرتبط است.",
+      "unlinkedPrs_other": "سایر کلاینت‌ها شامل {{displayCount}} PR ادغام‌شدهٔ بدون نشست مرتبط است.",
       "noDelivery": "نتایج مربوط به تیم‌هایی است که داده‌های GitHub و Jira آن‌ها متصل است. هیچ‌یک با این فیلترها مطابقت ندارند."
     },
     "takeaway": {
@@ -23638,16 +23638,16 @@
       "narrowed": "با این فیلترها، {{takeaway}}",
       "noPrs": "PRهای ادغام‌شده: {{reason}}.",
       "prs": {
-        "up_one": "{{name}} تعداد {{count}} PR بیشتر ادغام کرد.",
-        "up_other": "{{name}} تعداد {{count}} PR بیشتر ادغام کرد.",
-        "down_one": "{{name}} تعداد {{count}} PR کمتر ادغام کرد.",
-        "down_other": "{{name}} تعداد {{count}} PR کمتر ادغام کرد."
+        "up_one": "{{name}} تعداد {{displayCount}} PR بیشتر ادغام کرد.",
+        "up_other": "{{name}} تعداد {{displayCount}} PR بیشتر ادغام کرد.",
+        "down_one": "{{name}} تعداد {{displayCount}} PR کمتر ادغام کرد.",
+        "down_other": "{{name}} تعداد {{displayCount}} PR کمتر ادغام کرد."
       },
       "cycle": {
-        "up_one": "میانهٔ زمان چرخه {{count}} ساعت افزایش یافت.",
-        "up_other": "میانهٔ زمان چرخه {{count}} ساعت افزایش یافت.",
-        "down_one": "میانهٔ زمان چرخه {{count}} ساعت کاهش یافت.",
-        "down_other": "میانهٔ زمان چرخه {{count}} ساعت کاهش یافت."
+        "up_one": "میانهٔ زمان چرخه {{displayCount}} ساعت افزایش یافت.",
+        "up_other": "میانهٔ زمان چرخه {{displayCount}} ساعت افزایش یافت.",
+        "down_one": "میانهٔ زمان چرخه {{displayCount}} ساعت کاهش یافت.",
+        "down_other": "میانهٔ زمان چرخه {{displayCount}} ساعت کاهش یافت."
       },
       "cost": {
         "outpaced": "رشد هزینه از رشد خروجی سریع‌تر بود و {{amount}} به هزینهٔ هر PR افزود.",
@@ -23666,8 +23666,8 @@
     },
     "cache": {
       "share": "{{share}} از توکن‌های ورودی از کش خوانده شدند",
-      "improvable_one": "در {{count}} نشست می‌توان ورودی بیشتری را دوباره استفاده کرد",
-      "improvable_other": "در {{count}} نشست می‌توان ورودی بیشتری را دوباره استفاده کرد",
+      "improvable_one": "در {{displayCount}} نشست می‌توان ورودی بیشتری را دوباره استفاده کرد",
+      "improvable_other": "در {{displayCount}} نشست می‌توان ورودی بیشتری را دوباره استفاده کرد",
       "unavailable": "استفاده از کش"
     },
     "teams": {

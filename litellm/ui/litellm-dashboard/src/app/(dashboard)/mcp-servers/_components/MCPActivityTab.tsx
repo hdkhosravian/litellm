@@ -1,3 +1,4 @@
+import { localizedCount } from "@/i18n/formats";
 import { useDebouncedValue } from "@tanstack/react-pacer/debouncer";
 import { RefreshCw } from "lucide-react";
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
@@ -58,7 +59,7 @@ export const MCPActivityTab = () => {
   const calls = query.data?.pages.flatMap((page) => page.calls) ?? [];
   const rangeItems = DAY_RANGES.map((range) => ({
     value: String(range),
-    label: t("mcpServers.activityTab.range.days", { count: range }),
+    label: t("mcpServers.activityTab.range.days", localizedCount(t, range)),
   }));
   const statusItems = STATUSES.map((status) => ({
     value: status,

@@ -1,3 +1,4 @@
+import { localizedCount } from "@/i18n/formats";
 import { Cloud } from "lucide-react";
 import { type KeyboardEvent, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -123,7 +124,7 @@ export function DiscoveredAccounts({
       <Button
         variant="outline"
         className="relative"
-        aria-label={failed ? t("agents.discovery.accountsFailed", { count: failed }) : undefined}
+        aria-label={failed ? t("agents.discovery.accountsFailed", localizedCount(t, failed)) : undefined}
         onClick={() => onOpenChange(true)}
       >
         <Cloud className="max-lg:hidden" />

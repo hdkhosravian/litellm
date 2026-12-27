@@ -1,3 +1,4 @@
+import { localizedCount } from "@/i18n/formats";
 import type { TFunction } from "i18next";
 import { displayTime } from "@/i18n/displayDate";
 import type { Source } from "./discoveryTypes";
@@ -16,10 +17,10 @@ export function scopeOf({ provider, account, region, project }: Source): string 
 export function relativeTime(iso: string, now: number, t: TFunction): string {
   const minutes = Math.floor((now - Date.parse(iso)) / 60000);
   if (minutes < 1) return t("agents.discovery.ago.now");
-  if (minutes < 60) return t("agents.discovery.ago.minutes", { count: minutes });
+  if (minutes < 60) return t("agents.discovery.ago.minutes", localizedCount(t, minutes));
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return t("agents.discovery.ago.hours", { count: hours });
-  return t("agents.discovery.ago.days", { count: Math.floor(hours / 24) });
+  if (hours < 24) return t("agents.discovery.ago.hours", localizedCount(t, hours));
+  return t("agents.discovery.ago.days", localizedCount(t, Math.floor(hours / 24)));
 }
 
 export type Tone = "success" | "busy" | "idle" | "warning" | "error";
