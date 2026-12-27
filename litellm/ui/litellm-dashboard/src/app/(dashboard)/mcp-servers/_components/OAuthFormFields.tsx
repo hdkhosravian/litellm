@@ -74,6 +74,7 @@ const UpstreamResourceField: React.FC = () => {
       {(control) => (
         <Input
           {...textControl(control)}
+          dir="ltr"
           placeholder={t("mcpServers.oauthFormFields.upstreamResource.placeholder")}
           className={fieldClassName}
         />
@@ -197,6 +198,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
             {(control) => (
               <Input
                 {...textControl(control)}
+                dir="ltr"
                 placeholder="https://auth.example.com/oauth/token"
                 className={fieldClassName}
               />
@@ -309,7 +311,12 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
             name="issuer"
           >
             {(control) => (
-              <Input {...textControl(control)} placeholder="https://issuer.example.com" className={fieldClassName} />
+              <Input
+                {...textControl(control)}
+                dir="ltr"
+                placeholder="https://issuer.example.com"
+                className={fieldClassName}
+              />
             )}
           </MountedFormField>
           <MountedFormField
@@ -324,6 +331,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
             {(control) => (
               <Input
                 {...textControl(control)}
+                dir="ltr"
                 placeholder="https://example.com/oauth/authorize"
                 className={fieldClassName}
               />
@@ -341,6 +349,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
             {(control) => (
               <Input
                 {...textControl(control)}
+                dir="ltr"
                 placeholder="https://example.com/oauth/token"
                 className={fieldClassName}
               />
@@ -359,6 +368,7 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
             {(control) => (
               <Input
                 {...textControl(control)}
+                dir="ltr"
                 placeholder="https://example.com/oauth/register"
                 className={fieldClassName}
               />

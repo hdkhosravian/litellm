@@ -14,6 +14,22 @@ describe("OAuthFormFields", () => {
     vi.clearAllMocks();
   });
 
+  it.each([false, true])("keeps OAuth URLs left-to-right inside RTL forms (M2M: %s)", (isM2M) => {
+    render(
+      <div dir="rtl">
+        <WithForm>
+          <OAuthFormFields isM2M={isM2M} />
+        </WithForm>
+      </div>,
+    );
+
+    const fields = screen.getAllByPlaceholderText(/https:\/\//);
+    expect(fields).toHaveLength(isM2M ? 2 : 5);
+    for (const field of fields) {
+      expect(field).toHaveAttribute("dir", "ltr");
+    }
+  });
+
   // ── visibility by flow type ─────────────────────────────────────────────────
 
   // The RFC 8707 resource indicator applies to both OAuth arms: the interactive authorize/token legs
