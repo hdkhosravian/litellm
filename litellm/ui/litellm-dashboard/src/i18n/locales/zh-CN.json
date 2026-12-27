@@ -10695,8 +10695,8 @@
       "connectModeSubtitle": "请关闭此连接不应使用的服务器。点击服务器可查看工具或登录。",
       "subtitle": "浏览工具，授权后即可在对话中使用",
       "loadingTools": "正在加载工具…",
-      "toolsAvailable_one": "{{count}} 个可用工具",
-      "toolsAvailable_other": "{{count}} 个可用工具",
+      "toolsAvailable_one": "{{displayCount}} 个可用工具",
+      "toolsAvailable_other": "{{displayCount}} 个可用工具",
       "searchPlaceholder": "搜索服务器…",
       "tabs": {
         "all": "全部",

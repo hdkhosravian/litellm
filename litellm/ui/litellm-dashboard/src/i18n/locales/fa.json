@@ -10997,8 +10997,8 @@
       "connectModeSubtitle": "سرورهایی را که این اتصال نباید از آن‌ها استفاده کند، غیرفعال کنید. روی یک سرور کلیک کنید تا ابزارهای آن را مشاهده کنید یا وارد شوید",
       "subtitle": "ابزارها را مرور کنید، یک بار احراز هویت کنید، در چت استفاده کنید",
       "loadingTools": "ابزارها در حال بارگذاری هستند...",
-      "toolsAvailable_one": "{{count}} ابزار موجود",
-      "toolsAvailable_other": "{{count}} ابزار در دسترس",
+      "toolsAvailable_one": "{{displayCount}} ابزار موجود",
+      "toolsAvailable_other": "{{displayCount}} ابزار در دسترس",
       "searchPlaceholder": "سرورهای جست‌وجو...",
       "tabs": {
         "all": "همه",

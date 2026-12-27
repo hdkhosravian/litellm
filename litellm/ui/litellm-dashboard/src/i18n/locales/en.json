@@ -10997,8 +10997,8 @@
       "connectModeSubtitle": "Turn off any server this connection should not use. Click a server to see its tools or sign in",
       "subtitle": "Browse tools, authenticate once, use in chat",
       "loadingTools": "Loading tools...",
-      "toolsAvailable_one": "{{count}} tool available",
-      "toolsAvailable_other": "{{count}} tools available",
+      "toolsAvailable_one": "{{displayCount}} tool available",
+      "toolsAvailable_other": "{{displayCount}} tools available",
       "searchPlaceholder": "Search servers...",
       "tabs": {
         "all": "All",

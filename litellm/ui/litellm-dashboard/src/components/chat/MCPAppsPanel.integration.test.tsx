@@ -2,6 +2,9 @@ import React from "react";
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { I18nextProvider } from "react-i18next";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import MCPAppsPanel, { type LockedOn, type ServerListReport } from "./MCPAppsPanel";
 import {
   deleteMCPOAuthUserCredential,
@@ -86,6 +89,27 @@ describe("MCPAppsPanel logos", () => {
     expect(await screen.findByText("no_logo")).toBeInTheDocument();
     expect(screen.queryByAltText("no_logo logo")).not.toBeInTheDocument();
     expect(screen.getByText("N")).toBeInTheDocument();
+  });
+
+  it("formats tool and selected server counts in the active language", async () => {
+    const locale = i18n.cloneInstance({ forkResourceStore: true });
+    locale.addResourceBundle("fa", "translation", fa);
+    await locale.changeLanguage("fa");
+    vi.mocked(fetchMCPServers).mockResolvedValue([servers[1]]);
+    vi.mocked(listMCPTools).mockResolvedValue({ tools: [{ name: "docs.search" }, { name: "docs.read" }] });
+    render(
+      <I18nextProvider i18n={locale}>
+        <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+          <MCPAppsPanel accessToken="tok" selectedServers={["local_logo"]} onChange={vi.fn()} />
+        </QueryClientProvider>
+      </I18nextProvider>,
+    );
+
+    expect(await screen.findByText("۲ ابزار در دسترس")).toBeInTheDocument();
+    expect(screen.getByText("· ۲")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /\(۱\)/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByText("local_logo"));
+    expect(await screen.findByText("۲")).toBeInTheDocument();
   });
 
   it("keeps server text independent of the panel direction and server IDs left-to-right", async () => {

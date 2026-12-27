@@ -623,7 +623,7 @@ const MCPAppsPanel: React.FC<Props> = ({
           <h3 className="m-0 text-[15px] font-semibold text-foreground">{t("chat.mcpAppsPanel.availableTools")}</h3>
           {!loadingTools && (
             <span className="text-[11px] font-semibold text-muted-foreground bg-muted rounded px-1.5 py-0.5">
-              {detailTools.length}
+              {t("format.number", { val: detailTools.length })}
             </span>
           )}
         </div>
@@ -686,7 +686,10 @@ const MCPAppsPanel: React.FC<Props> = ({
               ) : totalTools > 0 ? (
                 <span className="flex items-center gap-1 text-xs text-muted-foreground">
                   <Wrench className="h-3 w-3" />
-                  {t("chat.mcpAppsPanel.toolsAvailable", { count: totalTools })}
+                  {t("chat.mcpAppsPanel.toolsAvailable", {
+                    count: totalTools,
+                    displayCount: t("format.number", { val: totalTools }),
+                  })}
                 </span>
               ) : null}
             </div>
@@ -710,7 +713,7 @@ const MCPAppsPanel: React.FC<Props> = ({
           </TabsTrigger>
           <TabsTrigger value="connected" className="rounded-none px-4 py-2 text-[13px]">
             {t(labels.tab)}
-            {connectedCount > 0 ? ` (${connectedCount})` : ""}
+            {connectedCount > 0 ? ` (${t("format.number", { val: connectedCount })})` : ""}
           </TabsTrigger>
         </TabsList>
       </Tabs>
@@ -776,7 +779,7 @@ const MCPAppsPanel: React.FC<Props> = ({
                     {count !== undefined ? (
                       count > 0 ? (
                         <span className="shrink-0 flex items-center gap-1 text-muted-foreground">
-                          · <Wrench className="h-2.5 w-2.5" /> {count}
+                          · <Wrench className="h-2.5 w-2.5" /> {t("format.number", { val: count })}
                         </span>
                       ) : null
                     ) : loadingCounts ? (
