@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import type { ParseKeys } from "i18next";
+import type { ParseKeys, TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import type { TooltipContentProps, TooltipValueType } from "recharts";
 
@@ -45,10 +45,11 @@ export const ValueTooltip = ({
   label,
   valueFormatter,
 }: ChartTooltipProps & { valueFormatter?: (value: number) => string }) => {
+  const { t } = useTranslation();
   if (!active || !payload || payload.length === 0) return null;
 
   const formatValue = (value: unknown): string => {
-    if (typeof value === "number") return valueFormatter ? valueFormatter(value) : value.toLocaleString();
+    if (typeof value === "number") return valueFormatter ? valueFormatter(value) : t("format.number", { val: value });
     return value == null ? "" : String(value);
   };
 
@@ -82,10 +83,9 @@ const rawMetricValue = (row: unknown, dataKey: string): number | undefined => {
   return typeof value === "number" ? value : undefined;
 };
 
-const formatMetricValue = (rawValue: number | undefined, isSpend: boolean): string => {
-  if (rawValue === undefined) return i18n.t("shared.charts.chartTooltip.notAvailable");
-  if (isSpend) return `$${rawValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  return rawValue.toLocaleString();
+const formatMetricValue = (rawValue: number | undefined, isSpend: boolean, t: TFunction): string => {
+  if (rawValue === undefined) return t("shared.charts.chartTooltip.notAvailable");
+  return t(isSpend ? "format.usd" : "format.number", { val: rawValue });
 };
 
 export const CustomTooltip = ({ active, payload, label }: ChartTooltipProps) => {
@@ -99,7 +99,7 @@ export const CustomTooltip = ({ active, payload, label }: ChartTooltipProps) => 
         const dataKey = item.dataKey?.toString();
         if (!dataKey || !item.payload) return null;
 
-        const formattedValue = formatMetricValue(rawMetricValue(item.payload, dataKey), dataKey.includes("spend"));
+        const formattedValue = formatMetricValue(rawMetricValue(item.payload, dataKey), dataKey.includes("spend"), t);
 
         return (
           <div key={dataKey} className="flex items-center justify-between space-x-4">

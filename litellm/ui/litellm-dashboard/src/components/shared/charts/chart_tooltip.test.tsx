@@ -1,5 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import React from "react";
+import { I18nextProvider } from "react-i18next";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import { describe, expect, it } from "vitest";
 import { CustomTooltip, ValueTooltip, type ChartTooltipProps } from "./chart_tooltip";
 
@@ -24,7 +27,28 @@ const metricsPayload = (
     },
   }) as NonNullable<ChartTooltipProps["payload"]>[number];
 
+const persian = i18n.cloneInstance({ lng: "fa", forkResourceStore: true });
+persian.addResourceBundle("fa", "translation", fa);
+
 describe("CustomTooltip", () => {
+  it("uses the dashboard language for spend, counts, and unavailable metrics", () => {
+    const payload = [
+      metricsPayload("metrics.spend", 1),
+      metricsPayload("metrics.total_tokens", 2),
+      metricsPayload("metrics.missing", 3),
+    ];
+    render(
+      <I18nextProvider i18n={persian}>
+        <CustomTooltip active payload={payload} label="2026-01-15" />
+      </I18nextProvider>,
+    );
+
+    const usd = new Intl.NumberFormat("fa", { style: "currency", currency: "USD" });
+    expect(screen.getByText(usd.format(1234.567))).toBeInTheDocument();
+    expect(screen.getByText((1000).toLocaleString("fa"))).toBeInTheDocument();
+    expect(screen.getByText(fa.shared.charts.chartTooltip.notAvailable)).toBeInTheDocument();
+  });
+
   it("returns null when not active or payload is empty", () => {
     const inactive = render(
       <CustomTooltip active={false} payload={[metricsPayload("metrics.total_tokens", 1000)]} label="2026-01-15" />,
@@ -91,6 +115,16 @@ describe("ValueTooltip", () => {
     expect(screen.getByText("2026-01-15")).toBeInTheDocument();
     expect(screen.getByText("passed")).toBeInTheDocument();
     expect(screen.getByText("1,000")).toBeInTheDocument();
+  });
+
+  it("formats default values in Persian when the dashboard language differs from the browser", () => {
+    render(
+      <I18nextProvider i18n={persian}>
+        <ValueTooltip active payload={payload} label="2026-01-15" />
+      </I18nextProvider>,
+    );
+
+    expect(screen.getByText((1000).toLocaleString("fa"))).toBeInTheDocument();
   });
 
   it("applies the valueFormatter to values", () => {
