@@ -25,7 +25,7 @@ interface EndpointRow {
 }
 
 const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const calculateSuccessRate = (successful: number, total: number): number => {
     if (total === 0) return 0;
     return (successful / total) * 100;
@@ -46,7 +46,7 @@ const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData })
     {
       header: t("usage.endpointUsage.table.columns.endpoint"),
       accessorKey: "endpoint",
-      cell: ({ row }) => <span className="font-mono text-xs text-foreground">{row.original.endpoint}</span>,
+      cell: ({ row }) => <bdi dir="ltr" className="font-mono text-xs text-foreground">{row.original.endpoint}</bdi>,
     },
     {
       header: t("usage.endpointUsage.table.columns.successfulFailed"),
@@ -72,10 +72,10 @@ const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData })
               </Meter>
             </div>
             <div className="flex min-w-[100px] items-center gap-1.5 text-xs tabular-nums">
-              <span className="text-foreground">{record.successful_requests.toLocaleString()}</span>
+              <span className="text-foreground">{record.successful_requests.toLocaleString(i18n.language)}</span>
               <span className="text-muted-foreground">/</span>
               <span className={record.failed_requests > 0 ? "text-destructive" : "text-muted-foreground"}>
-                {record.failed_requests.toLocaleString()}
+                {record.failed_requests.toLocaleString(i18n.language)}
               </span>
             </div>
           </div>
@@ -86,7 +86,7 @@ const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData })
       header: t("usage.endpointUsage.table.columns.totalRequest"),
       accessorKey: "api_requests",
       meta: { numeric: true },
-      cell: ({ row }) => <span className="tabular-nums">{row.original.api_requests.toLocaleString()}</span>,
+      cell: ({ row }) => <span className="tabular-nums">{row.original.api_requests.toLocaleString(i18n.language)}</span>,
     },
     {
       header: t("usage.endpointUsage.table.columns.successRate"),
@@ -94,7 +94,11 @@ const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData })
       meta: { numeric: true },
       cell: ({ row }) => {
         const value = row.original.successRate;
-        const successRateStr = value.toFixed(2);
+        const successRateStr = (Number(value.toFixed(2)) / 100).toLocaleString(i18n.language, {
+          style: "percent",
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
         return (
           <span
             className={cn(
@@ -102,7 +106,7 @@ const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData })
               value >= 95 ? "text-foreground" : value >= 80 ? "text-warning" : "text-destructive",
             )}
           >
-            {successRateStr}%
+            {successRateStr}
           </span>
         );
       },
@@ -111,7 +115,7 @@ const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData })
       header: t("usage.endpointUsage.table.columns.totalTokens"),
       accessorKey: "total_tokens",
       meta: { numeric: true },
-      cell: ({ row }) => <span className="tabular-nums">{row.original.total_tokens.toLocaleString()}</span>,
+      cell: ({ row }) => <span className="tabular-nums">{row.original.total_tokens.toLocaleString(i18n.language)}</span>,
     },
     {
       header: t("usage.endpointUsage.table.columns.spend"),
@@ -127,7 +131,7 @@ const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData })
       title={t("usage.endpointUsage.table.title")}
       action={
         <span className="text-xs text-muted-foreground tabular-nums">
-          {dataSource.length.toLocaleString()}{" "}
+          {dataSource.length.toLocaleString(i18n.language)}{" "}
           {dataSource.length === 1
             ? t("usage.endpointUsage.table.endpointSingular")
             : t("usage.endpointUsage.table.endpointPlural")}
