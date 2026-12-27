@@ -14802,13 +14802,13 @@
       }
     },
     "tokenEndpointAuthMethodField": {
-      "label": "روش احراز هویت توکن نقطهٔ پایانی (اختیاری)",
+      "label": "روش احراز هویت در نقطهٔ پایانی توکن (اختیاری)",
       "tooltip": "روش احراز هویت پروکسی در نقطهٔ پایانی دریافت توکن OAuth سرویس بالادستی را تعیین کنید. در روش Client Secret Basic، اطلاعات احراز هویت کلاینت در سرآیند Authorization با طرح HTTP Basic ارسال می‌شود. اگر این فیلد را خالی بگذارید، روش پیش‌فرض Client Secret Post این اطلاعات را در بدنهٔ درخواست می‌فرستد.",
-      "placeholder": "پیش‌فرض (ارسال رمز کلاینت)",
-      "placeholderEditing": "برای حفظ موجود (پست رمز عمومی کلاینت پیش‌فرض)، خالی بگذارید",
+      "placeholder": "پیش‌فرض (Client Secret Post)",
+      "placeholderEditing": "برای حفظ روش فعلی، خالی بگذارید (پیش‌فرض Client Secret Post)",
       "methods": {
-        "clientSecretBasic": "رمز کلاینت پایه",
-        "clientSecretPost": "پست رمز کلاینت"
+        "clientSecretBasic": "Client Secret Basic (در سرآیند درخواست)",
+        "clientSecretPost": "Client Secret Post (در بدنهٔ درخواست)"
       }
     },
     "upstreamTokenHeaderField": {
