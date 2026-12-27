@@ -143,6 +143,23 @@ describe("fa.json", () => {
     expect(fa.adminPanel.userBannerSettings.description).toContain("با تغییر محتوا");
   });
 
+  it("separates model retirement reminders from the free performance alert limit", () => {
+    const { inbox, migrationDetail, monitoring, emailSetup } = fa.alerts;
+    expect(inbox.columns.deprecation).toContain("پایان پشتیبانی");
+    expect(migrationDetail.summary.deprecation).toBe(inbox.columns.deprecation);
+    expect(monitoring.freeNote).toContain("هشدارهای پایان پشتیبانی از مدل‌ها نامحدود");
+    expect(monitoring.freeNote).toContain("۵ هشدار رایگان");
+    expect(monitoring.enterprise).toContain("Enterprise");
+    const reminders = emailSetup.steps.reminders.description;
+    const event = fa.loggingAndAlerts.emailEvents.descriptions.modelDeprecations;
+    for (const message of [reminders, event]) {
+      expect(message).toContain("صاحبان کلیدهای مرتبط و مدیران تیم");
+      expect(message).toContain("۳۰ روز و ۱ روز پیش از پایان پشتیبانی");
+    }
+    expect(event).toContain("به‌طور پیش‌فرض غیرفعال");
+    expect(reminders).toContain("مدیران درگاه");
+  });
+
   it("distinguishes reversible blocking from deletion and identifies the deactivated account", () => {
     const dialog = fa.keyDetail.keyInfoView.blockDialog;
     expect(dialog.blockDescription).toContain("401");
