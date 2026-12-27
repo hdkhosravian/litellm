@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { USER_TEXT_DIRECTION } from "@/i18n/languages";
+import { TECHNICAL_TEXT_DIRECTION, USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { useRolesEnabled } from "@/app/(dashboard)/hooks/uiSettings/useRolesEnabled";
 import { Search, ArrowLeft, ChevronRight, Wrench, CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -591,8 +591,10 @@ const MCPAppsPanel: React.FC<Props> = ({
             </div>
           )}
           <div className="flex-1">
-            <h2 className="m-0 mb-1 text-[22px] font-bold text-foreground">{name}</h2>
-            <p className="m-0 text-sm text-muted-foreground">
+            <h2 className="m-0 mb-1 text-[22px] font-bold text-foreground">
+              <bdi dir={USER_TEXT_DIRECTION}>{name}</bdi>
+            </h2>
+            <p dir={USER_TEXT_DIRECTION} className="m-0 text-sm text-muted-foreground">
               {detailServer.description ?? t("chat.mcpAppsPanel.defaultDescription")}
             </p>
           </div>
@@ -602,15 +604,17 @@ const MCPAppsPanel: React.FC<Props> = ({
         <h3 className="m-0 mb-3 text-[15px] font-semibold text-foreground">{t("chat.mcpAppsPanel.information")}</h3>
         <div className="border rounded-lg overflow-hidden mb-7">
           {[
-            [t("chat.mcpAppsPanel.info.serverId"), detailServer.server_id],
+            [t("chat.mcpAppsPanel.info.serverId"), detailServer.server_id, TECHNICAL_TEXT_DIRECTION],
             [t("chat.mcpAppsPanel.info.transport"), handleTransport(detailServer.transport, detailServer.spec_path)],
             [t("chat.mcpAppsPanel.info.status"), isConnected ? t(labels.on) : t(labels.off)],
           ]
             .filter(([, v]) => v)
-            .map(([label, value], i, arr) => (
+            .map(([label, value, direction], i, arr) => (
               <div key={label} className={`flex px-4 py-3 text-[13px] ${i < arr.length - 1 ? "border-b" : ""}`}>
                 <span className="w-[140px] text-muted-foreground shrink-0">{label}</span>
-                <span className="text-foreground font-medium">{value}</span>
+                <span dir={direction} className="text-foreground font-medium">
+                  {value}
+                </span>
               </div>
             ))}
         </div>
@@ -762,9 +766,13 @@ const MCPAppsPanel: React.FC<Props> = ({
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium text-foreground truncate">{name}</div>
+                  <div className="text-sm font-medium text-foreground truncate">
+                    <bdi dir={USER_TEXT_DIRECTION}>{name}</bdi>
+                  </div>
                   <div className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
-                    <span className="truncate">{server.description ?? t("chat.mcpAppsPanel.defaultDescription")}</span>
+                    <span dir={USER_TEXT_DIRECTION} className="truncate">
+                      {server.description ?? t("chat.mcpAppsPanel.defaultDescription")}
+                    </span>
                     {count !== undefined ? (
                       count > 0 ? (
                         <span className="shrink-0 flex items-center gap-1 text-muted-foreground">

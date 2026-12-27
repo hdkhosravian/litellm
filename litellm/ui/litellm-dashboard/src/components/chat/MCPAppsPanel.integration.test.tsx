@@ -88,6 +88,21 @@ describe("MCPAppsPanel logos", () => {
     expect(screen.getByText("N")).toBeInTheDocument();
   });
 
+  it("keeps server text independent of the panel direction and server IDs left-to-right", async () => {
+    vi.mocked(fetchMCPServers).mockResolvedValue([{ ...servers[1], description: "راهنمای QA-42" }]);
+    vi.mocked(listMCPTools).mockResolvedValue({ tools: [] });
+    renderPanel();
+
+    const name = await screen.findByText("local_logo");
+    expect(name).toHaveAttribute("dir", "auto");
+    expect(screen.getByText("راهنمای QA-42")).toHaveAttribute("dir", "auto");
+    fireEvent.click(name);
+
+    expect(await screen.findByText("s-local")).toHaveAttribute("dir", "ltr");
+    expect(screen.getByText("local_logo")).toHaveAttribute("dir", "auto");
+    expect(screen.getByText("راهنمای QA-42")).toHaveAttribute("dir", "auto");
+  });
+
   it("isolates technical names and mixed-language tool descriptions", async () => {
     vi.mocked(fetchMCPServers).mockResolvedValue(servers);
     vi.mocked(listMCPTools).mockResolvedValue({ tools: [{ name: "docs.search", description: "جست‌وجو در QA-42" }] });
