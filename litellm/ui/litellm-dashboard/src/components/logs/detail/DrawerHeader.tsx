@@ -143,21 +143,25 @@ function CopyableId({ value, label, muted }: { value: string; label: string; mut
         <TooltipTrigger
           render={
             <span
-              className={`block truncate [font-family:monospace] ${muted ? "text-[13px] text-muted-foreground" : "text-[16px] font-semibold"}`}
+              className={`flex min-w-0 items-center [font-family:monospace] ${muted ? "text-[13px] text-muted-foreground" : "text-[16px] font-semibold"}`}
             />
           }
         >
-          {value}
+          <bdi dir="ltr" className="truncate">
+            {value}
+          </bdi>
           <button
             type="button"
             aria-label={copied ? t("logs.detail.header.copied") : t("logs.detail.header.copyLabel", { label })}
             onClick={handleCopy}
-            className="ms-1 align-middle text-muted-foreground hover:text-foreground"
+            className="ms-1 shrink-0 text-muted-foreground hover:text-foreground"
           >
             {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
           </button>
         </TooltipTrigger>
-        <TooltipContent>{value}</TooltipContent>
+        <TooltipContent>
+          <bdi dir="ltr" className="wrap-anywhere">{value}</bdi>
+        </TooltipContent>
       </Tooltip>
     </TooltipProvider>
   );

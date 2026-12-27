@@ -126,7 +126,7 @@ export function LogDetailContent({
           className="mb-6 flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm"
         >
           <CircleAlert className="size-4 shrink-0 text-destructive" />
-          <div>
+          <div className="min-w-0 wrap-anywhere">
             <div className="font-medium text-destructive">{t("logs.detail.content.requestFailed")}</div>
             <ErrorDescription errorInfo={errorInfo} />
           </div>
@@ -334,18 +334,20 @@ function ErrorDescription({ errorInfo }: { errorInfo: any }) {
     <div>
       {errorInfo.error_code && (
         <div>
-          <span className="font-semibold">{t("logs.detail.content.errorCode")}</span> {errorInfo.error_code}
+          <span className="font-semibold">{t("logs.detail.content.errorCode")}</span>{" "}
+          <bdi dir="ltr">{errorInfo.error_code}</bdi>
         </div>
       )}
       {errorInfo.error_message && (
         <div>
-          <span className="font-semibold">{t("logs.detail.content.errorMessage")}</span> {errorInfo.error_message}
+          <span className="font-semibold">{t("logs.detail.content.errorMessage")}</span>{" "}
+          <bdi dir="auto">{errorInfo.error_message}</bdi>
         </div>
       )}
       {errorInfo.provider_specific_fields && Object.keys(errorInfo.provider_specific_fields).length > 0 && (
         <div className="mt-2">
           <span className="font-semibold">{t("logs.detail.content.providerSpecificFields")}</span>
-          <pre className="mt-1 max-h-48 overflow-auto rounded bg-muted/60 p-2 font-mono text-xs whitespace-pre-wrap break-all">
+          <pre dir="ltr" className="mt-1 max-h-48 overflow-auto rounded bg-muted/60 p-2 font-mono text-xs whitespace-pre-wrap break-all">
             {JSON.stringify(errorInfo.provider_specific_fields, null, 2)}
           </pre>
         </div>

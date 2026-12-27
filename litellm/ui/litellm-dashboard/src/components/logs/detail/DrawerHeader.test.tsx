@@ -68,8 +68,8 @@ describe("DrawerHeader sidebar toggle", () => {
   it("shows the x-litellm-call-id with its own copy button when it differs from the request id", () => {
     renderHeader(logEntry({ request_id: "chatcmpl-h", litellm_call_id: "call-h" }), false);
 
-    expect(screen.getByText("chatcmpl-h")).toBeInTheDocument();
-    expect(screen.getByText("call-h")).toBeInTheDocument();
+    expect(screen.getByText("chatcmpl-h")).toHaveAttribute("dir", "ltr");
+    expect(screen.getByText("call-h")).toHaveAttribute("dir", "ltr");
     expect(screen.getByText("x-litellm-call-id:")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Copy Request ID" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Copy x-litellm-call-id" })).toBeInTheDocument();

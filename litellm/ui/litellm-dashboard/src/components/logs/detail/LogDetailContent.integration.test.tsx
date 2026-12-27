@@ -102,6 +102,24 @@ describe("LogDetailContent", () => {
     expect(screen.getByText("Too many requests")).toBeInTheDocument();
   });
 
+  it("isolates technical codes and mixed-script messages in failed request details", () => {
+    const message = `خطا در https://example.com/${"segment".repeat(30)}?id=QA-42`;
+    render(
+      <LogDetailContent
+        logEntry={createLogEntry({
+          metadata: {
+            status: "failure",
+            error_information: { error_code: "ERR-42", error_message: message, error_class: "TestError" },
+          },
+        })}
+      />,
+    );
+
+    const alert = within(screen.getByRole("alert"));
+    expect(alert.getByText("ERR-42")).toHaveAttribute("dir", "ltr");
+    expect(alert.getByText(message)).toHaveAttribute("dir", "auto");
+  });
+
   it("should display provider_specific_fields in the error alert when present", () => {
     render(
       <LogDetailContent
