@@ -1,11 +1,14 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import React from "react";
+import { I18nextProvider } from "react-i18next";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { ChartTooltipProps } from "@/components/shared/charts";
 import { ModelSection } from "@/components/activity_metrics";
 import { PROMPT_CACHE_HIT_RATE_FORMULA } from "../cacheMetrics";
 import type { ModelActivityData } from "../types";
-import { CacheHitRateTooltip } from "./PromptCachingPanel";
+import { CacheHitRateTooltip, PromptCachingPanel } from "./PromptCachingPanel";
 
 beforeAll(() => {
   if (typeof window !== "undefined" && !window.ResizeObserver) {
@@ -72,6 +75,32 @@ describe("PromptCachingPanel integration", () => {
     ],
   };
   const weightedCacheModel = createMockModelActivityData("claude-sonnet-4", weightedCacheOverrides);
+
+  it("shows matching Persian counts and percentages in the summary and daily tooltip", () => {
+    const persian = i18n.cloneInstance({ lng: "fa", forkResourceStore: true });
+    persian.addResourceBundle("fa", "translation", fa);
+    const point = {
+      cache_hit_rate: 54.5,
+      cache_read_input_tokens: 5450,
+      cache_creation_input_tokens: 400,
+      prompt_tokens: 10000,
+    };
+    const payload = [{ dataKey: "cache_hit_rate", value: 54.5, payload: point }];
+    render(
+      <I18nextProvider i18n={persian}>
+        <PromptCachingPanel metrics={weightedCacheModel} />
+        <CacheHitRateTooltip active payload={payload} label="2026-12-01" />
+      </I18nextProvider>,
+    );
+
+    expect(screen.getByText("خوانده‌شده از کش: ۵٬۴۵۰ توکن")).toBeInTheDocument();
+    expect(screen.getByText("۵٬۴۵۰ توکن")).toBeInTheDocument();
+    expect(screen.getByText("۴۰۰ توکن")).toBeInTheDocument();
+    expect(screen.getByText("۱۰٬۰۰۰ توکن")).toBeInTheDocument();
+    const rate = (0.545).toLocaleString("fa", { style: "percent", minimumFractionDigits: 1 });
+    expect(screen.getByText(rate)).toBeInTheDocument();
+    expect(screen.getByText(`نرخ برخورد به کش: ${rate}`)).toBeInTheDocument();
+  });
 
   it("keeps the token view by default and switches to daily hit rate % in the same panel", () => {
     render(<ModelSection modelName="claude-sonnet-4" metrics={weightedCacheModel} />);

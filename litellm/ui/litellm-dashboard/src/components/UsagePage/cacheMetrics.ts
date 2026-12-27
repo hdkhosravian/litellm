@@ -84,12 +84,23 @@ export const buildDailyCacheHitRateSeries = (dailyData: readonly DailyCacheMetri
   });
 };
 
-export const formatCacheHitRate = (rate: number | null | undefined, noDataLabel = "No data"): string => {
+const displayPercentage = (rate: number, digits: number, language: string) =>
+  (Number(rate.toFixed(digits)) / 100).toLocaleString(language, {
+    style: "percent",
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+
+export const formatCacheHitRate = (
+  rate: number | null | undefined,
+  noDataLabel = "No data",
+  language = "en",
+): string => {
   if (typeof rate !== "number" || !Number.isFinite(rate)) return noDataLabel;
-  return `${rate.toFixed(1)}%`;
+  return displayPercentage(rate, 1, language);
 };
 
-export const formatCacheHitRateTick = (value: number): string => {
+export const formatCacheHitRateTick = (value: number, language = "en"): string => {
   if (!Number.isFinite(value)) return "";
-  return Number.isInteger(value) ? `${value}%` : `${value.toFixed(1)}%`;
+  return displayPercentage(value, Number.isInteger(value) ? 0 : 1, language);
 };

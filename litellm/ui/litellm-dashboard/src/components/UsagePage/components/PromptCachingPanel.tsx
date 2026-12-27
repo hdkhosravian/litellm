@@ -48,7 +48,7 @@ const SeriesKey = ({ categories, colors }: { categories: readonly string[]; colo
 };
 
 export const CacheHitRateTooltip = ({ active, payload, label }: ChartTooltipProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   if (!active || !payload || payload.length === 0) return null;
   const point = payload[0]?.payload as DailyCacheHitRatePoint | undefined;
   if (!point) return null;
@@ -62,25 +62,29 @@ export const CacheHitRateTooltip = ({ active, payload, label }: ChartTooltipProp
         <div className="flex items-center justify-between gap-4">
           <span className="font-medium text-muted-foreground">{t("activityMetrics.series.cacheHitRate")}</span>
           <span className="font-mono font-medium tabular-nums text-foreground">
-            {formatCacheHitRate(point.cache_hit_rate, noDataLabel)}
+            {formatCacheHitRate(point.cache_hit_rate, noDataLabel, i18n.language)}
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
           <span className="text-muted-foreground">{t("activityMetrics.panels.cacheReadLabel")}</span>
           <span className="font-mono tabular-nums text-foreground">
-            {t("activityMetrics.panels.tokensCount", { tokens: point.cache_read_input_tokens.toLocaleString() })}
+            {t("activityMetrics.panels.tokensCount", {
+              tokens: t("format.number", { val: point.cache_read_input_tokens }),
+            })}
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
           <span className="text-muted-foreground">{t("activityMetrics.panels.cacheCreationLabel")}</span>
           <span className="font-mono tabular-nums text-foreground">
-            {t("activityMetrics.panels.tokensCount", { tokens: point.cache_creation_input_tokens.toLocaleString() })}
+            {t("activityMetrics.panels.tokensCount", {
+              tokens: t("format.number", { val: point.cache_creation_input_tokens }),
+            })}
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
           <span className="text-muted-foreground">{t("activityMetrics.panels.totalInputLabel")}</span>
           <span className="font-mono tabular-nums text-foreground">
-            {t("activityMetrics.panels.tokensCount", { tokens: point.prompt_tokens.toLocaleString() })}
+            {t("activityMetrics.panels.tokensCount", { tokens: t("format.number", { val: point.prompt_tokens }) })}
           </span>
         </div>
       </div>
@@ -92,7 +96,7 @@ export const CacheHitRateTooltip = ({ active, payload, label }: ChartTooltipProp
 };
 
 export const PromptCachingPanel = ({ metrics }: { metrics: ModelActivityData }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [cacheView, setCacheView] = useState<CacheViewMode>("tokens");
   const dailyHitRateSeries = useMemo(() => buildDailyCacheHitRateSeries(metrics.daily_data), [metrics.daily_data]);
   const overallHitRate = useMemo(
@@ -137,7 +141,7 @@ export const PromptCachingPanel = ({ metrics }: { metrics: ModelActivityData }) 
         index="date"
         categories={CACHE_HIT_RATE_CATEGORIES}
         colors={["cyan"]}
-        valueFormatter={formatCacheHitRateTick}
+        valueFormatter={(value) => formatCacheHitRateTick(value, i18n.language)}
         customTooltip={CacheHitRateTooltip}
         connectNulls={false}
         showDots={true}
@@ -169,17 +173,17 @@ export const PromptCachingPanel = ({ metrics }: { metrics: ModelActivityData }) 
       <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-xs tabular-nums text-muted-foreground">
         <p>
           {t("activityMetrics.panels.cacheRead", {
-            tokens: metrics.total_cache_read_input_tokens?.toLocaleString() || 0,
+            tokens: t("format.number", { val: metrics.total_cache_read_input_tokens ?? 0 }),
           })}
         </p>
         <p>
           {t("activityMetrics.panels.cacheCreation", {
-            tokens: metrics.total_cache_creation_input_tokens?.toLocaleString() || 0,
+            tokens: t("format.number", { val: metrics.total_cache_creation_input_tokens ?? 0 }),
           })}
         </p>
         <p>
           {t("activityMetrics.panels.cacheHitRate", {
-            rate: formatCacheHitRate(overallHitRate, noDataLabel),
+            rate: formatCacheHitRate(overallHitRate, noDataLabel, i18n.language),
           })}
         </p>
       </div>

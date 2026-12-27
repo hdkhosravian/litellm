@@ -121,6 +121,14 @@ describe("cacheMetrics", () => {
     expect(series[1]).toEqual(expectedSecondBucket);
   });
 
+  it("keeps the existing percentage precision and rounding in Persian", () => {
+    expect(formatCacheHitRate(0, "missing", "fa")).toBe("۰٫۰٪");
+    expect(formatCacheHitRate(null, "missing", "fa")).toBe("missing");
+    expect(formatCacheHitRateTick(50, "fa")).toBe("۵۰٪");
+    expect(formatCacheHitRateTick(54.5, "fa")).toBe("۵۴٫۵٪");
+    expect(formatCacheHitRate(54.55)).toBe(`${(54.55).toFixed(1)}%`);
+  });
+
   it("formats hit rates and axis ticks with No data for null values", () => {
     expect(formatCacheHitRate(54.5)).toBe("54.5%");
     expect(formatCacheHitRate(0)).toBe("0.0%");
