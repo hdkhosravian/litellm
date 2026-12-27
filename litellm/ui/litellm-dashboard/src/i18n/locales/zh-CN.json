@@ -10117,6 +10117,7 @@
       "apply": "应用"
     },
     "budgetPeriodTooltip": {
+      "details": "预算周期详情",
       "budgetPeriod": "预算周期：{{start}} 至 {{end}}（{{timeZone}}）",
       "nextReset": "下次重置：{{date}}（{{timeZone}}）",
       "spendLine": "{{label}}：${{amount}}",

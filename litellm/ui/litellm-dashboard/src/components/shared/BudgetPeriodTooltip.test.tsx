@@ -1,3 +1,4 @@
+import fa from "@/i18n/locales/fa.json";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
@@ -82,11 +83,22 @@ describe("budgetPeriodLines", () => {
 });
 
 describe("BudgetPeriodTooltip", () => {
+  it("labels the help icon in Persian", async () => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    try {
+      render(<BudgetPeriodTooltip {...scheduled} />);
+      expect(screen.getByLabelText("جزئیات دورهٔ بودجه")).toBeInTheDocument();
+    } finally {
+      await i18n.changeLanguage("en");
+    }
+  });
+
   it("shows the budget period details on hover", async () => {
     const user = userEvent.setup();
     render(<BudgetPeriodTooltip spend={1} maxBudget={10} budgetDuration="1d" budgetResetAt="2026-10-27T00:00:00Z" />);
 
-    await user.hover(screen.getByLabelText("budget-period-details"));
+    await user.hover(screen.getByLabelText("Budget period details"));
 
     const tooltip = await screen.findByTestId("budget-period-tooltip");
     expect(tooltip).toHaveTextContent("Max Budget: $10.00");

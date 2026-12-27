@@ -3,6 +3,7 @@
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import { CircleHelp } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { getBudgetDurationLabel } from "@/components/common_components/budget_duration_dropdown";
 import i18n from "@/i18n/i18n";
@@ -63,6 +64,7 @@ export const budgetPeriodLines = ({
 };
 
 export function BudgetPeriodTooltip(props: BudgetPeriodTooltipProps) {
+  const { t } = useTranslation();
   return (
     <SimpleTooltip
       content={
@@ -73,7 +75,7 @@ export function BudgetPeriodTooltip(props: BudgetPeriodTooltipProps) {
         </div>
       }
     >
-      <CircleHelp aria-label="budget-period-details" className="ms-1 size-4 text-muted-foreground" />
+      <CircleHelp aria-label={t("shared.budgetPeriodTooltip.details")} className="ms-1 size-4 text-muted-foreground" />
     </SimpleTooltip>
   );
 }
