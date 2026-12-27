@@ -130,6 +130,19 @@ describe("fa.json", () => {
     expect(fa.keyDetail.keyInfoView.deleteModal.alert).toContain("بلافاصله قطع می‌شود");
   });
 
+  it("distinguishes reversible alert dismissal and hidden notices from deletion", () => {
+    const { bulk, status, migrationDetail } = fa.alerts;
+    expect(bulk.dismiss).toContain("نادیده");
+    expect(bulk.description).toContain("بارگیری نکرده‌اید");
+    expect(bulk.description).toContain("دوباره باز کنید");
+    expect(status.dismissed).toContain("نادیده");
+    expect(migrationDetail.dismiss).toContain("نادیده");
+    expect(fa.agents.cardDiscovery.dismissError).toContain("بستن");
+    expect(fa.policies.panel.dismissAlert).toContain("بستن");
+    expect(fa.userBanner.dismiss).toContain("بستن");
+    expect(fa.adminPanel.userBannerSettings.description).toContain("با تغییر محتوا");
+  });
+
   it("distinguishes reversible blocking from deletion and identifies the deactivated account", () => {
     const dialog = fa.keyDetail.keyInfoView.blockDialog;
     expect(dialog.blockDescription).toContain("401");
