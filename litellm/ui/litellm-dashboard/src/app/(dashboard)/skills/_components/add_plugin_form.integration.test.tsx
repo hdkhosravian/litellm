@@ -35,6 +35,7 @@ describe("AddPluginForm", () => {
       scan_mode: "static-only",
       complete: true,
       risk_score: 35,
+      limitations: [],
       findings: [{ rule_id: "example", severity: "MEDIUM", message: "Review this instruction", file: "SKILL.md" }],
     };
     vi.mocked(scanDraftSkill).mockResolvedValueOnce(report);
