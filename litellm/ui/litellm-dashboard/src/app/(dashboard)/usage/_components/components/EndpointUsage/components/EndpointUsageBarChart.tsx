@@ -19,10 +19,8 @@ const CATEGORY_LABELS: Record<(typeof CATEGORIES)[number], ParseKeys> = {
 };
 const COLORS = [SUCCESS_COLOR, FAILED_COLOR] as const;
 
-const valueFormatter = (value: number) => value.toLocaleString();
-
 const EndpointUsageBarChart: React.FC<EndpointUsageBarChartProps> = ({ endpointData }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // Transform endpoint data into chart format
   const chartData = React.useMemo(() => {
     return Object.entries(endpointData || {}).map(([endpoint, data]) => ({
@@ -51,7 +49,7 @@ const EndpointUsageBarChart: React.FC<EndpointUsageBarChartProps> = ({ endpointD
             <span key={category} className="flex items-center gap-1.5">
               <span aria-hidden="true" className="size-2 rounded-[2px]" style={{ backgroundColor: COLORS[i] }} />
               <span>{t(CATEGORY_LABELS[category])}</span>
-              <span className="tabular-nums text-foreground">{totals[category].toLocaleString()}</span>
+              <span className="tabular-nums text-foreground">{totals[category].toLocaleString(i18n.language)}</span>
             </span>
           ))}
         </div>
@@ -64,7 +62,7 @@ const EndpointUsageBarChart: React.FC<EndpointUsageBarChartProps> = ({ endpointD
         categories={CATEGORIES}
         categoryLabels={{ Successful: t(CATEGORY_LABELS.Successful), Failed: t(CATEGORY_LABELS.Failed) }}
         colors={COLORS}
-        valueFormatter={valueFormatter}
+        valueFormatter={(value) => value.toLocaleString(i18n.language)}
         showLegend={false}
         stack={true}
         maxBarSize={48}
