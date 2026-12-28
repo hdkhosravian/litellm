@@ -225,6 +225,16 @@ describe("fa.json", () => {
     expect(fa.users.editView.fields.rolloverCapHint).toContain("برای غیرفعال کردن انتقال مانده");
   });
 
+  it("identifies trusted tenants and the separators accepted by the Persian agent identity form", () => {
+    const { tenant, requiredRoles, okta, clientId, servicePrincipal } = fa.agents.identityFields;
+    expect(tenant.label).toContain("مستأجر");
+    expect(requiredRoles.description).toContain("(,)");
+    expect(okta.requiredScopes.description).toContain("فاصله");
+    expect(clientId.description).toContain("<registrations>App registrations</registrations>");
+    expect(servicePrincipal.description).toContain("<enterprise>Enterprise applications</enterprise>");
+    expect(servicePrincipal.description).toContain("Object ID");
+  });
+
   it("distinguishes input and output token prices in the Persian agent form and cost summary", () => {
     const { costView, formConfig } = fa.agents;
     expect(costView.inputCostPerToken).toBe("هزینهٔ هر توکن ورودی");
