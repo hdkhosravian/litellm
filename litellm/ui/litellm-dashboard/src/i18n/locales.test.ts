@@ -225,6 +225,17 @@ describe("fa.json", () => {
     expect(fa.users.editView.fields.rolloverCapHint).toContain("برای غیرفعال کردن انتقال مانده");
   });
 
+  it("distinguishes public artifact links from signed-in audiences in Persian", () => {
+    const { browse, visibilityHelp } = fa.artifacts;
+    expect(visibilityHelp.public).toContain("بدون ورود به حساب");
+    expect(visibilityHelp.public).toContain("لینک");
+    expect(visibilityHelp.everyone).toContain("وارد این درگاه");
+    expect(visibilityHelp.everyone).toContain(browse.explore);
+    expect(visibilityHelp.org).toContain("اعضای سازمان");
+    expect(visibilityHelp.org).toContain("وارد حساب");
+    expect(visibilityHelp.org).toContain("لینک");
+  });
+
   it("distinguishes MCP server access for keys from network exposure in Persian", () => {
     const { permissionManagement, serverView } = fa.mcpServers;
     const { allowAllKeys, internalNetworkOnly, delegateAuth } = permissionManagement;
