@@ -741,13 +741,13 @@
       "cannotEdit": "این تیم نمی‌تواند این عامل را ویرایش کند. تیم دیگری انتخاب کنید."
     },
     "discovery": {
-      "title": "کشف شد",
-      "registered": "ثبت‌شده",
+      "title": "کشف‌شده‌ها",
+      "registered": "ثبت‌شده‌ها",
       "search": "جست‌وجوی عامل‌ها یا حساب‌ها",
       "views": {
         "all": "همه",
         "unmatched": "بدون تطبیق",
-        "removed": "حذف شد"
+        "removed": "حذف‌شده‌ها"
       },
       "accounts": "حساب‌ها",
       "accountsFailed_one": "حساب‌ها، {{displayCount}} مورد ناموفق",
