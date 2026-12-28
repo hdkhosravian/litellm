@@ -143,6 +143,19 @@ describe("fa.json", () => {
     expect(fa.adminPanel.userBannerSettings.description).toContain("با تغییر محتوا");
   });
 
+  it("distinguishes request outcomes and token directions in Persian usage summaries", () => {
+    const { statStrip, keyActivity, entityUsage, pageView } = fa.usage;
+    expect(statStrip.successfulCount).toContain("<count/> موفق");
+    expect(statStrip.failedCount).toContain("<count/> ناموفق");
+    expect(statStrip.tokenPopover.inputTokens).toContain("ورودی");
+    expect(statStrip.tokenPopover.outputTokens).toContain("خروجی");
+    expect(keyActivity.stats.tokensHint).toContain("{{input}} ورودی");
+    expect(keyActivity.stats.tokensHint).toContain("{{output}} خروجی");
+    expect(keyActivity.stats.ok).toBe("موفق");
+    expect(pageView.tabs.keyActivity).toContain("کلیدها");
+    expect(entityUsage.tabs.keyActivity).toBe(pageView.tabs.keyActivity);
+  });
+
   it("separates model retirement reminders from the free performance alert limit", () => {
     const { inbox, migrationDetail, monitoring, emailSetup } = fa.alerts;
     expect(inbox.columns.deprecation).toContain("پایان پشتیبانی");
