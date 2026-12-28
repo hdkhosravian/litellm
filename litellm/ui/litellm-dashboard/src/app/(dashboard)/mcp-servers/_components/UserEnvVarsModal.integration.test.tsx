@@ -1,4 +1,7 @@
 import React from "react";
+import i18next from "i18next";
+import { I18nextProvider } from "react-i18next";
+import fa from "@/i18n/locales/fa.json";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent, { PointerEventsCheckLevel } from "@testing-library/user-event";
 import { describe, it, expect, vi, beforeEach } from "vitest";
@@ -219,6 +222,30 @@ describe("UserEnvVarsModal", () => {
     await user.click(screen.getByRole("button", { name: "Show password" }));
 
     expect(networking.storeMCPUserEnvVars).not.toHaveBeenCalled();
+  });
+
+  it("warns Persian users that clearing deletes their own credentials for the named server", async () => {
+    const user = setup();
+    const i18n = i18next.createInstance();
+    await i18n.init({ lng: "fa", resources: { fa: { translation: fa } } });
+    vi.mocked(networking.getMCPUserEnvVars).mockResolvedValue(
+      statusWith([{ name: "API_KEY", description: null, is_set: true }]),
+    );
+    render(
+      <I18nextProvider i18n={i18n}>
+        <QueryClientProvider client={createQueryClient()}>
+          <UserEnvVarsModal server={server} open accessToken="sk-test" onClose={vi.fn()} />
+        </QueryClientProvider>
+      </I18nextProvider>,
+    );
+
+    await fieldAfterOpen(/^API_KEY/);
+    await user.click(screen.getByRole("button", { name: "پاک کردن" }));
+    const dialog = await screen.findByRole("alertdialog");
+    expect(dialog).toHaveAccessibleName("پاک کردن اطلاعات احراز هویت ذخیره‌شده");
+    expect(dialog).toHaveAccessibleDescription(/حساب شما.*Payments.*حذف/);
+    await user.click(within(dialog).getByRole("button", { name: "لغو" }));
+    expect(networking.clearMCPUserEnvVars).not.toHaveBeenCalled();
   });
 
   it("clears every stored value through the delete endpoint once the user confirms", async () => {
