@@ -102,3 +102,22 @@ describe("ChatMessageContent images", () => {
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 });
+
+describe("ChatMessageContent Markdown", () => {
+  it("keeps each list item independent as mixed-direction content streams", () => {
+    const first = "- وضعیت سرویس";
+    const content = first + "\n- Check `api/v1` now\n\n1. Ready\n2. آماده\n\n```\nGET /v1/models\n```";
+    const reply = { ...message, role: "assistant" as const, attachments: undefined };
+    const { rerender } = render(<ChatMessageContent message={{ ...reply, content: first }} isStreaming />);
+    expect(screen.getByRole("listitem")).toHaveTextContent("وضعیت سرویس");
+
+    rerender(<ChatMessageContent message={{ ...reply, content }} />);
+    const items = screen.getAllByRole("listitem");
+    expect(items.map((item) => item.textContent)).toEqual(["وضعیت سرویس", "Check api/v1 now", "Ready", "آماده"]);
+    for (const item of items) {
+      expect(item).toHaveAttribute("dir", "auto");
+    }
+    expect(screen.getByText("GET /v1/models")).toHaveAttribute("dir", "ltr");
+    expect(screen.getByText("api/v1")).toHaveAttribute("dir", "ltr");
+  });
+});
