@@ -91,7 +91,7 @@ const UserEnvVarsForm: React.FC<UserEnvVarsFormProps> = ({ required, isSaving, o
           </FormField>
         ))}
       </FieldGroup>
-      <div className="mt-6 flex items-center justify-end gap-2 border-t border-border pt-2">
+      <div className="mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-border pt-2">
         {onClear && (
           <Button type="button" variant="destructive" className="me-auto" onClick={onClear} disabled={isSaving}>
             {t("mcpServers.userEnvVarsModal.form.clear")}
@@ -190,7 +190,7 @@ const UserEnvVarsModal: React.FC<UserEnvVarsModalProps> = ({ server, open, acces
     <Dialog open={open} onOpenChange={(opened) => !opened && close()}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-[520px]">
         <DialogHeader>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 pe-8">
             <DialogTitle className="text-base font-semibold">{t("mcpServers.userEnvVarsModal.title")}</DialogTitle>
             <StatusBadge tone="info" label={t("mcpServers.userEnvVarsModal.perUserBadge")} />
           </div>
