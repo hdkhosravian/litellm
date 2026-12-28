@@ -143,6 +143,18 @@ describe("fa.json", () => {
     expect(fa.adminPanel.userBannerSettings.description).toContain("با تغییر محتوا");
   });
 
+  it("names the send action in Persian before a message has been sent", () => {
+    const labels = [
+      fa.prompts.conversation.input.send,
+      fa.chatComposer.sendMessage,
+      fa.playground.chat.composer.send,
+      fa.playground.compare.input.send,
+    ];
+    for (const label of labels) {
+      expect(label).toBe("ارسال پیام");
+    }
+  });
+
   it("distinguishes request outcomes and token directions in Persian usage summaries", () => {
     const { statStrip, keyActivity, entityUsage, pageView } = fa.usage;
     expect(statStrip.successfulCount).toContain("<count/> موفق");
