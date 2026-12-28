@@ -123,7 +123,7 @@ export function SidebarBrand({
           aria-label={collapsed ? t("shell.navbar.expandSidebar") : t("shell.navbar.collapseSidebar")}
           className="flex-none text-muted-foreground group-data-[collapsible=icon]:size-9"
         >
-          {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
+          {collapsed ? <PanelLeftOpen className="rtl:-scale-x-100" /> : <PanelLeftClose className="rtl:-scale-x-100" />}
         </Button>
       </div>
     </SidebarHeader>
