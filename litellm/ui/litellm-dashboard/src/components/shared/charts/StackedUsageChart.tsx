@@ -90,7 +90,7 @@ export function StackedUsageChart({
   };
 
   return (
-    <ChartContainer config={config} className={cn("aspect-auto h-[380px] w-full", className)}>
+    <ChartContainer config={config} className={cn("@container aspect-auto h-[380px] w-full", className)}>
       <BarChart data={[...data]} margin={{ top: 10, left: 8, right: 8 }} barCategoryGap="15%" maxBarSize={64}>
         <CartesianGrid vertical={false} />
         <XAxis
@@ -114,7 +114,7 @@ export function StackedUsageChart({
         <ChartTooltip
           content={
             <ChartTooltipContent
-              className="min-w-48 [&_div:empty]:hidden"
+              className="min-w-[min(12rem,75cqw)] max-w-[min(24rem,75cqw)] [&_div]:min-w-0 [&_div:empty]:hidden"
               labelFormatter={tooltipHeader}
               formatter={(value, _name, item) => (
                 <StackedUsageTooltipRow
