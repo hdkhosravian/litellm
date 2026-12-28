@@ -1060,12 +1060,12 @@
           "tooltip": "هزینه ثابت هر درخواست"
         },
         "inputCostPerToken": {
-          "label": "هزینه توکن به ازای هر توکن (دلار)",
-          "tooltip": "هزینه هر توکن ورودی"
+          "label": "هزینهٔ هر توکن ورودی (دلار)",
+          "tooltip": "هزینهٔ هر توکن ورودی"
         },
         "outputCostPerToken": {
-          "label": "هزینه هر توکن (دلار)",
-          "tooltip": "هزینه هر توکن خروجی"
+          "label": "هزینهٔ هر توکن خروجی (دلار)",
+          "tooltip": "هزینهٔ هر توکن خروجی"
         },
         "enableTracing": {
           "label": "فعال‌سازی ردیابی",
@@ -1164,8 +1164,8 @@
     "costView": {
       "title": "پیکربندی هزینه",
       "costPerQuery": "هزینه هر درخواست",
-      "inputCostPerToken": "هزینه توکن به ازای هر توکن",
-      "outputCostPerToken": "هزینه هر توکن"
+      "inputCostPerToken": "هزینهٔ هر توکن ورودی",
+      "outputCostPerToken": "هزینهٔ هر توکن خروجی"
     },
     "virtualKeys": {
       "title": "کلیدهای مجازی",

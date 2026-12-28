@@ -225,6 +225,14 @@ describe("fa.json", () => {
     expect(fa.users.editView.fields.rolloverCapHint).toContain("برای غیرفعال کردن انتقال مانده");
   });
 
+  it("distinguishes input and output token prices in the Persian agent form and cost summary", () => {
+    const { costView, formConfig } = fa.agents;
+    expect(costView.inputCostPerToken).toBe("هزینهٔ هر توکن ورودی");
+    expect(costView.outputCostPerToken).toBe("هزینهٔ هر توکن خروجی");
+    expect(formConfig.fields.inputCostPerToken.label).toBe(`${costView.inputCostPerToken} (دلار)`);
+    expect(formConfig.fields.outputCostPerToken.label).toBe(`${costView.outputCostPerToken} (دلار)`);
+  });
+
   it("distinguishes input and output token prices in the Persian model table", () => {
     const costs = fa.modelsAndEndpoints.modelsTableColumns.costs;
     expect(costs.input).toBe("ورودی");
