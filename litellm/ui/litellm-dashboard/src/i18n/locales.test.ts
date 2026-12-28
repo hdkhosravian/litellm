@@ -225,6 +225,17 @@ describe("fa.json", () => {
     expect(fa.users.editView.fields.rolloverCapHint).toContain("برای غیرفعال کردن انتقال مانده");
   });
 
+  it("distinguishes MCP server access for keys from network exposure in Persian", () => {
+    const { permissionManagement, serverView } = fa.mcpServers;
+    const { allowAllKeys, internalNetworkOnly, delegateAuth } = permissionManagement;
+    expect(allowAllKeys.label).toContain("دسترسی همهٔ کلیدها");
+    expect(serverView.settings.fields.allowAllKeys).toBe(allowAllKeys.label);
+    expect(internalNetworkOnly.tooltip).toContain("public_mcp_servers");
+    expect(internalNetworkOnly.tooltip).toContain("احراز هویت");
+    expect(delegateAuth.label).toContain("واگذاری احراز هویت");
+    expect(delegateAuth.tooltip).toContain("oauth2");
+  });
+
   it("identifies trusted tenants and the separators accepted by the Persian agent identity form", () => {
     const { tenant, requiredRoles, okta, clientId, servicePrincipal } = fa.agents.identityFields;
     expect(tenant.label).toContain("مستأجر");
