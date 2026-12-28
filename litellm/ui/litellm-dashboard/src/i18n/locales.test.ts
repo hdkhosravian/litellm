@@ -225,6 +225,19 @@ describe("fa.json", () => {
     expect(fa.users.editView.fields.rolloverCapHint).toContain("برای غیرفعال کردن انتقال مانده");
   });
 
+  it("names the Persian emergency stop consistently and warns about its irreversible webhook effects", () => {
+    const { dangerZone, formFields, dynamicFields, killSwitchFields } = fa.agents;
+    expect(dangerZone.killSwitch).toBe("توقف اضطراری");
+    expect(formFields.killSwitch).toBe(dangerZone.killSwitch);
+    expect(dynamicFields.killSwitch).toBe(dangerZone.killSwitch);
+    expect(killSwitchFields.webhookUrl.hint).toContain(dangerZone.killSwitch);
+    expect(dangerZone.fire).toContain(dangerZone.killSwitch);
+    expect(dangerZone.confirm.title).toContain("{{name}}");
+    expect(dangerZone.confirm.outageDescription).toContain("{{method}} {{url}}");
+    expect(dangerZone.confirm.outageDescription).toContain("قابل بازگشت نیست");
+    expect(dangerZone.toasts.fired).toContain("HTTP {{status}}");
+  });
+
   it("distinguishes public artifact links from signed-in audiences in Persian", () => {
     const { browse, visibilityHelp } = fa.artifacts;
     expect(visibilityHelp.public).toContain("بدون ورود به حساب");
