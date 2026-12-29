@@ -38,7 +38,7 @@ const RoutePreview: React.FC<RoutePreviewProps> = ({ pathValue, targetValue, inc
           <h4 className="mb-3 text-base font-semibold">{t("routePreview.basicRouting")}</h4>
           <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
             <Endpoint label={t("routePreview.yourEndpoint")}>{`${proxyBaseUrl}${pathValue}`}</Endpoint>
-            <ArrowRight className="size-5 shrink-0 self-center text-muted-foreground max-sm:rotate-90" />
+            <ArrowRight className="size-5 shrink-0 self-center text-muted-foreground max-sm:rotate-90 sm:rtl:rotate-180" />
             <Endpoint label={t("routePreview.forwardsTo")}>{targetValue}</Endpoint>
           </div>
         </div>
@@ -51,7 +51,7 @@ const RoutePreview: React.FC<RoutePreviewProps> = ({ pathValue, targetValue, inc
                 {`${proxyBaseUrl}${pathValue}`}
                 <span className="text-primary">/v1/text-to-image/base/model</span>
               </Endpoint>
-              <ArrowRight className="size-5 shrink-0 self-center text-muted-foreground max-sm:rotate-90" />
+              <ArrowRight className="size-5 shrink-0 self-center text-muted-foreground max-sm:rotate-90 sm:rtl:rotate-180" />
               <Endpoint label={t("routePreview.forwardsTo")}>
                 {targetValue}
                 <span className="text-primary">/v1/text-to-image/base/model</span>

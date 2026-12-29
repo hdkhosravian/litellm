@@ -225,6 +225,18 @@ describe("fa.json", () => {
     expect(fa.users.editView.fields.rolloverCapHint).toContain("برای غیرفعال کردن انتقال مانده");
   });
 
+  it("uses the Persian subpath setting consistently in the route preview and both forms", () => {
+    const { addPassThrough, passThroughInfo, routePreview } = fa;
+    const label = addPassThrough.route.includeSubpaths;
+    expect(label).toContain("زیرمسیرها");
+    expect(passThroughInfo.form.includeSubpath).toBe(label);
+    expect(passThroughInfo.settings.includeSubpath).toBe(label);
+    expect(passThroughInfo.overview.includeSubpath).toBe(label);
+    expect(routePreview.subpathHint).toContain(label);
+    expect(routePreview.yourEndpointWithSubpath).toContain("زیرمسیر");
+    expect(routePreview.subpathAppended).toContain("{{path}}");
+  });
+
   it("names the Persian emergency stop consistently and warns about its irreversible webhook effects", () => {
     const { dangerZone, formFields, dynamicFields, killSwitchFields } = fa.agents;
     expect(dangerZone.killSwitch).toBe("توقف اضطراری");

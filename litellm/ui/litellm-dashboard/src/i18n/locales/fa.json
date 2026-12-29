@@ -21617,7 +21617,7 @@
       "allMethodsDefault": "تمام روش‌های HTTP پشتیبانی می‌شوند (پیش‌فرض)",
       "onlyMethods": "فقط {{methods}} درخواست‌ها به این نقطهٔ پایانی هدایت خواهند شد",
       "methodsPlaceholder": "روش‌ها را انتخاب کنید (برای همه خالی بگذارید)",
-      "includeSubpaths": "فرعی‌مسیرها را در نظر بگیرید",
+      "includeSubpaths": "ارسال زیرمسیرها",
       "includeSubpathsDescription": "تمام زیرمسیرها را به API هدف ارسال کنید (برای APIهای REST توصیه می‌شود)"
     },
     "headers": {
@@ -21712,7 +21712,7 @@
       "path": "مسیر",
       "target": "هدف",
       "configuration": "پیکربندی",
-      "includeSubpath": "زیررشته را اضافه کنید",
+      "includeSubpath": "ارسال زیرمسیرها",
       "exactPath": "مسیر دقیق",
       "authRequired": "تأیید لازم است",
       "noAuth": "تأییدیه ندارد",
@@ -21733,7 +21733,7 @@
       "deleteEndpoint": "حذف نقطهٔ پایانی",
       "path": "مسیر",
       "targetUrl": "هدف URL",
-      "includeSubpath": "زیررشته را اضافه کنید",
+      "includeSubpath": "ارسال زیرمسیرها",
       "yes": "بله",
       "no": "هیچ",
       "costPerRequest": "هزینه هر درخواست",
@@ -21750,7 +21750,7 @@
       "allMethodsDefault": "تمام روش‌های HTTP پشتیبانی می‌شوند (پیش‌فرض)",
       "onlyMethods": "فقط {{methods}} درخواست‌ها به این نقطهٔ پایانی هدایت خواهند شد",
       "methodsPlaceholder": "روش‌ها را انتخاب کنید (برای همه خالی بگذارید)",
-      "includeSubpath": "زیررشته را اضافه کنید",
+      "includeSubpath": "ارسال زیرمسیرها",
       "costPerRequest": "هزینه هر درخواست",
       "requestTimeout": "زمان‌توقف درخواست (ثانیه‌ها)",
       "requestTimeoutDescription": "حداکثر زمان انتظار برای پاسخ بالادستی. خالی گذاشید تا از pass_through_request_timeout جهانی استفاده شود (پیش‌فرض: ۶۰۰ ثانیه).",
@@ -21821,15 +21821,15 @@
     "addParameter": "افزودن پارامتر جست‌وجو"
   },
   "routePreview": {
-    "title": "پیش‌نمای مسیر",
+    "title": "پیش‌نمایش مسیر",
     "description": "چگونگی هدایت درخواست‌ها",
     "basicRouting": "مسیریابی پایه:",
     "yourEndpoint": "نقطهٔ پایانی شما",
-    "forwardsTo": "به این منتقل می‌شود",
+    "forwardsTo": "مقصد درخواست",
     "withSubpaths": "با زیرمسیرها:",
-    "yourEndpointWithSubpath": "نقطهٔ پایانی شما + زیررشته",
-    "subpathAppended": "هر مسیری پس از {{path}} به آدرس URL هدف اضافه خواهد شد",
-    "subpathHint": "<lead>مسیریابی‌ای که می‌خواستید را نمی‌بینید؟</lead> سعی کنید گزینه «فعال‌سازی - شامل زیرمسیرها» را فعال کنید؛ این کار به مسیرهای فرعی مانند <code>/api/v1/models</code> اجازه می‌دهد به‌طور خودکار هدایت شوند."
+    "yourEndpointWithSubpath": "نقطهٔ پایانی شما + زیرمسیر",
+    "subpathAppended": "هر مسیری پس از {{path}} به انتهای نشانی مقصد اضافه می‌شود.",
+    "subpathHint": "<lead>مسیریابی مطابق انتظارتان نیست؟</lead> گزینهٔ «ارسال زیرمسیرها» را فعال کنید تا زیرمسیرهایی مانند <code>/api/v1/models</code> به‌طور خودکار به مقصد ارسال شوند."
   },
   "modelDashboard": {
     "healthCheckComponent": {
