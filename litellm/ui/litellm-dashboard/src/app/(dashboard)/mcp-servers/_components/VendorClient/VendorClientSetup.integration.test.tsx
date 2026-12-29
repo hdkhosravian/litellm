@@ -302,12 +302,15 @@ describe("useVendorClientSetup", () => {
     renderSetup();
     await open("github");
     await waitFor(() => expect(screen.getByLabelText("Client ID")).toHaveFocus());
+    expect(screen.getByLabelText("Client ID")).toHaveAttribute("dir", "ltr");
+    expect(screen.getByRole("textbox", { name: "Organization (optional)" })).toHaveAttribute("dir", "ltr");
   });
 
   it("puts the cursor in the tenant field, the first one, for a Microsoft client", async () => {
     renderSetup();
     await open("devops");
     await waitFor(() => expect(screen.getByLabelText("Tenant ID")).toHaveFocus());
+    expect(screen.getByLabelText("Tenant ID")).toHaveAttribute("dir", "ltr");
   });
 
   it("reads the list again after a lost reply before saying a server was not saved", async () => {

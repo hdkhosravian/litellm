@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { TECHNICAL_TEXT_DIRECTION } from "@/i18n/languages";
 import { Alert, AlertDescription } from "@/components/shared/Alert";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import {
@@ -247,6 +248,7 @@ export const VendorClientDialog: React.FC<VendorClientDialogProps> = ({
                 <Label htmlFor="vendor-tenant-id">{t("mcpServers.vendorClient.microsoft.tenantId")}</Label>
                 <Input
                   id="vendor-tenant-id"
+                  dir={TECHNICAL_TEXT_DIRECTION}
                   autoFocus
                   autoComplete="off"
                   pattern={TENANT_ID_PATTERN}
@@ -260,6 +262,7 @@ export const VendorClientDialog: React.FC<VendorClientDialogProps> = ({
               <Label htmlFor="vendor-client-id">{t("mcpServers.vendorClient.clientId")}</Label>
               <Input
                 id="vendor-client-id"
+                dir={TECHNICAL_TEXT_DIRECTION}
                 autoFocus={!needsTenant}
                 autoComplete="off"
                 value={clientId}

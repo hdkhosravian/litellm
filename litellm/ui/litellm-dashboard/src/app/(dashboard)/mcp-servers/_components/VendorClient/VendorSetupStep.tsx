@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { TECHNICAL_TEXT_DIRECTION } from "@/i18n/languages";
 import CopyButton from "@/components/shared/CopyButton";
 import type { DiscoverableMCPServer } from "@/components/mcp_tools/types";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -87,6 +88,7 @@ const VendorStep: React.FC<VendorSetupStepProps> = ({ vendor, callbackUrl, prese
         <div className="flex gap-2">
           <Input
             aria-label={t("mcpServers.vendorClient.github.organization")}
+            dir={TECHNICAL_TEXT_DIRECTION}
             placeholder={t("mcpServers.vendorClient.github.organization")}
             value={organization}
             onChange={(event) => setOrganization(event.target.value)}
