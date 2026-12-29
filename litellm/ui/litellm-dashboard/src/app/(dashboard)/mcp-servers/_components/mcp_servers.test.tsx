@@ -8,6 +8,8 @@ import { chooseSelectOption, fireEvent, renderWithProviders as render } from "@/
 import MCPServers, { compareServers } from "./mcp_servers";
 import type { McpServerSortKey } from "./useMcpServersUrlState";
 import type { MCPServer } from "@/components/mcp_tools/types";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import * as networking from "@/components/networking";
 
 // Mock the networking module
@@ -246,6 +248,41 @@ describe("MCPServers", () => {
         name: userRole === "Admin" ? "+ Add New MCP Server" : "+ Submit MCP Server",
       }),
     ).toBeVisible();
+  });
+
+  it("announces irreversible deletion in Persian and preserves the server identity on cancel", async () => {
+    const server = {
+      created_at: "",
+      updated_at: "",
+      server_id: "mcp-42",
+      server_name: "سرور QA",
+      alias: "test",
+      url: "https://example.com/mcp?team=42",
+      created_by: "user",
+      updated_by: "user",
+    };
+    vi.mocked(networking.fetchMCPServers).mockResolvedValue([server]);
+    vi.mocked(networking.fetchMCPServerHealth).mockResolvedValue([]);
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    const view = render(
+      <QueryClientProvider client={createQueryClient()}>
+        <MCPServers {...defaultProps} />
+      </QueryClientProvider>,
+    );
+    try {
+      await userEvent.click(await screen.findByRole("button", { name: "اقدامات سرور" }));
+      await userEvent.click(await screen.findByRole("menuitem", { name: "حذف" }));
+      const dialog = await screen.findByRole("alertdialog", { name: "سرور MCP حذف شود؟" });
+      expect(dialog).toHaveAccessibleDescription(/غیرقابل بازگشت.*پیکربندی‌های مرتبط/);
+      expect(within(dialog).getByText(server.server_id)).toHaveAttribute("dir", "ltr");
+      expect(within(dialog).getByText(server.url)).toHaveAttribute("dir", "ltr");
+      await userEvent.click(within(dialog).getByRole("button", { name: "لغو" }));
+      expect(networking.deleteMCPServer).not.toHaveBeenCalled();
+    } finally {
+      view.unmount();
+      await i18n.changeLanguage("en");
+    }
   });
 
   it.each(["cancel", "success", "failure", "unnamed"])("preserves delete confirmation on %s", async (outcome) => {

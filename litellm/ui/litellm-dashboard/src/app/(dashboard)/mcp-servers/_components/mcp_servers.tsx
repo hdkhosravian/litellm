@@ -17,6 +17,7 @@ import {
   AlertDialog,
   AlertDialogCancel,
   AlertDialogContent,
+  AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
@@ -126,7 +127,7 @@ function DeleteServerDialog({
           <AlertDialogTitle>{t("mcpServers.servers.deleteDialog.title")}</AlertDialogTitle>
         </AlertDialogHeader>
         <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">{t("mcpServers.servers.deleteDialog.body")}</p>
+          <AlertDialogDescription>{t("mcpServers.servers.deleteDialog.body")}</AlertDialogDescription>
 
           {server && (
             <dl className="mt-3 space-y-1 rounded-lg border border-border bg-muted p-4">
@@ -138,12 +139,16 @@ function DeleteServerDialog({
               )}
               <div className="flex gap-2">
                 <dt className="text-sm text-muted-foreground">{t("mcpServers.servers.deleteDialog.fields.id")}</dt>
-                <dd className="font-mono text-xs">{server.server_id}</dd>
+                <dd dir="ltr" className="font-mono text-xs break-all">
+                  {server.server_id}
+                </dd>
               </div>
               {server.url && (
                 <div className="flex gap-2">
                   <dt className="text-sm text-muted-foreground">{t("mcpServers.servers.deleteDialog.fields.url")}</dt>
-                  <dd className="font-mono text-xs break-all">{server.url}</dd>
+                  <dd dir="ltr" className="font-mono text-xs break-all">
+                    {server.url}
+                  </dd>
                 </div>
               )}
             </dl>
