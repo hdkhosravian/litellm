@@ -65,6 +65,14 @@ const compatible = (source: string, value: unknown) =>
   JSON.stringify(markers(value)) === JSON.stringify(markers(source));
 
 describe("fa.json", () => {
+  it("distinguishes pending MCP rejection from the immediate removal of a live server in Persian", () => {
+    const dialog = fa.mcpServers.submissionsTab.confirmDialog;
+    expect(dialog.rejectTitle).toBe("رد درخواست سرور MCP");
+    expect(dialog.rejectBody).toContain("درخواست");
+    expect(dialog.rejectBodyLive).toContain("بلافاصله از پروکسی خارج می‌شود");
+    expect(dialog.approveBody).toContain("سرور فعال می‌شود");
+  });
+
   it("distinguishes a temporary discovery pause, cancellation and timeout in Persian", () => {
     const { status, failure } = fa.agents.discovery;
     expect(status.paused).toContain("موقت");
