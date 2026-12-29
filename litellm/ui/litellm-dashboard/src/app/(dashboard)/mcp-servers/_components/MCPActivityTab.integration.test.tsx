@@ -39,6 +39,29 @@ describe("MCPActivityTab", () => {
     vi.unstubAllGlobals();
   });
 
+  it("isolates technical IDs and tool names while preserving Persian server names and errors", async () => {
+    const identifiers = {
+      user_id: "1234/alice",
+      server_name: null,
+      server_id: "9876/gateway",
+      tool: "1234.lookup",
+    };
+    const first = call("one", identifiers);
+    const second = call("two", { server_name: "جستجو 123", status: "failure", error_message: "درخواست رد شد" });
+    fetchMock.mockResolvedValue(Response.json({ calls: [first, second], next_cursor: null }));
+    renderWithProviders(
+      <div dir="rtl">
+        <MCPActivityTab />
+      </div>,
+    );
+
+    expect(await screen.findByText("1234/alice")).toHaveAttribute("dir", "ltr");
+    expect(screen.getByText("9876/gateway")).toHaveAttribute("dir", "ltr");
+    expect(screen.getByText("1234.lookup")).toHaveAttribute("dir", "ltr");
+    expect(screen.getByText("جستجو 123")).toHaveAttribute("dir", "auto");
+    expect(screen.getByText("درخواست رد شد")).toHaveAttribute("dir", "auto");
+  });
+
   it("lists who called which tool, and why a call failed", async () => {
     const failed = call("two", { status: "failure", error_message: "upstream said no", user_id: "bob" });
     fetchMock.mockResolvedValue(Response.json({ calls: [call("one"), failed], next_cursor: null }));

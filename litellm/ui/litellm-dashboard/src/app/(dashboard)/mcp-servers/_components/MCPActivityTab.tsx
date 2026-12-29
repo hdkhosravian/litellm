@@ -34,15 +34,23 @@ const ToolCallRow = ({ call }: { call: ToolCall }) => {
   return (
     <TableRow>
       <TableCell className="text-xs">{displayTimestamp(new Date(call.started_at), i18n.language)}</TableCell>
-      <TableCell className="font-mono text-xs">{call.user_id ?? "-"}</TableCell>
-      <TableCell className="text-xs">{call.server_name ?? call.server_id ?? "-"}</TableCell>
-      <TableCell className="font-mono text-xs">{call.tool ?? "-"}</TableCell>
+      <TableCell className="font-mono text-xs">
+        <bdi dir="ltr">{call.user_id ?? "-"}</bdi>
+      </TableCell>
+      <TableCell className="text-xs">
+        <bdi dir={call.server_name == null ? "ltr" : "auto"}>{call.server_name ?? call.server_id ?? "-"}</bdi>
+      </TableCell>
+      <TableCell className="font-mono text-xs">
+        <bdi dir="ltr">{call.tool ?? "-"}</bdi>
+      </TableCell>
       <TableCell>
         <Badge variant={failed ? "destructive" : "secondary"}>
           {t(failed ? "mcpServers.activityTab.status.failure" : "mcpServers.activityTab.status.success")}
         </Badge>
       </TableCell>
-      <TableCell className="max-w-96 text-xs whitespace-normal break-words">{call.error_message ?? "-"}</TableCell>
+      <TableCell className="max-w-96 text-xs whitespace-normal break-words">
+        <bdi dir="auto">{call.error_message ?? "-"}</bdi>
+      </TableCell>
     </TableRow>
   );
 };
