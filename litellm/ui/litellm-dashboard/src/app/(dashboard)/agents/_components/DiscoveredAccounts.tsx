@@ -88,7 +88,7 @@ function AccountRow({ source, discovery, controls }: RowProps) {
           {source.name}
         </span>
         <span className="truncate text-xs text-muted-foreground" title={scopeOf(source)}>
-          {scopeOf(source)}
+          <bdi dir="ltr">{scopeOf(source)}</bdi>
         </span>
         <span className="mt-1 flex items-center gap-1.5 text-xs text-foreground">
           <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", DOT[status.tone])} />

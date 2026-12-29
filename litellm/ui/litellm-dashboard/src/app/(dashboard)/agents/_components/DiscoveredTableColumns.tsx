@@ -195,7 +195,11 @@ export const getAgentColumns = ({ now, ...actions }: ColumnDeps): ColumnDef<Agen
     cell: ({ row: { original } }) =>
       original.source && (
         <CellTooltip
-          content={`${original.source.name} · ${scopeOf(original.source)}`}
+          content={
+            <>
+              <bdi>{original.source.name}</bdi> · <bdi dir="ltr">{scopeOf(original.source)}</bdi>
+            </>
+          }
           trigger={<span className="block max-w-44 truncate max-xl:max-w-32">{original.source.name}</span>}
         />
       ),

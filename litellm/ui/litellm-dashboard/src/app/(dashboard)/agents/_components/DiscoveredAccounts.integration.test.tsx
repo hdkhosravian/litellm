@@ -87,6 +87,22 @@ describe("Cloud accounts", () => {
     expect(within(panel()).getByRole("img", { name: /Azure/ })).toBeVisible();
   });
 
+  it("keeps the cloud scope in order and distinguishes paused, cancelled and timed-out accounts in Persian", async () => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    await open([
+      { ...finance, account: "1234", state: "paused" },
+      { ...finance, source_id: "hr", name: "HR", result: "cancelled" },
+      { ...finance, source_id: "ops", name: "Ops", ...failed("timeout") },
+    ]);
+
+    const accounts = within(panel());
+    expect(accounts.getByText("1234 / finance")).toHaveAttribute("dir", "ltr");
+    expect(accounts.getByText("توقف موقت")).toBeVisible();
+    expect(accounts.getByText("همگام‌سازی لغو شد")).toBeVisible();
+    expect(accounts.getByText("مهلت همگام‌سازی به پایان رسید")).toBeVisible();
+  });
+
   it("shows the effective retry time in Persian when a provider throttles the account", async () => {
     i18n.addResourceBundle("fa", "translation", fa);
     await i18n.changeLanguage("fa");
