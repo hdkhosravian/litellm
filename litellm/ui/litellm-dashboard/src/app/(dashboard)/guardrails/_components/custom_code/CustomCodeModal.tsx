@@ -561,7 +561,9 @@ const CustomCodeModal: React.FC<CustomCodeModalProps> = ({ visible, onClose, onS
               className="mt-3 shrink-0 rounded-lg border border-border"
             >
               <CollapsibleTrigger className="flex w-full items-center gap-2 p-3 text-sm font-medium">
-                <ChevronRight className={`size-4 transition-transform ${testExpanded ? "rotate-90" : "rtl:-scale-x-100"}`} />
+                <ChevronRight
+                  className={`size-4 transition-transform ${testExpanded ? "rotate-90" : "rtl:-scale-x-100"}`}
+                />
                 <PlayCircle className="size-4 text-muted-foreground" />
                 {t("guardrails.customCode.test.title")}
               </CollapsibleTrigger>

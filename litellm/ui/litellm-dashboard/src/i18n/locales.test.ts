@@ -57,7 +57,11 @@ describe("en.json", () => {
 });
 
 const markers = (text: string) =>
-  (text.match(/\{\{[^}]+\}\}|<\/?[\w-]+[^>]*>|\$t\([^)]+\)|https?:\/\/[^\s<>"\]}()،؛؟]+|`[^`]+`|\{\w+\}|\b[a-zA-Z0-9]+(?:_[a-zA-Z0-9]+)+\b/g) ?? []).sort();
+  (
+    text.match(
+      /\{\{[^}]+\}\}|<\/?[\w-]+[^>]*>|\$t\([^)]+\)|https?:\/\/[^\s<>"\]}()،؛؟]+|`[^`]+`|\{\w+\}|\b[a-zA-Z0-9]+(?:_[a-zA-Z0-9]+)+\b/g,
+    ) ?? []
+  ).sort();
 
 const compatible = (source: string, value: unknown) =>
   typeof value === "string" &&
@@ -134,8 +138,12 @@ describe("fa.json", () => {
     expect(instance.t("lensSpendInsights.takeaway.cycle.up", localizedCount(instance.t, 1.5))).toContain("۱٫۵ ساعت");
     expect(instance.t("mcpServers.catalog.addedForGroups", localizedCount(instance.t, 1234))).toContain("۱٬۲۳۴ گروه");
     await instance.changeLanguage("en");
-    expect(instance.t("mcpServers.catalog.addedForGroups", localizedCount(instance.t, 1))).toBe("Installed for 1 group");
-    expect(instance.t("mcpServers.catalog.addedForGroups", localizedCount(instance.t, 2))).toBe("Installed for 2 groups");
+    expect(instance.t("mcpServers.catalog.addedForGroups", localizedCount(instance.t, 1))).toBe(
+      "Installed for 1 group",
+    );
+    expect(instance.t("mcpServers.catalog.addedForGroups", localizedCount(instance.t, 2))).toBe(
+      "Installed for 2 groups",
+    );
   });
 
   it("identifies the exact deletion scope and warns that keys stop working immediately", () => {

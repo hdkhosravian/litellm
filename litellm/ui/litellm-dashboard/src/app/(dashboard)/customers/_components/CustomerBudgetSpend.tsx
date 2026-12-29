@@ -65,11 +65,18 @@ export default function CustomerBudgetSpend({
   const unlimitedLabel = limitKnown
     ? noLimitLabel ?? t("customerPortal.analytics.noLimit")
     : t("customerPortal.analytics.unknownSpend");
-  if (limit === null && !showLimit) return <bdi dir="ltr" className="tabular-nums">{spendValue}</bdi>;
+  if (limit === null && !showLimit)
+    return (
+      <bdi dir="ltr" className="tabular-nums">
+        {spendValue}
+      </bdi>
+    );
   if (limit === null || stacked) {
     return (
       <div className="space-y-0.5 whitespace-nowrap tabular-nums">
-        <div><bdi dir="ltr">{spendValue}</bdi></div>
+        <div>
+          <bdi dir="ltr">{spendValue}</bdi>
+        </div>
         <div className="text-xs text-muted-foreground">
           {limit === null ? unlimitedLabel : t("customerPortal.analytics.limitAmount", { amount: formatUsd(limit) })}
         </div>
@@ -90,10 +97,17 @@ export default function CustomerBudgetSpend({
       : t(spend > limit ? "customerPortal.analytics.budgetOver" : "customerPortal.analytics.budgetRemaining", {
           amount: formatUsd(Math.abs(limit - spend)),
         });
-  if (compact) return <bdi dir="ltr" className="whitespace-nowrap tabular-nums">{value}</bdi>;
+  if (compact)
+    return (
+      <bdi dir="ltr" className="whitespace-nowrap tabular-nums">
+        {value}
+      </bdi>
+    );
   return (
     <div className="space-y-2 tabular-nums">
-      <div className="whitespace-nowrap font-medium"><bdi dir="ltr">{value}</bdi></div>
+      <div className="whitespace-nowrap font-medium">
+        <bdi dir="ltr">{value}</bdi>
+      </div>
       {spend !== null && (
         <>
           <BudgetUsageProgress percentage={percentage} label={label} valueText={`${value}, ${balance}`} />

@@ -58,15 +58,21 @@ const SingleModelBreakdown: React.FC<{
           <p className="text-xs text-muted-foreground block">
             {t("costTracking.costResults.breakdown.totalPerRequest")}
           </p>
-          <p className="text-base font-semibold text-info break-words"><bdi dir="ltr">{formatCost(result.cost_per_request)}</bdi></p>
+          <p className="text-base font-semibold text-info break-words">
+            <bdi dir="ltr">{formatCost(result.cost_per_request)}</bdi>
+          </p>
         </div>
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground block">{t("costTracking.costResults.breakdown.inputCost")}</p>
-          <p className="text-sm break-words"><bdi dir="ltr">{formatCost(result.input_cost_per_request)}</bdi></p>
+          <p className="text-sm break-words">
+            <bdi dir="ltr">{formatCost(result.input_cost_per_request)}</bdi>
+          </p>
         </div>
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground block">{t("costTracking.costResults.breakdown.outputCost")}</p>
-          <p className="text-sm break-words"><bdi dir="ltr">{formatCost(result.output_cost_per_request)}</bdi></p>
+          <p className="text-sm break-words">
+            <bdi dir="ltr">{formatCost(result.output_cost_per_request)}</bdi>
+          </p>
         </div>
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground block">{t("costTracking.costResults.breakdown.marginFee")}</p>
@@ -95,13 +101,17 @@ const SingleModelBreakdown: React.FC<{
             <p className="text-xs text-muted-foreground block">
               {t("costTracking.costResults.breakdown.periodInput", { period: periodLabel })}
             </p>
-            <p className="text-sm break-words"><bdi dir="ltr">{formatCost(periodInputCost)}</bdi></p>
+            <p className="text-sm break-words">
+              <bdi dir="ltr">{formatCost(periodInputCost)}</bdi>
+            </p>
           </div>
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground block">
               {t("costTracking.costResults.breakdown.periodOutput", { period: periodLabel })}
             </p>
-            <p className="text-sm break-words"><bdi dir="ltr">{formatCost(periodOutputCost)}</bdi></p>
+            <p className="text-sm break-words">
+              <bdi dir="ltr">{formatCost(periodOutputCost)}</bdi>
+            </p>
           </div>
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground block">
@@ -251,7 +261,9 @@ const MultiCostResults: React.FC<MultiCostResultsProps> = ({ multiResult, timePe
             <div
               className={`text-lg font-mono break-words ${timePeriod === "day" ? "text-success" : "text-purple-600 dark:text-purple-300"}`}
             >
-              <bdi dir="ltr">{formatCost(timePeriod === "day" ? multiResult.totals.daily_cost : multiResult.totals.monthly_cost)}</bdi>
+              <bdi dir="ltr">
+                {formatCost(timePeriod === "day" ? multiResult.totals.daily_cost : multiResult.totals.monthly_cost)}
+              </bdi>
             </div>
           </div>
         </div>
@@ -270,7 +282,11 @@ const MultiCostResults: React.FC<MultiCostResultsProps> = ({ multiResult, timePe
                 {t("costTracking.costResults.totals.periodMarginFee", { period: periodLabel })}
               </div>
               <div className="text-sm font-mono text-warning break-words">
-                <bdi dir="ltr">{formatCost(timePeriod === "day" ? multiResult.totals.daily_margin : multiResult.totals.monthly_margin)}</bdi>
+                <bdi dir="ltr">
+                  {formatCost(
+                    timePeriod === "day" ? multiResult.totals.daily_margin : multiResult.totals.monthly_margin,
+                  )}
+                </bdi>
               </div>
             </div>
           </div>
@@ -326,7 +342,9 @@ const MultiCostResults: React.FC<MultiCostResultsProps> = ({ multiResult, timePe
                       {record.error ? (
                         <span className="text-muted-foreground">-</span>
                       ) : (
-                        <span className="font-mono text-sm"><bdi dir="ltr">{formatCost(record.cost_per_request)}</bdi></span>
+                        <span className="font-mono text-sm">
+                          <bdi dir="ltr">{formatCost(record.cost_per_request)}</bdi>
+                        </span>
                       )}
                     </TableCell>
                     <TableCell className="text-end">
@@ -344,7 +362,9 @@ const MultiCostResults: React.FC<MultiCostResultsProps> = ({ multiResult, timePe
                       {record.error ? (
                         <span className="text-muted-foreground">-</span>
                       ) : (
-                        <span className="font-mono text-sm"><bdi dir="ltr">{formatCost(periodCost)}</bdi></span>
+                        <span className="font-mono text-sm">
+                          <bdi dir="ltr">{formatCost(periodCost)}</bdi>
+                        </span>
                       )}
                     </TableCell>
                     <TableCell className="text-end">
@@ -362,7 +382,11 @@ const MultiCostResults: React.FC<MultiCostResultsProps> = ({ multiResult, timePe
                           onClick={() => toggleExpanded(record.id)}
                           className="text-muted-foreground hover:text-foreground"
                         >
-                          {isExpanded ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3 rtl:-scale-x-100" />}
+                          {isExpanded ? (
+                            <ChevronDown className="size-3" />
+                          ) : (
+                            <ChevronRight className="size-3 rtl:-scale-x-100" />
+                          )}
                         </Button>
                       )}
                     </TableCell>

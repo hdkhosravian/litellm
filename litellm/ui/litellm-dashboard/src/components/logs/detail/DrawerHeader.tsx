@@ -160,7 +160,9 @@ function CopyableId({ value, label, muted }: { value: string; label: string; mut
           </button>
         </TooltipTrigger>
         <TooltipContent>
-          <bdi dir="ltr" className="wrap-anywhere">{value}</bdi>
+          <bdi dir="ltr" className="wrap-anywhere">
+            {value}
+          </bdi>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

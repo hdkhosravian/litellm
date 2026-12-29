@@ -53,9 +53,7 @@ export function ChangeList({ admin, userId, status, resourceId, focusId, onSelec
     }),
   );
   const rowLabel = (row: ChangeRow) =>
-    [row.title, row.subtitle, t(row.state), row.author, row.dateLabel]
-      .filter(Boolean)
-      .join(" ");
+    [row.title, row.subtitle, t(row.state), row.author, row.dateLabel].filter(Boolean).join(" ");
   return (
     <div className="grid min-w-0 gap-2">
       {(rows.length > 0 || !page.isError) && (

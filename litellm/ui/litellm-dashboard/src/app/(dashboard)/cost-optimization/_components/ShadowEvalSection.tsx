@@ -335,21 +335,23 @@ const TargetTable: React.FC<{ job: ShadowEvalJob }> = ({ job }) => {
                 <StatusBadge status={targetStatus(job, target)} />
               </TableCell>
               <TableCell className="text-end tabular-nums">
-                {target.max_budget != null
-                  ? <bdi dir="ltr">{usd(target.spend ?? 0)} / {usd(target.max_budget)}</bdi>
-                  : t("costOptimization.shadowEval.targets.turnsUsed", {
-                      used: (target.attempt_count ?? slice?.turn_count ?? 0).toLocaleString(),
-                      max: target.max_turns.toLocaleString(),
-                    })}
+                {target.max_budget != null ? (
+                  <bdi dir="ltr">
+                    {usd(target.spend ?? 0)} / {usd(target.max_budget)}
+                  </bdi>
+                ) : (
+                  t("costOptimization.shadowEval.targets.turnsUsed", {
+                    used: (target.attempt_count ?? slice?.turn_count ?? 0).toLocaleString(),
+                    max: target.max_turns.toLocaleString(),
+                  })
+                )}
               </TableCell>
               {slice ? (
                 <>
                   <TableCell className="text-end font-medium tabular-nums text-foreground">
                     {pct(routerWinRate(job.direction, slice))}
                   </TableCell>
-                  <TableCell className="text-end tabular-nums">
-                    {pct(otherArmWinRate(job.direction, slice))}
-                  </TableCell>
+                  <TableCell className="text-end tabular-nums">{pct(otherArmWinRate(job.direction, slice))}</TableCell>
                 </>
               ) : (
                 <TableCell colSpan={2} className="text-end text-muted-foreground">

@@ -175,11 +175,15 @@ export default function PromptCachingRequestsTable({ accessToken, dateValue }: P
                       <TableCell className="text-end">
                         {formatNumberWithCommas(request.cache_creation_tokens)}
                       </TableCell>
-                      <TableCell className="text-end"><bdi dir="ltr">{usd(request.spend)}</bdi></TableCell>
                       <TableCell className="text-end">
-                        {request.net_savings === null
-                          ? t("costOptimization.promptCachingRequests.unavailable")
-                          : <bdi dir="ltr">{usd(request.net_savings)}</bdi>}
+                        <bdi dir="ltr">{usd(request.spend)}</bdi>
+                      </TableCell>
+                      <TableCell className="text-end">
+                        {request.net_savings === null ? (
+                          t("costOptimization.promptCachingRequests.unavailable")
+                        ) : (
+                          <bdi dir="ltr">{usd(request.net_savings)}</bdi>
+                        )}
                       </TableCell>
                     </TableRow>
                   ))}

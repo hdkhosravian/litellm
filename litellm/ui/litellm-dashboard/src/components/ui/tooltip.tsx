@@ -75,7 +75,14 @@ const triggerClassName = (className?: string): string =>
     className,
   );
 
-const SimpleTooltip: React.FC<SimpleTooltipProps> = ({ content, children, iconLabel, width = "auto", className, side }) => {
+const SimpleTooltip: React.FC<SimpleTooltipProps> = ({
+  content,
+  children,
+  iconLabel,
+  width = "auto",
+  className,
+  side,
+}) => {
   const { t } = useTranslation();
   const descriptionId = React.useId();
   const label = iconLabel ?? t("shared.moreInformation");

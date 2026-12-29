@@ -644,7 +644,9 @@ const MCPAppsPanel: React.FC<Props> = ({
               <div key={tool.name} className="border rounded-lg px-3.5 py-2.5 bg-muted/30">
                 <div className={`flex items-center gap-2 ${tool.description ? "mb-1" : ""}`}>
                   <Wrench className="h-3.5 w-3.5 text-muted-foreground" />
-                  <span className="text-[13px] font-semibold text-foreground font-mono"><bdi dir="ltr">{tool.name}</bdi></span>
+                  <span className="text-[13px] font-semibold text-foreground font-mono">
+                    <bdi dir="ltr">{tool.name}</bdi>
+                  </span>
                 </div>
                 {tool.description && (
                   <div className="ps-[21px]">

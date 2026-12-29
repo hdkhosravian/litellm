@@ -74,7 +74,8 @@ export const trailingMonths = (today: string, months: number): Period => ({
 
 const DAY = { month: "short", day: "numeric", timeZone: "UTC" } as const;
 
-export const dayLabel = (day: string, language: string): string => toDate(day).toLocaleDateString(dateLocale(language), DAY);
+export const dayLabel = (day: string, language: string): string =>
+  toDate(day).toLocaleDateString(dateLocale(language), DAY);
 
 export const periodLabel = ({ start, end }: Period, language: string, withYear = true): string =>
   new Intl.DateTimeFormat(dateLocale(language), { ...DAY, year: withYear ? "numeric" : undefined })

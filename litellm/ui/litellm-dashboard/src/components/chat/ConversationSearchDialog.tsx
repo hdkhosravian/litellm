@@ -72,9 +72,14 @@ const ConversationSearchDialog: React.FC<ConversationSearchDialogProps> = ({
                   className="w-full justify-start gap-2 px-2.5"
                 >
                   <MessageSquare className="h-4 w-4 text-muted-foreground shrink-0" />
-                  <span dir="auto" className="text-start text-[13px] flex-1 truncate">{title}</span>
+                  <span dir="auto" className="text-start text-[13px] flex-1 truncate">
+                    {title}
+                  </span>
                   <span className="text-[11px] text-muted-foreground shrink-0 ms-auto">
-                    {new Date(conv.updatedAt).toLocaleDateString(dateLocale(i18n.language), { month: "short", day: "numeric" })}
+                    {new Date(conv.updatedAt).toLocaleDateString(dateLocale(i18n.language), {
+                      month: "short",
+                      day: "numeric",
+                    })}
                   </span>
                 </Button>
               );

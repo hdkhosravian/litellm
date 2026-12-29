@@ -531,7 +531,9 @@ export default function ModelInfoView({
             {t("modelInfoView.header.publicModelName", { name: getDisplayModelName(modelData) })}
           </h2>
           <div className="flex items-center cursor-pointer">
-            <span dir="ltr" className="text-sm text-muted-foreground font-mono">{modelData.model_info.id}</span>
+            <span dir="ltr" className="text-sm text-muted-foreground font-mono">
+              {modelData.model_info.id}
+            </span>
             <Button
               variant="ghost"
               size="icon-xs"

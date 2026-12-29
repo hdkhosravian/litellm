@@ -2,7 +2,11 @@
 
 import React, { useMemo, useState } from "react";
 import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown, Search, X } from "lucide-react";
-import { formatCacheHitRateDelta, formatCacheHitRate, formatCacheHitRateTick } from "@/components/UsagePage/cacheMetrics";
+import {
+  formatCacheHitRateDelta,
+  formatCacheHitRate,
+  formatCacheHitRateTick,
+} from "@/components/UsagePage/cacheMetrics";
 import { useTranslation } from "react-i18next";
 import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceLine, XAxis, YAxis } from "recharts";
 
@@ -160,7 +164,9 @@ function FlaggedAlertStrip({
               })}
             </span>{" "}
             <span className="font-normal text-muted-foreground">
-              {t("usage.pageView.promptCaching.flaggedBannerCriteria", { threshold: thresholdPct.toLocaleString(i18n.language) })}
+              {t("usage.pageView.promptCaching.flaggedBannerCriteria", {
+                threshold: thresholdPct.toLocaleString(i18n.language),
+              })}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -209,7 +215,9 @@ function FlaggedAlertStrip({
         >
           {filterMode === FilterMode.Flagged
             ? t("usage.pageView.promptCaching.showAllModels")
-            : t("usage.pageView.promptCaching.filterFlagged", { displayCount: flaggedRows.length.toLocaleString(i18n.language) })}
+            : t("usage.pageView.promptCaching.filterFlagged", {
+                displayCount: flaggedRows.length.toLocaleString(i18n.language),
+              })}
         </Button>
       </div>
     </div>
@@ -386,7 +394,9 @@ export default function PromptCachingTab({
               stroke={ALERT_RED}
               strokeDasharray="4 4"
               label={{
-                value: t("usage.pageView.promptCaching.alertLineLabel", { threshold: thresholdPct.toLocaleString(i18n.language) }),
+                value: t("usage.pageView.promptCaching.alertLineLabel", {
+                  threshold: thresholdPct.toLocaleString(i18n.language),
+                }),
                 position: "insideBottomRight",
                 dy: -4,
                 fill: ALERT_RED,
@@ -717,14 +727,18 @@ export default function PromptCachingTab({
                       </span>
                     )}
                   </TableCell>
-                  <TableCell className="text-end text-xs tabular-nums">{formatCompact(row.promptTokens, i18n.language)}</TableCell>
+                  <TableCell className="text-end text-xs tabular-nums">
+                    {formatCompact(row.promptTokens, i18n.language)}
+                  </TableCell>
                   <TableCell className="text-end text-xs tabular-nums">
                     {formatCompact(row.cacheReadTokens, i18n.language)}
                   </TableCell>
                   <TableCell className="text-end text-xs tabular-nums">
                     {formatCompact(row.cacheWriteTokens, i18n.language)}
                   </TableCell>
-                  <TableCell className="text-end text-xs tabular-nums">{formatCompact(row.uncachedTokens, i18n.language)}</TableCell>
+                  <TableCell className="text-end text-xs tabular-nums">
+                    {formatCompact(row.uncachedTokens, i18n.language)}
+                  </TableCell>
                   <TableCell className="text-end text-xs font-medium tabular-nums">
                     <span className={(row.estMissedSavings ?? 0) >= 100 ? "text-amber-600" : "text-muted-foreground"}>
                       {row.estMissedSavings === null ? "—" : formatCompactUsd(row.estMissedSavings, i18n.language)}

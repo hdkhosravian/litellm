@@ -182,7 +182,9 @@ function Takeaway({ outcomes }: { outcomes: OutcomesReport }) {
   const spendAndOutputRose = (spendChange ?? 0) > 0 && (prs ?? 0) > 0;
   const costDirection = (change: number) => (change > 0 && spendAndOutputRose ? "outpaced" : direction(change));
   const sentences = [
-    prs !== null && prs !== 0 && t(`lensSpendInsights.takeaway.prs.${direction(prs)}`, { name, ...localizedCount(t, Math.abs(prs)) }),
+    prs !== null &&
+      prs !== 0 &&
+      t(`lensSpendInsights.takeaway.prs.${direction(prs)}`, { name, ...localizedCount(t, Math.abs(prs)) }),
     cycle !== null &&
       cycle !== 0 &&
       t(`lensSpendInsights.takeaway.cycle.${direction(cycle)}`, localizedCount(t, Number(Math.abs(cycle).toFixed(1)))),

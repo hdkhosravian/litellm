@@ -26,7 +26,9 @@ export function SimpleToolCallBlock({ tool, compact = false }: SimpleToolCallBlo
         {t("logs.detail.toolCall.badge")}
       </div>
 
-      <span className="mb-1.5 block text-[13px] font-semibold"><bdi dir="ltr">{tool.name}</bdi></span>
+      <span className="mb-1.5 block text-[13px] font-semibold">
+        <bdi dir="ltr">{tool.name}</bdi>
+      </span>
 
       {Object.keys(tool.arguments).length > 0 && (
         <div>

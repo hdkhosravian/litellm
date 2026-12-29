@@ -288,7 +288,9 @@ const GanttTimeline: React.FC<{
 
             return (
               <React.Fragment key={ev.event_id}>
-                <div className={cn("truncate pt-0.5 ps-3", style.text)}><bdi>{ev.step_name || ev.event_type}</bdi></div>
+                <div className={cn("truncate pt-0.5 ps-3", style.text)}>
+                  <bdi>{ev.step_name || ev.event_type}</bdi>
+                </div>
                 <div dir="ltr" className="relative h-6">
                   <Tooltip>
                     <TooltipTrigger

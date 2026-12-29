@@ -203,7 +203,9 @@ const PromptInfoView: React.FC<PromptInfoProps> = ({
           <div>
             <h1 className="text-2xl font-semibold">{t("prompts.info.title")}</h1>
             <div className="flex items-center cursor-pointer">
-              <p dir="ltr" className="text-sm text-muted-foreground font-mono">{basePromptId}</p>
+              <p dir="ltr" className="text-sm text-muted-foreground font-mono">
+                {basePromptId}
+              </p>
               <Button
                 variant="ghost"
                 size="icon-xs"

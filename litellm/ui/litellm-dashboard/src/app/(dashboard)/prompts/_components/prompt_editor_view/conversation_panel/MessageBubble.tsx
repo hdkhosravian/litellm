@@ -93,7 +93,9 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
               {message.content}
             </ReactMarkdown>
           ) : (
-            <div dir="auto" className="whitespace-pre-wrap">{message.content}</div>
+            <div dir="auto" className="whitespace-pre-wrap">
+              {message.content}
+            </div>
           )}
 
           {message.role === "assistant" && (message.timeToFirstToken || message.totalLatency || message.usage) && (

@@ -20,6 +20,8 @@ export default function CustomerCacheCost({
   }
   const format = (val: number) => t("format.number", { val, ...cacheCurrencyFormat });
   return (
-    <span dir="ltr">{usage.cacheCost > 0 && usage.cacheCost < 0.000001 ? `<${format(0.000001)}` : format(usage.cacheCost)}</span>
+    <span dir="ltr">
+      {usage.cacheCost > 0 && usage.cacheCost < 0.000001 ? `<${format(0.000001)}` : format(usage.cacheCost)}
+    </span>
   );
 }

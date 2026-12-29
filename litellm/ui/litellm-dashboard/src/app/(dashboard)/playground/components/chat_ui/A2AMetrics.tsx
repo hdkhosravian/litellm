@@ -230,9 +230,7 @@ const A2AMetrics: React.FC<A2AMetricsProps> = ({ a2aMetadata, timeToFirstToken, 
             {taskId && (
               <div className="mb-1.5 flex items-center gap-2">
                 <span className="font-medium text-foreground w-24">{t("playground.chatUi.a2aMetrics.taskId")}</span>
-                <code className="px-2 py-1 bg-card border border-border rounded-sm text-xs font-mono">
-                  {taskId}
-                </code>
+                <code className="px-2 py-1 bg-card border border-border rounded-sm text-xs font-mono">{taskId}</code>
                 <Button
                   type="button"
                   variant="ghost"
@@ -249,9 +247,7 @@ const A2AMetrics: React.FC<A2AMetricsProps> = ({ a2aMetadata, timeToFirstToken, 
             {contextId && (
               <div className="mb-1.5 flex items-center gap-2">
                 <span className="font-medium text-foreground w-24">{t("playground.chatUi.a2aMetrics.sessionId")}</span>
-                <code className="px-2 py-1 bg-card border border-border rounded-sm text-xs font-mono">
-                  {contextId}
-                </code>
+                <code className="px-2 py-1 bg-card border border-border rounded-sm text-xs font-mono">{contextId}</code>
                 <Button
                   type="button"
                   variant="ghost"

@@ -98,7 +98,9 @@ function CredentialsBody({
         <TableBody>
           {items.map((item) => (
             <TableRow key={item.user_id}>
-              <TableCell className="font-mono text-xs"><bdi dir="ltr">{item.user_id}</bdi></TableCell>
+              <TableCell className="font-mono text-xs">
+                <bdi dir="ltr">{item.user_id}</bdi>
+              </TableCell>
               <TableCell>
                 <Badge variant="secondary">{credentialTypeLabel(item.credential_type, t)}</Badge>
               </TableCell>

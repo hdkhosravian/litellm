@@ -96,7 +96,9 @@ function MCPEventsPanels({ toolsEvent, mcpCallEvents }: MCPEventsPanelsProps) {
                   key={index}
                   className="relative z-raised bg-card font-mono text-[13px] leading-[18px] text-muted-foreground"
                 >
-                  <bdi dir="ltr" className="wrap-anywhere">{tool.name}</bdi>
+                  <bdi dir="ltr" className="wrap-anywhere">
+                    {tool.name}
+                  </bdi>
                 </div>
               ))}
             </div>

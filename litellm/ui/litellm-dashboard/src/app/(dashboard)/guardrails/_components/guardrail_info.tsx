@@ -375,7 +375,9 @@ const GuardrailInfoView: React.FC<GuardrailInfoProps> = ({ guardrailId, onClose,
         {backButton}
         <h1 className="text-2xl font-semibold">{guardrailData.guardrail_name || t("guardrails.info.unnamed")}</h1>
         <div className="flex items-center cursor-pointer">
-          <p dir="ltr" className="text-muted-foreground font-mono">{guardrailData.guardrail_id}</p>
+          <p dir="ltr" className="text-muted-foreground font-mono">
+            {guardrailData.guardrail_id}
+          </p>
 
           <Button
             variant="ghost"

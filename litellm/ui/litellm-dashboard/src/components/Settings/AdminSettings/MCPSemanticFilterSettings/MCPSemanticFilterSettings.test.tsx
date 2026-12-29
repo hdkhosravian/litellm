@@ -119,7 +119,9 @@ describe("MCPSemanticFilterSettings", () => {
 
   it("names the threshold slider and exposes keyboard changes", async ({ onTestFinished }) => {
     // Base UI hides edge-aligned thumbs until the control has a measurable width.
-    const bounds = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+    const bounds = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: HTMLElement,
+    ) {
       return new DOMRect(0, 0, this.dataset.slot === "slider-thumb" ? 16 : 200, 16);
     });
     onTestFinished(() => bounds.mockRestore());

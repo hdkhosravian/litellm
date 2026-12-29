@@ -244,7 +244,9 @@ export function ModelDiagnosticDialog({
                   <div className="text-xs text-muted-foreground">
                     {t("usage.pageView.promptCaching.dialogCacheWriteTokens")}
                   </div>
-                  <div className="mt-1 text-xl font-semibold tabular-nums">{formatCompact(model.cacheWriteTokens, i18n.language)}</div>
+                  <div className="mt-1 text-xl font-semibold tabular-nums">
+                    {formatCompact(model.cacheWriteTokens, i18n.language)}
+                  </div>
                   <div className="mt-0.5 text-[11px] text-muted-foreground">
                     {t("usage.pageView.promptCaching.dialogRequestsHint", {
                       requests: model.requests.toLocaleString(i18n.language),
@@ -280,12 +282,8 @@ export function ModelDiagnosticDialog({
                       <TableHeader>
                         <TableRow>
                           <TableHead>{t("usage.pageView.promptCaching.columnKeyAlias")}</TableHead>
-                          <TableHead className="text-end">
-                            {t("usage.pageView.promptCaching.columnHitRate")}
-                          </TableHead>
-                          <TableHead className="text-end">
-                            {t("usage.pageView.promptCaching.columnUncached")}
-                          </TableHead>
+                          <TableHead className="text-end">{t("usage.pageView.promptCaching.columnHitRate")}</TableHead>
+                          <TableHead className="text-end">{t("usage.pageView.promptCaching.columnUncached")}</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>

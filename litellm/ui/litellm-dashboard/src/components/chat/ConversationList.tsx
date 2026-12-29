@@ -151,10 +151,15 @@ const ConversationRow: React.FC<ConversationRowProps> = ({ conv, isActive, onSel
             title={title}
           >
             <span className="min-w-0 flex-1 text-start">
-              <span dir="auto" className="block truncate">{title}</span>
+              <span dir="auto" className="block truncate">
+                {title}
+              </span>
               <span className="moyai-chat-conversation-meta block truncate text-xs font-normal text-muted-foreground">
                 <bdi dir="ltr">{conv.model}</bdi> ·{" "}
-                {new Date(conv.updatedAt).toLocaleDateString(dateLocale(i18n.language), { month: "short", day: "numeric" })}
+                {new Date(conv.updatedAt).toLocaleDateString(dateLocale(i18n.language), {
+                  month: "short",
+                  day: "numeric",
+                })}
               </span>
             </span>
           </Button>

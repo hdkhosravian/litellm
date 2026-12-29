@@ -327,7 +327,10 @@ function FallbacksLine({ fallbacks }: { fallbacks: Readonly<Record<string, reado
           {Object.entries(fallbacks).map(([model, targets]) => (
             <li key={model} className="flex flex-wrap items-center gap-1.5">
               <span className="font-medium text-foreground">{model}</span>
-              <ArrowRight className="rtl:-scale-x-100 size-3.5" aria-label={t("keyDetail.overview.spend.fallsBackTo")} />
+              <ArrowRight
+                className="rtl:-scale-x-100 size-3.5"
+                aria-label={t("keyDetail.overview.spend.fallsBackTo")}
+              />
               <span className="text-foreground">{targets.join(", ")}</span>
             </li>
           ))}

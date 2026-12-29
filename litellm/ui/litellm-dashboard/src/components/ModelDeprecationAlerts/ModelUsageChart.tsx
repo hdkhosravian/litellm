@@ -14,7 +14,11 @@ import type { deprecationUsageRange } from "./deprecationAlerts";
 import { dailyModelRequests } from "./migrationData";
 
 const formatDate = (date: string, language: string) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString(dateLocale(language), { month: "short", day: "numeric", timeZone: "UTC" });
+  new Date(`${date}T00:00:00Z`).toLocaleDateString(dateLocale(language), {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 
 export default function ModelUsageChart({
   model,

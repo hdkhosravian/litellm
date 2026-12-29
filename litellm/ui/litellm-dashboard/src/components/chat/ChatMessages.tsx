@@ -105,11 +105,19 @@ const markdownComponents: Components = {
     <a className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer" {...props} />
   ),
   pre: ({ node, ...props }) => <pre dir="ltr" className="max-w-full overflow-x-auto" {...props} />,
-  h1: ({ node, ...props }) => <h1 dir={USER_TEXT_DIRECTION} className="mt-6 mb-2 text-xl font-semibold tracking-tight first:mt-0" {...props} />,
-  h2: ({ node, ...props }) => <h2 dir={USER_TEXT_DIRECTION} className="mt-6 mb-2 text-lg font-semibold tracking-tight first:mt-0" {...props} />,
-  h3: ({ node, ...props }) => <h3 dir={USER_TEXT_DIRECTION} className="mt-5 mb-2 text-base font-semibold tracking-tight first:mt-0" {...props} />,
+  h1: ({ node, ...props }) => (
+    <h1 dir={USER_TEXT_DIRECTION} className="mt-6 mb-2 text-xl font-semibold tracking-tight first:mt-0" {...props} />
+  ),
+  h2: ({ node, ...props }) => (
+    <h2 dir={USER_TEXT_DIRECTION} className="mt-6 mb-2 text-lg font-semibold tracking-tight first:mt-0" {...props} />
+  ),
+  h3: ({ node, ...props }) => (
+    <h3 dir={USER_TEXT_DIRECTION} className="mt-5 mb-2 text-base font-semibold tracking-tight first:mt-0" {...props} />
+  ),
   p: ({ node, ...props }) => <p dir="auto" className="my-3 first:mt-0 last:mb-0" {...props} />,
-  blockquote: ({ node, ...props }) => <blockquote dir="auto" className="my-3 border-s-2 ps-4 text-muted-foreground" {...props} />,
+  blockquote: ({ node, ...props }) => (
+    <blockquote dir="auto" className="my-3 border-s-2 ps-4 text-muted-foreground" {...props} />
+  ),
   ul: ({ node, ...props }) => <ul dir="auto" className="my-3 list-disc space-y-1 ps-5" {...props} />,
   ol: ({ node, ...props }) => <ol dir="auto" className="my-3 list-decimal space-y-1 ps-5" {...props} />,
   li: ({ node, ...props }) => <li dir={USER_TEXT_DIRECTION} className="text-start" {...props} />,

@@ -347,7 +347,10 @@ function ErrorDescription({ errorInfo }: { errorInfo: any }) {
       {errorInfo.provider_specific_fields && Object.keys(errorInfo.provider_specific_fields).length > 0 && (
         <div className="mt-2">
           <span className="font-semibold">{t("logs.detail.content.providerSpecificFields")}</span>
-          <pre dir="ltr" className="mt-1 max-h-48 overflow-auto rounded bg-muted/60 p-2 font-mono text-xs whitespace-pre-wrap break-all">
+          <pre
+            dir="ltr"
+            className="mt-1 max-h-48 overflow-auto rounded bg-muted/60 p-2 font-mono text-xs whitespace-pre-wrap break-all"
+          >
             {JSON.stringify(errorInfo.provider_specific_fields, null, 2)}
           </pre>
         </div>

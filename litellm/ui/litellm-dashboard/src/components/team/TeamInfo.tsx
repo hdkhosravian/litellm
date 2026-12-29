@@ -3041,9 +3041,13 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
             <ArrowLeftIcon className="rtl:-scale-x-100 h-4 w-4" />
             {t("teams.teamInfo.backToTeams")}
           </Button>
-          <h1 className="text-2xl font-semibold"><bdi>{info.team_alias}</bdi></h1>
+          <h1 className="text-2xl font-semibold">
+            <bdi>{info.team_alias}</bdi>
+          </h1>
           <div className="flex items-center">
-            <p dir="ltr" className="text-sm text-muted-foreground font-mono">{info.team_id}</p>
+            <p dir="ltr" className="text-sm text-muted-foreground font-mono">
+              {info.team_id}
+            </p>
             <Button
               variant="ghost"
               size="icon-xs"

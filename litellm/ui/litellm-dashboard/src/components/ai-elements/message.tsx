@@ -44,8 +44,16 @@ export const MessageContent = ({ children, className, ...props }: MessageContent
 const disallowedElements = ["pre", "code", "img"];
 
 const markdownComponents: ComponentProps<typeof ReactMarkdown>["components"] = {
-  p: ({ children }) => <p dir="auto" className="whitespace-pre-line">{children}</p>,
-  ul: ({ children }) => <ul dir="auto" className="list-disc space-y-1 ps-5">{children}</ul>,
+  p: ({ children }) => (
+    <p dir="auto" className="whitespace-pre-line">
+      {children}
+    </p>
+  ),
+  ul: ({ children }) => (
+    <ul dir="auto" className="list-disc space-y-1 ps-5">
+      {children}
+    </ul>
+  ),
   ol: ({ children, start }) => (
     <ol dir="auto" className="list-decimal space-y-1 ps-[2.25em]" start={start}>
       {children}

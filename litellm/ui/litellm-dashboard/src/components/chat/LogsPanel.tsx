@@ -196,15 +196,21 @@ function LogsTable({ rows, onRowClick }: { rows: LogRow[]; onRowClick: (row: Log
                   logTimestampOptions,
                 )}
               </TableCell>
-              <TableCell className="text-sm"><bdi dir="ltr">{row.model || "-"}</bdi></TableCell>
+              <TableCell className="text-sm">
+                <bdi dir="ltr">{row.model || "-"}</bdi>
+              </TableCell>
               <TableCell>
                 <StatusBadge status={row.status} />
               </TableCell>
-              <TableCell className="text-end text-sm tabular-nums"><bdi dir="ltr">{formatTokens(row.total_tokens)}</bdi></TableCell>
+              <TableCell className="text-end text-sm tabular-nums">
+                <bdi dir="ltr">{formatTokens(row.total_tokens)}</bdi>
+              </TableCell>
               <TableCell className="text-end text-sm tabular-nums text-muted-foreground">
                 <bdi dir="ltr">{formatDuration(row)}</bdi>
               </TableCell>
-              <TableCell className="text-end text-sm tabular-nums"><bdi dir="ltr">{formatCost(row.spend)}</bdi></TableCell>
+              <TableCell className="text-end text-sm tabular-nums">
+                <bdi dir="ltr">{formatCost(row.spend)}</bdi>
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

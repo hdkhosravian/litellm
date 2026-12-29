@@ -15,10 +15,12 @@ const persian = createInstance();
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     i18n: locale,
-    t: locale.useCatalog ? persian.t : (key: string, params?: Record<string, unknown>) => {
-      if (!params) return key;
-      return `${key}:${JSON.stringify(params)}`;
-    },
+    t: locale.useCatalog
+      ? persian.t
+      : (key: string, params?: Record<string, unknown>) => {
+          if (!params) return key;
+          return `${key}:${JSON.stringify(params)}`;
+        },
   }),
 }));
 

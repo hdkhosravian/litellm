@@ -46,7 +46,11 @@ const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData })
     {
       header: t("usage.endpointUsage.table.columns.endpoint"),
       accessorKey: "endpoint",
-      cell: ({ row }) => <bdi dir="ltr" className="font-mono text-xs text-foreground">{row.original.endpoint}</bdi>,
+      cell: ({ row }) => (
+        <bdi dir="ltr" className="font-mono text-xs text-foreground">
+          {row.original.endpoint}
+        </bdi>
+      ),
     },
     {
       header: t("usage.endpointUsage.table.columns.successfulFailed"),
@@ -86,7 +90,9 @@ const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData })
       header: t("usage.endpointUsage.table.columns.totalRequest"),
       accessorKey: "api_requests",
       meta: { numeric: true },
-      cell: ({ row }) => <span className="tabular-nums">{row.original.api_requests.toLocaleString(i18n.language)}</span>,
+      cell: ({ row }) => (
+        <span className="tabular-nums">{row.original.api_requests.toLocaleString(i18n.language)}</span>
+      ),
     },
     {
       header: t("usage.endpointUsage.table.columns.successRate"),
@@ -115,7 +121,9 @@ const EndpointUsageTable: React.FC<EndpointUsageTableProps> = ({ endpointData })
       header: t("usage.endpointUsage.table.columns.totalTokens"),
       accessorKey: "total_tokens",
       meta: { numeric: true },
-      cell: ({ row }) => <span className="tabular-nums">{row.original.total_tokens.toLocaleString(i18n.language)}</span>,
+      cell: ({ row }) => (
+        <span className="tabular-nums">{row.original.total_tokens.toLocaleString(i18n.language)}</span>
+      ),
     },
     {
       header: t("usage.endpointUsage.table.columns.spend"),

@@ -20,7 +20,11 @@ export const formatBillingPeriod = ({ start, end }: BillingPeriod, language = i1
     day: "numeric",
     year: startDate.getFullYear() !== endDate.getFullYear() ? "numeric" : undefined,
   });
-  const endLabel = endDate.toLocaleDateString(dateLocale(language), { month: "short", day: "numeric", year: "numeric" });
+  const endLabel = endDate.toLocaleDateString(dateLocale(language), {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
   return `${startLabel} - ${endLabel}`;
 };
 
