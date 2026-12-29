@@ -115,13 +115,20 @@ describe("Cloud accounts", () => {
     expect(within(panel()).getByText(`محدودیت نرخ درخواست، تلاش مجدد در ${time}`)).toBeVisible();
   });
 
-  it("counts the accounts that failed on the button", async () => {
+  it.each([
+    ["en", "Accounts, 1 failed", "1"],
+    ["fa", "حساب‌ها، ۱ مورد ناموفق", "۱"],
+    ["zh-CN", "账户，1 个失败", "1"],
+  ])("matches the visible and accessible failed account counts in %s", async (language, name, count) => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    i18n.addResourceBundle("zh-CN", "translation", zhCN);
+    await i18n.changeLanguage(language);
     await open([
       { ...finance, ...failed("denied") },
       { ...finance, source_id: "hr", name: "HR" },
     ]);
     fireEvent.keyDown(panel(), { key: "Escape" });
-    expect(await button("Accounts, 1 failed")).toHaveTextContent("1");
+    expect(await button(name)).toHaveTextContent(count);
   });
 
   it.each([

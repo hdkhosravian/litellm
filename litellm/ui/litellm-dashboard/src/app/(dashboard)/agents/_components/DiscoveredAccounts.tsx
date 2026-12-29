@@ -118,23 +118,24 @@ export function DiscoveredAccounts({
   const failed = sources.filter(
     (s) => accountStatus(s, discovery.isSyncing(s), discovery.now, t).tone === "error",
   ).length;
+  const failureCount = failed > 0 ? localizedCount(t, failed) : null;
 
   return (
     <>
       <Button
         variant="outline"
         className="relative"
-        aria-label={failed ? t("agents.discovery.accountsFailed", localizedCount(t, failed)) : undefined}
+        aria-label={failureCount ? t("agents.discovery.accountsFailed", failureCount) : undefined}
         onClick={() => onOpenChange(true)}
       >
         <Cloud className="max-lg:hidden" />
         {t("agents.discovery.accounts")}
-        {failed > 0 && (
+        {failureCount && (
           <span
             aria-hidden="true"
             className="absolute -top-1.5 -end-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] leading-none font-medium text-white tabular-nums"
           >
-            {failed}
+            {failureCount.displayCount}
           </span>
         )}
       </Button>
