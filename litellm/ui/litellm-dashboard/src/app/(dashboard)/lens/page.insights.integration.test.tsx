@@ -359,6 +359,24 @@ describe("Spend Insights filters on demo data", () => {
     insights.mockImplementation(NOT_FOUND);
   });
 
+  it("keeps positive and negative KPI changes left to right alongside Persian labels", async () => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    try {
+      renderLens("");
+      const outcomes = within(await screen.findByRole("region", { name: "نتایج مهندسی" }));
+      const spend = outcomes.getByRole("group", { name: "هزینهٔ هوش مصنوعی" });
+      const cycle = outcomes.getByRole("group", { name: "میانهٔ زمان چرخه" });
+      expect(within(spend).getByText("+13.3%")).toHaveAttribute("dir", "ltr");
+      expect(within(cycle).getByText("-19.0%")).toHaveAttribute("dir", "ltr");
+      expect(outcomes.getByText("فقط درگاه")).not.toHaveAttribute("dir", "ltr");
+    } finally {
+      await act(async () => {
+        await i18n.changeLanguage("en");
+      });
+    }
+  });
+
   it("opens in a browser that has no Map.groupBy", async () => {
     vi.spyOn(Map, "groupBy").mockImplementation(() => {
       throw new TypeError("Map.groupBy is not a function");

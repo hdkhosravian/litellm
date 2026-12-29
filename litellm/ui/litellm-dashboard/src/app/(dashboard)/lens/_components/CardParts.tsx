@@ -71,7 +71,9 @@ export function KpiStrip({ items, note }: { items: readonly KpiItem[]; note?: st
 
 function Kpi({ label, measure, format, hint, tinted = false }: KpiItem) {
   const change =
-    measure.kind === "value" && measure.previous ? signedChange(measure.value, measure.previous) : undefined;
+    measure.kind === "value" && measure.previous ? (
+      <bdi dir="ltr">{signedChange(measure.value, measure.previous)}</bdi>
+    ) : undefined;
   return (
     <div
       role="group"
