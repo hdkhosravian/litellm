@@ -65,6 +65,14 @@ const compatible = (source: string, value: unknown) =>
   JSON.stringify(markers(value)) === JSON.stringify(markers(source));
 
 describe("fa.json", () => {
+  it("distinguishes a temporary discovery pause, cancellation and timeout in Persian", () => {
+    const { status, failure } = fa.agents.discovery;
+    expect(status.paused).toContain("موقت");
+    expect(status.cancelled).toContain("لغو");
+    expect(failure.timeout).toContain("مهلت");
+    expect(status.throttled).toContain("{{time}}");
+  });
+
   it("matches the English catalog and preserves formatting, links, code, and references", () => {
     const translations = new Map(leaves(fa, ""));
     expect([...translations.keys()].sort()).toEqual([...keys].sort());
