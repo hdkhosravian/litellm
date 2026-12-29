@@ -8307,36 +8307,36 @@
         "delete": "حذف",
         "fields": {
           "apiKey": "کلید API (پوشانده‌شده)",
-          "connectionId": "اتصال ID",
-          "timezone": "منطقه زمانی"
+          "connectionId": "شناسهٔ اتصال",
+          "timezone": "منطقهٔ زمانی"
         },
         "notConfigured": "پیکربندی نشده است",
         "defaultTimezone": "پیش‌فرض (UTC)",
         "actions": "اقدامات",
-        "dryRun": "شبیه‌سازی راندِ خشک انجام دهید",
-        "exportNow": "اکنون داده‌ها را صادر کنید",
-        "dryRunResults": "نتایج راند خشک",
+        "dryRun": "اجرای آزمایشی",
+        "exportNow": "ارسال داده‌های هزینه به CloudZero",
+        "dryRunResults": "نتایج اجرای آزمایشی",
         "simulationOutputPrefix": "خروجی شبیه‌سازی برای اتصال: ",
         "exportDialog": {
-          "title": "خروجی داده‌ها به CloudZero",
-          "description": "این کار داده‌های هزینه انباشته فعلی را به CloudZero منتقل خواهد کرد. ادامه دهید؟",
+          "title": "ارسال داده‌های هزینه به CloudZero",
+          "description": "داده‌های هزینهٔ جمع‌آوری‌شده تا این لحظه به CloudZero ارسال می‌شوند. ادامه می‌دهید؟",
           "cancel": "لغو",
-          "confirm": "صادرات"
+          "confirm": "ارسال داده‌ها"
         },
         "deleteDialog": {
           "title": "یکپارچه‌سازی CloudZero حذف شود؟",
-          "message": "آیا مطمئن هستید که می‌خواهید این یکپیوند CloudZero را حذف کنید؟ تمام تنظیمات و پیکربندی‌های مرتبط به‌طور دائم حذف خواهند شد.",
+          "message": "با حذف این یکپارچه‌سازی، همهٔ تنظیمات و پیکربندی‌های مرتبط با آن برای همیشه حذف می‌شوند.",
           "infoTitle": "جزئیات یکپارچه‌سازی",
-          "connectionId": "اتصال ID",
-          "timezone": "منطقه زمانی"
+          "connectionId": "شناسهٔ اتصال",
+          "timezone": "منطقهٔ زمانی"
         },
         "toasts": {
-          "dryRunSucceeded": "اجرای آزمایشی خشک با موفقیت انجام شد",
-          "dryRunFailed": "اجرای رند ران با موفقیت انجام نشد",
-          "exported": "داده‌ها با موفقیت به CloudZero صادر شدند",
-          "exportFailed": "خروجی داده‌ها با موفقیت انجام نشد",
+          "dryRunSucceeded": "اجرای آزمایشی با موفقیت انجام شد",
+          "dryRunFailed": "اجرای آزمایشی ناموفق بود",
+          "exported": "داده‌های هزینه با موفقیت به CloudZero ارسال شدند",
+          "exportFailed": "ارسال داده‌های هزینه به CloudZero ناموفق بود",
           "deleted": "یکپارچه‌سازی CloudZero با موفقیت حذف شد",
-          "deleteFailed": "حذف یکپارچگی CloudZero با موفقیت انجام نشد"
+          "deleteFailed": "حذف یکپارچه‌سازی CloudZero ناموفق بود"
         }
       }
     }

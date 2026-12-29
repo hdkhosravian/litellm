@@ -1,8 +1,14 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CloudZeroIntegrationSettings } from "./CloudZeroIntegrationSettings";
 import { CloudZeroSettings } from "./types";
+
+const dryRun = vi.fn();
+const exportCosts = vi.fn();
 
 vi.mock("@/app/(dashboard)/hooks/useAuthorized", () => ({
   __esModule: true,
@@ -13,7 +19,7 @@ vi.mock("@/app/(dashboard)/hooks/useAuthorized", () => ({
 
 vi.mock("@/app/(dashboard)/hooks/cloudzero/useCloudZeroDryRun", () => ({
   useCloudZeroDryRun: () => ({
-    mutate: vi.fn(),
+    mutate: dryRun,
     isPending: false,
     data: null,
   }),
@@ -21,19 +27,19 @@ vi.mock("@/app/(dashboard)/hooks/cloudzero/useCloudZeroDryRun", () => ({
 
 vi.mock("@/app/(dashboard)/hooks/cloudzero/useCloudZeroExport", () => ({
   useCloudZeroExport: () => ({
-    mutate: vi.fn(),
+    mutate: exportCosts,
     isPending: false,
   }),
 }));
 
 describe("CloudZeroIntegrationSettings", () => {
   let queryClient: QueryClient;
-  const mockSettings: CloudZeroSettings = {
+  const mockSettings = {
     connection_id: "test-connection-id",
     api_key_masked: "****",
     timezone: "UTC",
     status: "Active",
-  };
+  } satisfies CloudZeroSettings;
 
   beforeEach(() => {
     queryClient = new QueryClient({
@@ -42,6 +48,31 @@ describe("CloudZeroIntegrationSettings", () => {
         mutations: { retry: false },
       },
     });
+  });
+
+  it("separates the Persian dry run from confirmed cost export to CloudZero", async () => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    const user = userEvent.setup();
+    const view = render(
+      <QueryClientProvider client={queryClient}>
+        <CloudZeroIntegrationSettings settings={mockSettings} onSettingsUpdated={vi.fn()} />
+      </QueryClientProvider>,
+    );
+    try {
+      expect(screen.getByText(mockSettings.connection_id)).toBeVisible();
+      await user.click(screen.getByRole("button", { name: "اجرای آزمایشی" }));
+      expect(dryRun).toHaveBeenCalledWith({ limit: 10 }, expect.any(Object));
+      await user.click(screen.getByRole("button", { name: "ارسال داده‌های هزینه به CloudZero" }));
+      const dialog = await screen.findByRole("alertdialog", { name: "ارسال داده‌های هزینه به CloudZero" });
+      expect(dialog).toHaveAccessibleDescription(/داده‌های هزینه.*CloudZero/);
+      expect(exportCosts).not.toHaveBeenCalled();
+      await user.click(within(dialog).getByRole("button", { name: "ارسال داده‌ها" }));
+      expect(exportCosts).toHaveBeenCalledWith({ operation: "replace_hourly" }, expect.any(Object));
+    } finally {
+      view.unmount();
+      await i18n.changeLanguage("en");
+    }
   });
 
   it("should render", () => {
