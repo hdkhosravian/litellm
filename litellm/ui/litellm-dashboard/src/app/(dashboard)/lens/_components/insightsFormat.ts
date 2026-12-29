@@ -1,4 +1,5 @@
 import { formatUsd } from "@/app/(dashboard)/usage/_components/components/overview/overviewData";
+import i18n from "@/i18n/i18n";
 
 const compactNumber = Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 });
 const SIGNED = { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" } as const;
@@ -11,7 +12,7 @@ export const wholeUsd = (value: number): string => (value > 0 && value < 10 ? ex
 
 export const formatTokens = (value: number): string => compactNumber.format(value);
 
-export const formatCount = (value: number): string => value.toLocaleString("en-US");
+export const formatCount = (value: number): string => i18n.t("format.number", { val: value });
 
 export const formatPercent = (share: number, digits = 1): string => `${(share * 100).toFixed(digits)}%`;
 

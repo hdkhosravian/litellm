@@ -8,6 +8,9 @@ import { renderWithProviders, testQueryClient } from "../../../../tests/test-uti
 import { AuthProvider } from "@/contexts/AuthContext";
 import { clearTokenCookies } from "@/utils/cookieUtils";
 import { useLensView } from "@/components/lens/lensView";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
+import zhCN from "@/i18n/locales/zh-CN.json";
 import LensPage from "./page";
 
 const SidebarMode = () => <output aria-label="Sidebar mode">{useLensView()[0]}</output>;
@@ -231,6 +234,25 @@ describe("switching between Spend Insights and old mode", () => {
 });
 
 describe("real spend", () => {
+  it.each([
+    ["fa", "۱٬۲۳۴ نشست"],
+    ["en", "1,234 sessions"],
+    ["zh-CN", "1,234 sessions"],
+  ])("formats the session count in the team summary for %s", async (language, expected) => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    i18n.addResourceBundle("zh-CN", "translation", zhCN);
+    await i18n.changeLanguage(language);
+    try {
+      live({ sessions: 1234, by_team: [team("ops", "Operations", 1000)] });
+      renderLens("");
+      expect(await screen.findByText(expected)).toBeVisible();
+    } finally {
+      await act(async () => {
+        await i18n.changeLanguage("en");
+      });
+    }
+  });
+
   it("shows unlabeled spend so task rows add up to the headline total", async () => {
     live({ total_spend: 1250 });
     await open();
