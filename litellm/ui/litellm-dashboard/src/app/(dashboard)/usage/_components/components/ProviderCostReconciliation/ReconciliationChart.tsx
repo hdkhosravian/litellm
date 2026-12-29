@@ -2,6 +2,7 @@
 
 import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, ReferenceLine, XAxis, YAxis } from "recharts";
 import { formatDateWithEnglishPattern } from "@/i18n/formats";
+import { TECHNICAL_TEXT_DIRECTION } from "@/i18n/languages";
 import { useTranslation } from "react-i18next";
 import {
   type ChartConfig,
@@ -62,7 +63,10 @@ export function ReconciliationChart({
           formatter={(value, name) => (
             <div className="flex w-full items-center justify-between gap-3">
               <span className="text-muted-foreground">{config[name as keyof typeof config]?.label ?? name}</span>
-              <span dir="ltr" className="font-medium tabular-nums">{`${Number(value) < 0 ? "-" : ""}${formatUsd(Math.abs(Number(value)))}`}</span>
+              <span
+                dir="ltr"
+                className="font-medium tabular-nums"
+              >{`${Number(value) < 0 ? "-" : ""}${formatUsd(Math.abs(Number(value)))}`}</span>
             </div>
           )}
         />
@@ -76,7 +80,13 @@ export function ReconciliationChart({
         <ComposedChart data={data} margin={{ left: 8, right: 8 }} barCategoryGap="15%" syncId="reconciliation">
           <CartesianGrid vertical={false} />
           <XAxis dataKey="date" hide />
-          <YAxis tick={{ direction: "ltr" }} tickLine={false} axisLine={false} width={56} tickFormatter={(value) => compactUsd(Number(value))} />
+          <YAxis
+            tick={{ direction: TECHNICAL_TEXT_DIRECTION }}
+            tickLine={false}
+            axisLine={false}
+            width={56}
+            tickFormatter={(value) => compactUsd(Number(value))}
+          />
           {tooltip}
           <ChartLegend verticalAlign="top" content={<ChartLegendContent />} />
           {providers.map((provider) => (
@@ -99,7 +109,13 @@ export function ReconciliationChart({
             minTickGap={32}
             tickFormatter={(value) => shortDay(String(value))}
           />
-          <YAxis tick={{ direction: "ltr" }} tickLine={false} axisLine={false} width={56} tickFormatter={(value) => compactUsd(Number(value))} />
+          <YAxis
+            tick={{ direction: TECHNICAL_TEXT_DIRECTION }}
+            tickLine={false}
+            axisLine={false}
+            width={56}
+            tickFormatter={(value) => compactUsd(Number(value))}
+          />
           <ReferenceLine y={0} stroke="var(--border)" />
           {tooltip}
           <Bar dataKey="difference">
