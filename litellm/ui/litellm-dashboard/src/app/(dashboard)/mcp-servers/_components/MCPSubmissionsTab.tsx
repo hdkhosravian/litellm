@@ -25,6 +25,12 @@ import {
 import { canDecideSubmission, type McpPageAccess, roleMayApprove } from "./mcpAccess";
 import { MCPServer, MCPSubmissionsSummary } from "@/components/mcp_tools/types";
 import type { generalSettingsItem } from "@/app/(dashboard)/router-settings/_components/general_settings";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useZodForm } from "@/lib/forms/useZodForm";
 import { ApiError } from "@/lib/http/client";
 import { toast } from "@/lib/toast";
@@ -125,8 +131,8 @@ function ConfirmDialog({ action, serverName, isCurrentlyActive, onConfirm, onCan
     if (draft.success) onConfirm(toReviewNotes(draft.data));
   };
   return (
-    <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-overlay">
-      <div className="bg-card rounded-xl shadow-xl p-6 max-w-sm w-full mx-4">
+    <AlertDialog open onOpenChange={(open) => !open && onCancel()}>
+      <AlertDialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] gap-0 overflow-y-auto data-[size=default]:sm:max-w-sm">
         <div
           className={`w-10 h-10 rounded-full flex items-center justify-center mb-4 ${
             isApprove ? "bg-success/15" : "bg-destructive/15"
@@ -138,24 +144,25 @@ function ConfirmDialog({ action, serverName, isCurrentlyActive, onConfirm, onCan
             <AlertCircleIcon className="h-5 w-5 text-destructive" />
           )}
         </div>
-        <h3 className="text-base font-semibold text-foreground mb-1">
+        <AlertDialogTitle className="text-base font-semibold text-foreground mb-1">
           {isApprove
             ? t("mcpServers.submissionsTab.confirmDialog.approveTitle")
             : t("mcpServers.submissionsTab.confirmDialog.rejectTitle")}
-        </h3>
-        <p className="text-sm text-muted-foreground mb-4">
+        </AlertDialogTitle>
+        <AlertDialogDescription className="mb-4 wrap-anywhere">
           <Trans
             i18nKey={
               isApprove
                 ? "mcpServers.submissionsTab.confirmDialog.approvePrompt"
                 : "mcpServers.submissionsTab.confirmDialog.rejectPrompt"
             }
-            components={{ name: <span className="font-medium text-foreground" />, server: <>{serverName}</> }}
+            components={{ name: <span className="font-medium text-foreground" />, server: <bdi>{serverName}</bdi> }}
           />{" "}
           {isApprove ? t("mcpServers.submissionsTab.confirmDialog.approveBody") : rejectBody}
-        </p>
+        </AlertDialogDescription>
         {!isApprove && (
           <textarea
+            aria-label={t("mcpServers.submissionsTab.confirmDialog.reasonPlaceholder")}
             placeholder={t("mcpServers.submissionsTab.confirmDialog.reasonPlaceholder")}
             value={reviewNotes.value}
             onChange={(e) => reviewNotes.onChange(e.target.value)}
@@ -185,8 +192,8 @@ function ConfirmDialog({ action, serverName, isCurrentlyActive, onConfirm, onCan
               : t("mcpServers.submissionsTab.confirmDialog.reject")}
           </button>
         </div>
-      </div>
-    </div>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
 

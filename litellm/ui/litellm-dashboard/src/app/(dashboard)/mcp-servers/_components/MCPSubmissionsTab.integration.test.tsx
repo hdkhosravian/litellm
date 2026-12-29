@@ -1,10 +1,14 @@
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { within } from "@testing-library/react";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import type { MCPServer, MCPSubmissionsSummary } from "@/components/mcp_tools/types";
 import {
   approveMCPServer,
   fetchMCPSubmissions,
   getGeneralSettingsCall,
+  rejectMCPServer,
   updateConfigFieldSetting,
 } from "@/components/networking";
 import { MCPSubmissionsTab } from "./MCPSubmissionsTab";
@@ -269,6 +273,36 @@ describe("MCPSubmissionsTab with roles", () => {
     await user.click(await screen.findByRole("button", { name: "Approve" }));
     await user.click(screen.getAllByRole("button", { name: "Approve" }).at(-1)!);
   };
+
+  it.each([
+    ["pending_review", "تأیید", "تأیید درخواست سرور MCP", "سرور فعال می‌شود"],
+    ["pending_review", "رد", "رد درخواست سرور MCP", "وضعیت آن به «رد شده» تغییر می‌کند"],
+    ["active", "رد", "رد درخواست سرور MCP", "سرور بلافاصله از پروکسی خارج می‌شود"],
+  ] as const)("describes the Persian decision for %s / %s before sending it", async (status, action, title, effect) => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    vi.mocked(fetchMCPSubmissions).mockResolvedValue({
+      ...submissionSummary,
+      items: [{ ...pendingSubmission, approval_status: status, alias: "QA-42" }],
+    });
+    const view = renderTab();
+    const user = userEvent.setup();
+    try {
+      await user.click(await screen.findByRole("button", { name: action }));
+      const dialog = await screen.findByRole("alertdialog", { name: title });
+      expect(dialog).toHaveAccessibleDescription(expect.stringContaining("QA-42"));
+      expect(dialog).toHaveAccessibleDescription(expect.stringContaining(effect));
+      if (action === "رد") {
+        expect(within(dialog).getByRole("textbox", { name: "دلیل رد (اختیاری)" })).toBeVisible();
+      }
+      await user.click(within(dialog).getByRole("button", { name: "لغو" }));
+      expect(approveMCPServer).not.toHaveBeenCalled();
+      expect(rejectMCPServer).not.toHaveBeenCalled();
+    } finally {
+      view.unmount();
+      await i18n.changeLanguage("en");
+    }
+  });
 
   it("names the submission a reviewer read when they decide it, and leaves the rules to admins", async () => {
     renderTab(REVIEWER);
