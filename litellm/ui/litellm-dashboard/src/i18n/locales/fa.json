@@ -21714,8 +21714,8 @@
       "configuration": "پیکربندی",
       "includeSubpath": "ارسال زیرمسیرها",
       "exactPath": "مسیر دقیق",
-      "authRequired": "تأیید لازم است",
-      "noAuth": "تأییدیه ندارد",
+      "authRequired": "احراز هویت در LiteLLM الزامی است",
+      "noAuth": "احراز هویت در LiteLLM لازم نیست",
       "httpMethods": "روش‌های HTTP:",
       "allMethodsSupported": "تمام روش‌های HTTP پشتیبانی می‌شوند",
       "costPerRequest": "هزینه هر درخواست: ${{cost}}",
@@ -21735,11 +21735,11 @@
       "targetUrl": "هدف URL",
       "includeSubpath": "ارسال زیرمسیرها",
       "yes": "بله",
-      "no": "هیچ",
+      "no": "خیر",
       "costPerRequest": "هزینه هر درخواست",
       "requestTimeout": "زمان‌توقف درخواست",
       "timeoutValue": "{{timeout}} ثانیه",
-      "authenticationRequired": "احراز هویت لازم است",
+      "authenticationRequired": "الزام احراز هویت در LiteLLM",
       "headers": "سرآیندها",
       "noHeaders": "سرآیندها تنظیم نشده‌اند"
     },
@@ -21760,8 +21760,8 @@
   },
   "passThroughSecuritySection": {
     "title": "امنیت",
-    "description": "هنگام فعال بودن، درخواست‌های به این نقطهٔ پایانی نیازمند یک کلید مجازی LiteLLM معتبر خواهند بود",
-    "requireAuth": "تاییدیه LiteLLM الزامی است"
+    "description": "با فعال کردن این گزینه، برای ارسال درخواست به این نقطهٔ پایانی به کلید مجازی معتبر LiteLLM نیاز است.",
+    "requireAuth": "الزام احراز هویت در LiteLLM"
   },
   "passThroughSettings": {
     "passThroughSettings": {
@@ -21798,7 +21798,7 @@
         "path": "مسیر",
         "target": "هدف",
         "methods": "روش‌ها",
-        "authentication": "اعتبار",
+        "authentication": "احراز هویت",
         "headers": "سرآیندها",
         "actions": "اقدامات"
       },
@@ -21810,7 +21810,7 @@
       },
       "auth": {
         "yes": "بله",
-        "no": "هیچ"
+        "no": "خیر"
       }
     }
   },

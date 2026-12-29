@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { ComponentProps } from "react";
 import userEvent, { PointerEventsCheckLevel } from "@testing-library/user-event";
 import { fireEvent, renderWithProviders, screen, waitFor } from "../../tests/test-utils";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import PassThroughInfoView from "./pass_through_info";
 
 const updatePassThroughEndpoint = vi.fn();
@@ -152,6 +154,27 @@ describe("pass_through_info update payload", () => {
 
     await waitFor(() => expect(updatePassThroughEndpoint).toHaveBeenCalled());
     expect(lastPayload().headers).toStrictEqual({ "x-api-key": "k" });
+  });
+
+  it.each([
+    [true, "احراز هویت در LiteLLM الزامی است"],
+    [false, "احراز هویت در LiteLLM لازم نیست"],
+  ] as const)("explains LiteLLM authentication for auth=%s in Persian", async (auth, label) => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    const user = setup();
+    const view = renderView({ ...endpoint, headers: {}, auth });
+    try {
+      expect(screen.getByText(label)).toBeVisible();
+      await user.click(screen.getByRole("tab", { name: fa.passThroughInfo.tabs.settings }));
+      await user.click(await screen.findByRole("button", { name: fa.passThroughInfo.settings.editSettings }));
+      const toggle = await screen.findByRole("switch", { name: "الزام احراز هویت در LiteLLM" });
+      if (auth) expect(toggle).toBeChecked();
+      else expect(toggle).not.toBeChecked();
+    } finally {
+      view.unmount();
+      await i18n.changeLanguage("en");
+    }
   });
 
   it.each([true, false])("loads auth %s and persists the opposite choice", async (auth) => {
