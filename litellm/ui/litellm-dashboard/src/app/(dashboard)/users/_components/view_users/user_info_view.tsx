@@ -451,6 +451,23 @@ export default function UserInfoView({
       : "text-muted-foreground hover:text-foreground hover:bg-accent"
   }`;
 
+  const renderUserId = (inHeader = false) => (
+    <div className="flex items-center cursor-pointer">
+      <span dir="ltr" className={inHeader ? "text-sm text-muted-foreground font-mono" : "font-mono"}>
+        {userData.user_id}
+      </span>
+      <Button
+        aria-label={t("users.table.rowActions.copyId")}
+        variant="ghost"
+        size="icon-xs"
+        onClick={() => copyToClipboard(userData.user_id, "user-id")}
+        className={copyUserIdButtonClass}
+      >
+        {copiedStates["user-id"] ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
+      </Button>
+    </div>
+  );
+
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
@@ -459,18 +476,10 @@ export default function UserInfoView({
             <ArrowLeft className="rtl:-scale-x-100" />
             {t("users.userInfo.backToUsers")}
           </Button>
-          <h2 className="text-xl font-semibold"><bdi>{userData.user_email || t("users.userInfo.fallbackTitle")}</bdi></h2>
-          <div className="flex items-center cursor-pointer">
-            <span dir="ltr" className="text-sm text-muted-foreground font-mono">{userData.user_id}</span>
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              onClick={() => copyToClipboard(userData.user_id, "user-id")}
-              className={copyUserIdButtonClass}
-            >
-              {copiedStates["user-id"] ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-            </Button>
-          </div>
+          <h2 className="text-xl font-semibold">
+            <bdi>{userData.user_email || t("users.userInfo.fallbackTitle")}</bdi>
+          </h2>
+          {renderUserId(true)}
         </div>
         {userRole && rolesWithWriteAccess.includes(userRole) && (
           <div className="flex items-center space-x-2">
@@ -663,17 +672,7 @@ export default function UserInfoView({
               <div className="space-y-4">
                 <div>
                   <p className="font-medium">{t("users.userInfo.details.userId")}</p>
-                  <div className="flex items-center cursor-pointer">
-                    <span className="font-mono">{userData.user_id}</span>
-                    <Button
-                      variant="ghost"
-                      size="icon-xs"
-                      onClick={() => copyToClipboard(userData.user_id, "user-id")}
-                      className={copyUserIdButtonClass}
-                    >
-                      {copiedStates["user-id"] ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-                    </Button>
-                  </div>
+                  {renderUserId()}
                 </div>
 
                 <div>

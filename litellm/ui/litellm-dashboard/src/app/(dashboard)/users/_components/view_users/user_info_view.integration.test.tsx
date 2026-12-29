@@ -267,6 +267,20 @@ describe("UserInfoView add-to-team form", () => {
 
   const setup = () => userEvent.setup({ pointerEventsCheck: PointerEventsCheckLevel.Never });
 
+  it("isolates the user ID in both views and copies its exact value from Details", async () => {
+    const user = setup();
+    render(<UserInfoView {...defaultProps} />);
+    await user.click(await screen.findByRole("tab", { name: "Details" }));
+
+    const ids = screen.getAllByText(MOCK_USER_DATA.user_id);
+    expect(ids).toHaveLength(2);
+    for (const id of ids) expect(id).toHaveAttribute("dir", "ltr");
+    const actions = screen.getAllByRole("button", { name: "Copy user ID" });
+    expect(actions).toHaveLength(2);
+    await user.click(actions[1]);
+    expect(await navigator.clipboard.readText()).toBe(MOCK_USER_DATA.user_id);
+  });
+
   const openAddTeam = async (user: ReturnType<typeof userEvent.setup>, anchorTeam = "Alpha Team") => {
     render(<UserInfoView {...defaultProps} />);
     await screen.findByText(anchorTeam);
