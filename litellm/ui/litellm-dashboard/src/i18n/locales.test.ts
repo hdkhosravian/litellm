@@ -69,6 +69,14 @@ const compatible = (source: string, value: unknown) =>
   JSON.stringify(markers(value)) === JSON.stringify(markers(source));
 
 describe("fa.json", () => {
+  it("distinguishes clearing a header field from adding a static header in Persian MCP settings", () => {
+    const headers = fa.mcpServers.permissionManagement.staticHeaders;
+    expect(headers.label).toBe("سرآیندهای ثابت");
+    expect(headers.clearHeaderName).toBe("پاک کردن نام سرآیند");
+    expect(headers.clearHeaderValue).toBe("پاک کردن مقدار سرآیند");
+    expect(headers.add).toBe("افزودن سرآیند ثابت");
+  });
+
   it("preserves HTTP examples and names static header controls in the Persian agent form", () => {
     const { staticHeaders, authHeaders } = fa.agents.formFields;
     expect(authHeaders.forwardHeadersPlaceholder).toContain("x-api-key, Authorization");

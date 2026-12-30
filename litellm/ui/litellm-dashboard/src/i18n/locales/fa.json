@@ -14297,15 +14297,15 @@
         "placeholder": "نام‌های سرآیند وارد کنید (مثلاً Authorization، X-Custom-Header)"
       },
       "staticHeaders": {
-        "label": "سرآیندها",
-        "tooltip": "این سرآیندها کلید-مقدار را همراه با هر درخواست به این سرور MCP ارسال کنید.",
+        "label": "سرآیندهای ثابت",
+        "tooltip": "این سرآیندها به‌صورت جفت نام و مقدار با هر درخواست به این سرور MCP ارسال می‌شوند.",
         "headerNameRequired": "نام سرآیند لازم است",
         "headerNamePlaceholder": "نام سرآیند (مثلاً X-API-Key)",
-        "clearHeaderName": "نام سرآیند مشخص کنید",
+        "clearHeaderName": "پاک کردن نام سرآیند",
         "headerValueRequired": "مقدار سرآیند لازم است",
         "headerValuePlaceholder": "مقدار سرآیند",
-        "clearHeaderValue": "مقدار سرآیند را مشخص کنید",
-        "add": "سرآیند ثابت اضافه کرد"
+        "clearHeaderValue": "پاک کردن مقدار سرآیند",
+        "add": "افزودن سرآیند ثابت"
       }
     },
     "createMcpServer": {
