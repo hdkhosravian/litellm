@@ -157,6 +157,7 @@ describe("CacheLeakageCard", () => {
 
     expect(rows[2]).toHaveTextContent("caching-key");
     expect(rows[2]).toHaveTextContent("2,550 / 10,000");
+    expect(screen.getByText("2,550 / 10,000")).toHaveAttribute("dir", "ltr");
     expect(rows[2]).toHaveTextContent("(25.5%)");
     expect(rows[2]).toHaveTextContent("5,450");
     expect(rows[2]).toHaveTextContent("2,000");

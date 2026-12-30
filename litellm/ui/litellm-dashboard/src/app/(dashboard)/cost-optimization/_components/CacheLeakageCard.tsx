@@ -239,10 +239,12 @@ const CacheLeakageCard: React.FC<CacheLeakageCardProps> = ({ activity }) => {
                     </TableCell>
                     <TableCell className="text-end tabular-nums">
                       <div>
-                        {t("costOptimization.cacheLeakage.uncachedOfTotal", {
-                          uncached: formatNumberWithCommas(row.uncachedPromptTokens),
-                          total: formatNumberWithCommas(row.promptTokens),
-                        })}
+                        <bdi dir="ltr">
+                          {t("costOptimization.cacheLeakage.uncachedOfTotal", {
+                            uncached: formatNumberWithCommas(row.uncachedPromptTokens),
+                            total: formatNumberWithCommas(row.promptTokens),
+                          })}
+                        </bdi>
                       </div>
                       <div className="text-xs text-muted-foreground">
                         {t("costOptimization.cacheLeakage.uncachedShare", {
