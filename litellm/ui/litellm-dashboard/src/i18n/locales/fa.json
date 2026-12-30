@@ -1119,12 +1119,12 @@
       "staticHeaders": {
         "errors": {
           "nameRequired": "نام سرآیند لازم است",
-          "valueRequired": "ارزش مورد نیاز"
+          "valueRequired": "مقدار سرآیند لازم است"
         },
         "namePlaceholder": "نام سرآیند (مثلاً Authorization)",
-        "valuePlaceholder": "ارزش (مثلاً توکن حامل ۱۲۳)",
-        "remove": "سرآیند سیستماتیک حذف شود",
-        "add": "سرآیند ثابت اضافه کرد"
+        "valuePlaceholder": "مقدار سرآیند (مثلاً Bearer token123)",
+        "remove": "حذف سرآیند ثابت",
+        "add": "افزودن سرآیند ثابت"
       },
       "agentName": {
         "label": "نام عامل",
@@ -1135,11 +1135,11 @@
       "requiredSection": "{{section}} (ضروری)",
       "authHeaders": {
         "title": "سرآیندهای احراز هویت",
-        "staticHeaders": "سرآیندها",
+        "staticHeaders": "سرآیندهای ثابت",
         "staticHeadersHint": "این سرآیندها همیشه به عامل سمت سرور ارسال می‌شوند. در صورت تداخل با سرآیندهای درخواست کلاینت، مقادیر ثابتِ تنظیم‌شده توسط مدیر اولویت دارند.",
         "forwardHeaders": "سرآیندهای کلاینت را ارسال کنید",
         "forwardHeadersHint": "نام‌های سرآیند برای استخراج از درخواست کلاینت و ارسال به عامل. نام را تایپ کرده و Enter را فشار دهید.",
-        "forwardHeadersPlaceholder": "e.g x-api-key، مجوز"
+        "forwardHeadersPlaceholder": "مثلاً x-api-key, Authorization"
       },
       "killSwitch": "توقف اضطراری"
     },

@@ -69,6 +69,16 @@ const compatible = (source: string, value: unknown) =>
   JSON.stringify(markers(value)) === JSON.stringify(markers(source));
 
 describe("fa.json", () => {
+  it("preserves HTTP examples and names static header controls in the Persian agent form", () => {
+    const { staticHeaders, authHeaders } = fa.agents.formFields;
+    expect(authHeaders.forwardHeadersPlaceholder).toContain("x-api-key, Authorization");
+    expect(staticHeaders.valuePlaceholder).toContain("Bearer token123");
+    expect(staticHeaders.errors.valueRequired).toContain("مقدار سرآیند");
+    expect(authHeaders.staticHeaders).toBe("سرآیندهای ثابت");
+    expect(staticHeaders.add).toBe("افزودن سرآیند ثابت");
+    expect(staticHeaders.remove).toBe("حذف سرآیند ثابت");
+  });
+
   it("distinguishes a deleted agent from an unreadable proposal in Persian", () => {
     const { gone, stale, noDiff } = fa.agents.changes;
     expect(gone).toContain("پس از ثبت این پیشنهاد حذف شده است");
