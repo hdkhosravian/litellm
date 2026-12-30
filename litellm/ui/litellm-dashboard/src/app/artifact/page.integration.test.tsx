@@ -403,6 +403,7 @@ describe("Artifact viewer page", () => {
     renderWithProviders(<ArtifactPage />);
     await user.click(await screen.findByRole("button", { name: /^(Comments|Add a comment)$/ }));
     await user.click(await screen.findByRole("button", { name: "Reply" }));
+    expect(screen.getByRole("textbox")).toHaveAttribute("dir", "auto");
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "One hundred" } });
     answers[path] = { status: 200, body: { threads: [] } };
     answers[`POST ${path}`] = { status: 404, body: { detail: "Artifact not found" } };
@@ -450,7 +451,11 @@ describe("Artifact viewer page", () => {
     answers[path] = { status: 200, body: { threads: [thread] } };
     renderWithProviders(<ArtifactPage />);
     await user.click(await screen.findByRole("button", { name: "Comments" }));
-    expect(await screen.findByRole("button", { name: "sample size" })).toBeVisible();
+    const passage = await screen.findByRole("button", { name: "sample size" });
+    expect(passage).toBeVisible();
+    expect(passage).toHaveAttribute("dir", "auto");
+    expect(screen.getByText("How many?")).toHaveAttribute("dir", "auto");
+    expect(screen.getByText("Maya")).toHaveAttribute("dir", "auto");
     expect(screen.getByText("One hundred.")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Ask agent to apply" }));
     const prompt = await navigator.clipboard.readText();

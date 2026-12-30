@@ -1,6 +1,7 @@
 "use client";
 
 import { dateLocale } from "@/i18n/dateLocale";
+import { USER_TEXT_DIRECTION } from "@/i18n/languages";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Check, MessageSquare, MessageSquarePlus, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useState, useMemo, type RefObject } from "react";
@@ -170,7 +171,7 @@ function Author({ comment }: { comment: Comment }) {
   return (
     <div className="flex min-w-0 items-center gap-2">
       <Avatar name={name} />
-      <strong className="truncate text-sm font-medium" title={name}>
+      <strong dir={USER_TEXT_DIRECTION} className="truncate text-sm font-medium" title={name}>
         {name}
       </strong>
       <time className="shrink-0 text-xs text-muted-foreground" dateTime={comment.created_at}>
@@ -279,13 +280,16 @@ export function Comments({
     if (!fragment)
       return (
         <div className="border-s-2 ps-3 text-muted-foreground">
-          <p className="line-clamp-3">{anchor.quote}</p>
+          <p dir={USER_TEXT_DIRECTION} className="line-clamp-3">
+            {anchor.quote}
+          </p>
           <p className="text-xs">{t("artifacts.comments.stale")}</p>
         </div>
       );
     return (
       <button
         type="button"
+        dir={USER_TEXT_DIRECTION}
         className="line-clamp-3 w-full cursor-pointer border-s-2 border-amber-400 ps-3 text-start text-sm text-muted-foreground hover:text-foreground"
         onClick={() => {
           if (window.location.hash === fragment) window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -400,7 +404,9 @@ export function Comments({
                           </div>
                         </div>
                       )}
-                      <p className="mt-1.5 whitespace-pre-wrap">{row.body}</p>
+                      <p dir={USER_TEXT_DIRECTION} className="mt-1.5 whitespace-pre-wrap">
+                        {row.body}
+                      </p>
                     </div>
                   ),
                 )}
@@ -504,6 +510,7 @@ function Composer({
             event.currentTarget.form?.requestSubmit();
           }
         }}
+        dir={USER_TEXT_DIRECTION}
         aria-label={label}
         className={compact ? "min-h-9 resize-none" : "max-h-48 resize-none"}
         disabled={isPending}
