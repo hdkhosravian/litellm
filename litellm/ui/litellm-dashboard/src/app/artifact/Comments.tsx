@@ -118,7 +118,11 @@ export function CommentsButton({
       >
         <MessageSquare />
         <span className="hidden sm:inline">{t("artifacts.comments.title")}</span>
-        {count > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">{count}</span>}
+        {count > 0 && (
+          <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
+            {t("format.number", { val: count })}
+          </span>
+        )}
       </Button>
       {showHint && (
         <div className="fixed end-4 top-14 z-floating w-72 rounded-xl border bg-popover p-4 text-start text-sm text-popover-foreground shadow-lg">
@@ -351,7 +355,7 @@ export function Comments({
                 className="cursor-pointer border-b-2 border-transparent py-3 text-sm text-muted-foreground aria-pressed:border-foreground aria-pressed:font-medium aria-pressed:text-foreground"
               >
                 {t(value ? "artifacts.comments.resolved" : "artifacts.comments.open")}{" "}
-                {rows.filter((row) => row.resolved === value).length}
+                {t("format.number", { val: rows.filter((row) => row.resolved === value).length })}
               </button>
             ))}
           </div>

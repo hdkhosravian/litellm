@@ -1,10 +1,12 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Comments } from "./Comments";
 import ArtifactPage from "./page";
 import { artifactFrameDocument } from "@/app/(dashboard)/artifacts/utils";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import { toast } from "@/lib/toast";
 import { renderWithProviders, testQueryClient } from "../../../tests/test-utils";
 
@@ -391,6 +393,30 @@ describe("Artifact viewer page", () => {
     expect(screen.getByRole("button", { name: "Second" })).toBeVisible();
     expect(screen.getByRole("textbox")).toHaveValue(status === 201 ? "" : "First question");
     if (status === 409) expect(toast.error).toHaveBeenCalledWith(reason);
+  });
+
+  it("labels open and resolved threads with Persian counts without counting replies", async () => {
+    const user = userEvent.setup();
+    const message = { message_id: "first", body: "Review", author: "Sam", created_at: ARTIFACT.updated_at };
+    const reply = { ...message, message_id: "second", body: "Done" };
+    const thread = { thread_id: "first", resolved: false, messages: [message, reply] };
+    answers["/artifact/art-1"] = { status: 200, body: ARTIFACT };
+    answers["/artifact/art-1/comments"] = { status: 200, body: { threads: [thread] } };
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    try {
+      renderWithProviders(<ArtifactPage />);
+      const comments = await screen.findByRole("button", { name: "نظرات" });
+      await waitFor(() => expect(comments).toHaveTextContent("۱"));
+      await user.click(comments);
+      expect(await screen.findByRole("button", { name: "رسیدگی‌نشده ۱" })).toHaveAttribute("aria-pressed", "true");
+      await user.click(screen.getByRole("button", { name: "رسیدگی‌شده ۰" }));
+      expect(screen.getByText("هنوز به هیچ نظری رسیدگی نشده است")).toBeVisible();
+    } finally {
+      await act(async () => {
+        await i18n.changeLanguage("en");
+      });
+    }
   });
 
   it("keeps a reply when another reader deletes the thread", async () => {
