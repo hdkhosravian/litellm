@@ -377,6 +377,22 @@ describe("Spend Insights filters on demo data", () => {
     }
   });
 
+  it("keeps dollar signs before amounts embedded in Persian spending sentences", async () => {
+    i18n.addResourceBundle("fa", "translation", fa);
+    await i18n.changeLanguage("fa");
+    try {
+      renderLens("");
+      const outcomes = within(await screen.findByRole("region", { name: "نتایج مهندسی" }));
+      const breakdown = outcomes.getByText(/هزینهٔ اشتراک‌ها/);
+      expect(breakdown).toHaveTextContent(/\u2066\$[\d,]+\u2069 .* · \u2066\$[\d,]+\u2069 /);
+      expect(outcomes.getByText(/به هزینهٔ هر PR افزود/)).toHaveTextContent(/\u2066\$[\d,]+\.\d{2}\u2069/);
+    } finally {
+      await act(async () => {
+        await i18n.changeLanguage("en");
+      });
+    }
+  });
+
   it("opens in a browser that has no Map.groupBy", async () => {
     vi.spyOn(Map, "groupBy").mockImplementation(() => {
       throw new TypeError("Map.groupBy is not a function");

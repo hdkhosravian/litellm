@@ -19,6 +19,8 @@ import { exactUsd, formatCount, formatPercent, formatTokens, wholeUsd } from "./
 import type { InsightsReport, Measure, OutcomesReport, Period } from "./insightsTypes";
 import { monthLabels, periodLabel } from "./periods";
 
+const inlineUsd = (amount: string, direction: string) => (direction === "rtl" ? `\u2066${amount}\u2069` : amount);
+
 const sourcesOf = ({ cycleHours, subscriptionSpend }: OutcomesReport) => {
   if (cycleHours.kind === "unavailable") return "gateway";
   return subscriptionSpend === null ? "deliveryAndGateway" : "all";
@@ -60,10 +62,12 @@ export function OutcomesCard({
                 <TaskBars tasks={outcomes.tasks} selected={selectedTask} onSelect={onSelectTask} />
                 <p className="mt-1.5 text-sm leading-5 text-muted-foreground">
                   {outcomes.subscriptionSpend === null
-                    ? t("lensSpendInsights.outcomes.classified", { spend: wholeUsd(outcomes.classifiedSpend) })
+                    ? t("lensSpendInsights.outcomes.classified", {
+                        spend: inlineUsd(wholeUsd(outcomes.classifiedSpend), i18n.dir()),
+                      })
                     : t("lensSpendInsights.outcomes.classifiedAndSubscriptions", {
-                        spend: wholeUsd(outcomes.classifiedSpend),
-                        subscriptions: wholeUsd(outcomes.subscriptionSpend),
+                        spend: inlineUsd(wholeUsd(outcomes.classifiedSpend), i18n.dir()),
+                        subscriptions: inlineUsd(wholeUsd(outcomes.subscriptionSpend), i18n.dir()),
                       })}
                 </p>
                 <Delivery delivery={outcomes.delivery} />
@@ -164,7 +168,7 @@ const difference = (measure: Measure): number | null =>
 const direction = (value: number) => (value > 0 ? "up" : "down");
 
 function Takeaway({ outcomes }: { outcomes: OutcomesReport }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { mergedPrs, cycleHours, costPerPr, spend, scopeName } = outcomes;
   if (mergedPrs.kind === "unavailable") {
     return (
@@ -191,7 +195,7 @@ function Takeaway({ outcomes }: { outcomes: OutcomesReport }) {
     perPr !== null &&
       Math.abs(perPr) >= 0.005 &&
       t(`lensSpendInsights.takeaway.cost.${costDirection(perPr)}`, {
-        amount: formatUsd(Math.abs(perPr)),
+        amount: inlineUsd(formatUsd(Math.abs(perPr)), i18n.dir()),
       }),
   ].filter(Boolean);
   if (sentences.length === 0) return null;
