@@ -318,6 +318,26 @@ describe("fa.json", () => {
     expect(visibilityHelp.org).toContain("لینک");
   });
 
+  it("identifies the resource and recipient in Persian access group hints", () => {
+    const { agents, createKey, teams } = fa;
+    const settings = agents.info.settings.mcpServers.hint;
+    const fields = teams.page.create.fields;
+    const hints = [
+      [agents.addForm.entitlements.mcpServers.hint, "سرورهای MCP", "این عامل"],
+      [settings, "سرورهای MCP", "این عامل"],
+      [createKey.mcpServers.tooltip, "سرورهای MCP", "این کلید"],
+      [createKey.agents.tooltip, "عامل‌ها", "این کلید"],
+      [fields.mcpServers.hint, "سرورهای MCP", "این تیم"],
+      [fields.agents.hint, "عامل‌ها", "این تیم"],
+    ];
+    for (const [hint, resource, recipient] of hints) {
+      expect(hint).toContain(`${resource} یا گروه‌های دسترسی`);
+      expect(hint).toContain(recipient);
+      expect(hint).not.toMatch(/دسترسی(?:‌ها)?\s+دسترسی/);
+    }
+    expect(settings).toContain("کلیدهای متصل به این عامل فقط به سرورهایی");
+  });
+
   it("distinguishes MCP server access for keys from network exposure in Persian", () => {
     const { permissionManagement, serverView } = fa.mcpServers;
     const { allowAllKeys, internalNetworkOnly, delegateAuth } = permissionManagement;
