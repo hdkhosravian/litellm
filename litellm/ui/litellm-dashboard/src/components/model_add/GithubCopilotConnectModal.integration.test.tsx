@@ -51,6 +51,7 @@ describe("GithubCopilotConnectModal", () => {
     await advance(0);
 
     expect(networking.userConnectionStartCall).toHaveBeenCalledWith("session-token", "copilot-per-user");
+    expect(screen.getByText("copilot-per-user")).toHaveAttribute("dir", "auto");
     expect(screen.getByTestId("github-device-code")).toHaveTextContent("ABCD-1234");
     expect(screen.getByRole("link", { name: "https://github.com/login/device" })).toHaveAttribute(
       "href",
@@ -70,7 +71,8 @@ describe("GithubCopilotConnectModal", () => {
     await advance(0.1);
     expect(networking.userConnectionPollCall).toHaveBeenCalledTimes(3);
 
-    expect(screen.getByText("Connected as @octocat")).toBeInTheDocument();
+    expect(screen.getByRole("dialog")).toHaveTextContent("Connected as @octocat");
+    expect(screen.getByText("@octocat")).toHaveAttribute("dir", "ltr");
     expect(props.onConnected).toHaveBeenCalledTimes(1);
     await advance(30);
     expect(networking.userConnectionPollCall).toHaveBeenCalledTimes(3);

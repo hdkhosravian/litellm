@@ -83,7 +83,10 @@ export default function GithubCopilotConnectModal({
         <DialogHeader>
           <DialogTitle>{t("modelAdd.githubCopilotConnectModal.title")}</DialogTitle>
           <DialogDescription>
-            {t("modelAdd.githubCopilotConnectModal.credential", { name: credentialName })}
+            <Trans
+              i18nKey="modelAdd.githubCopilotConnectModal.credential"
+              components={{ name: <bdi dir="auto">{credentialName}</bdi> }}
+            />
           </DialogDescription>
         </DialogHeader>
 
@@ -127,7 +130,12 @@ export default function GithubCopilotConnectModal({
         )}
 
         {state.kind === "connected" && (
-          <p className="text-sm">{t("modelAdd.githubCopilotConnectModal.connectedAs", { login: state.githubLogin })}</p>
+          <p className="text-sm">
+            <Trans
+              i18nKey="modelAdd.githubCopilotConnectModal.connectedAs"
+              components={{ handle: <bdi dir="ltr">@{state.githubLogin}</bdi> }}
+            />
+          </p>
         )}
 
         {state.kind === "failed" && (

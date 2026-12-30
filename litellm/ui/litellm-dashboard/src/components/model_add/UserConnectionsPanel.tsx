@@ -2,7 +2,7 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 
 import { userConnectionsKeys, useUserConnections } from "@/app/(dashboard)/hooks/credentials/useUserConnections";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
@@ -110,14 +110,21 @@ export default function UserConnectionsPanel() {
           )}
           {connections.map((connection) => (
             <TableRow key={connection.credential_name}>
-              <TableCell>{connection.credential_name}</TableCell>
+              <TableCell>
+                <bdi dir="auto">{connection.credential_name}</bdi>
+              </TableCell>
               <TableCell>{providerLabel(connection.provider)}</TableCell>
               <TableCell>
                 {connection.connected ? (
                   <Badge>
-                    {connection.provider === "anthropic"
-                      ? t("modelAdd.userConnectionsPanel.claudeConnected")
-                      : t("modelAdd.userConnectionsPanel.connectedAs", { login: connection.github_login })}
+                    {connection.provider === "anthropic" ? (
+                      t("modelAdd.userConnectionsPanel.claudeConnected")
+                    ) : (
+                      <Trans
+                        i18nKey="modelAdd.userConnectionsPanel.connectedAs"
+                        components={{ handle: <bdi dir="ltr">@{connection.github_login}</bdi> }}
+                      />
+                    )}
                   </Badge>
                 ) : (
                   <Badge variant="outline">{t("modelAdd.userConnectionsPanel.notConnected")}</Badge>

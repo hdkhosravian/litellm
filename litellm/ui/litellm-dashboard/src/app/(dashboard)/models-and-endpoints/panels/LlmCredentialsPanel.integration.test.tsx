@@ -62,7 +62,9 @@ describe("LlmCredentialsPanel", () => {
 
     expect(await screen.findByText("copilot-per-user")).toBeInTheDocument();
     expect(screen.getByText("Your connections")).toBeInTheDocument();
-    expect(screen.getByText("Connected as @octocat")).toBeInTheDocument();
+    expect(screen.getByRole("row", { name: /copilot-team/ })).toHaveTextContent("Connected as @octocat");
+    expect(screen.getByText("@octocat")).toHaveAttribute("dir", "ltr");
+    expect(screen.getByText("copilot-team")).toHaveAttribute("dir", "auto");
     expect(screen.queryByText("shared-openai")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Add Credential/ })).not.toBeInTheDocument();
     expect(networking.credentialListCall).not.toHaveBeenCalled();
