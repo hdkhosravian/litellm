@@ -69,6 +69,14 @@ const compatible = (source: string, value: unknown) =>
   JSON.stringify(markers(value)) === JSON.stringify(markers(source));
 
 describe("fa.json", () => {
+  it("labels guardrail latency as an average in the Persian overview, table and per-run details", () => {
+    const { overview, detail } = fa.guardrailsMonitor;
+    expect(overview.metrics.avgLatency).toBe("میانگین تأخیر افزوده");
+    expect(overview.columns.avgLatency).toBe(overview.metrics.avgLatency);
+    expect(detail.metrics.avgLatency).toBe(overview.metrics.avgLatency);
+    expect(detail.metrics.perRequest).toBe("میانگین هر اجرا");
+  });
+
   it("distinguishes pending MCP rejection from the immediate removal of a live server in Persian", () => {
     const dialog = fa.mcpServers.submissionsTab.confirmDialog;
     expect(dialog.rejectTitle).toBe("رد درخواست سرور MCP");

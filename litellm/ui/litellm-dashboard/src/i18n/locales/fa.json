@@ -13981,7 +13981,7 @@
         "totalEvaluations": "تعداد کل ارزیابی‌ها",
         "blockedRequests": "درخواست‌های مسدودشده",
         "passRate": "نرخ موفقیت",
-        "avgLatency": "حداقل تأخیر افزوده",
+        "avgLatency": "میانگین تأخیر افزوده",
         "latencyValue": "{{value}}ms",
         "guardrailCost": "هزینه محافظ",
         "activeGuardrails": "محافظ‌ها فعال"
@@ -13992,7 +13992,7 @@
         "provider": "ارائه‌دهنده",
         "requests": "درخواست‌ها",
         "failRate": "نرخ شکست",
-        "avgLatency": "حداقل تأخیر افزوده",
+        "avgLatency": "میانگین تأخیر افزوده",
         "latencyValue": "{{value}}ms",
         "usageUnits": "واحد‌های استفاده",
         "cost": "هزینه"
@@ -14026,7 +14026,7 @@
         "requestsEvaluated": "درخواست‌ها ارزیابی شدند",
         "failRate": "نرخ شکست",
         "blockedCount": "{{value}} مسدود شده",
-        "avgLatency": "حداقل تأخیر افزوده",
+        "avgLatency": "میانگین تأخیر افزوده",
         "latencyValue": "{{value}}ms",
         "perRequest": "میانگین هر اجرا",
         "noData": "داده‌ای وجود ندارد"
