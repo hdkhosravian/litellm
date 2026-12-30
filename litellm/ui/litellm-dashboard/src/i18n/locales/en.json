@@ -244,7 +244,7 @@
     "createResource": "Create {{label}}",
     "editResource": "Edit {{label}}",
     "deleteResource": "Delete {{label}}",
-    "confirmDeleteResource": "Delete {{id}}? This cannot be undone.",
+    "confirmDeleteResource": "Delete <id/>? This cannot be undone.",
     "dataplaneResource": "dataplane",
     "roleResource": "role",
     "idExists": "This identifier already exists. Use Edit to update it.",

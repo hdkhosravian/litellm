@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
@@ -125,7 +125,13 @@ function DataplaneFields({ plane }: { plane?: ControlPlaneDataplane }) {
 function RegistryFields({ editor, section, id }: { editor: Editor; section: Exclude<Section, "audit">; id?: string }) {
   const { t } = useTranslation("translation", { keyPrefix: "controlPlane" });
   const resource = "resource" in editor ? editor.resource : undefined;
-  if (editor.action === "delete") return <p>{t("confirmDeleteResource", { id })}</p>;
+  if (editor.action === "delete") {
+    return (
+      <p>
+        <Trans i18nKey="controlPlane.confirmDeleteResource" components={{ id: <bdi dir="ltr">{id}</bdi> }} />
+      </p>
+    );
+  }
   if (section === "dataplanes") return <DataplaneFields plane={resource && "id" in resource ? resource : undefined} />;
   const role = resource && "scopes" in resource ? resource : undefined;
   const inherited = Boolean(role?.inherits.length);

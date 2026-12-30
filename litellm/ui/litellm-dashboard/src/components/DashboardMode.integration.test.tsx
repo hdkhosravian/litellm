@@ -1033,6 +1033,9 @@ describe("control plane dashboard mode", () => {
 
     const selectedRow = await screen.findByRole("row", { name: /north North/ });
     fireEvent.click(within(selectedRow).getByRole("button", { name: "Delete" }));
+    const confirmation = screen.getByRole("group", { name: "" });
+    expect(confirmation).toHaveTextContent("Delete north? This cannot be undone.");
+    expect(within(confirmation).getByText("north")).toHaveAttribute("dir", "ltr");
     fireEvent.click(screen.getByRole("button", { name: "Confirm delete" }));
 
     await waitFor(() => expect(screen.queryByRole("option", { name: /North/ })).not.toBeInTheDocument());

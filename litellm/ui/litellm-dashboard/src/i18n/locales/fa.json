@@ -244,7 +244,7 @@
     "createResource": "{{label}} ایجاد کنید",
     "editResource": "ویرایش {{label}}",
     "deleteResource": "حذف {{label}}",
-    "confirmDeleteResource": "{{id}} را حذف کنم؟ این کار قابل برگشت نیست.",
+    "confirmDeleteResource": "آیا <id/> حذف شود؟ این کار قابل بازگشت نیست.",
     "dataplaneResource": "صفحه داده",
     "roleResource": "نقش",
     "idExists": "این شناسه قبلاً وجود دارد. برای به‌روزرسانی آن از «ویرایش» استفاده کنید.",
