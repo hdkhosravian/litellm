@@ -69,6 +69,17 @@ const compatible = (source: string, value: unknown) =>
   JSON.stringify(markers(value)) === JSON.stringify(markers(source));
 
 describe("fa.json", () => {
+  it("distinguishes publishing a policy for testing from activating it in production in Persian", () => {
+    const { versionsSidebar, page } = fa.policies.flowBuilder;
+    expect(versionsSidebar.publish).toBe("انتشار");
+    expect(versionsSidebar.publishHint).toContain("پیش از فعال‌سازی در محیط عملیاتی");
+    expect(versionsSidebar.promote).toBe("فعال‌سازی در محیط عملیاتی");
+    expect(versionsSidebar.promoteHint).toContain("فراخوانی این سیاست با نام آن");
+    expect(page.toasts.versionPublished).toContain("محیط آزمایش");
+    expect(page.toasts.versionPromoted).toContain("در محیط عملیاتی فعال شد");
+    expect(versionsSidebar.silentMirroring.description).toContain("بدون مسدود کردن درخواست‌ها");
+  });
+
   it("distinguishes clearing a header field from adding a static header in Persian MCP settings", () => {
     const headers = fa.mcpServers.permissionManagement.staticHeaders;
     expect(headers.label).toBe("سرآیندهای ثابت");
