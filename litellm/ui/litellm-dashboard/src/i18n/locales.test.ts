@@ -69,6 +69,13 @@ const compatible = (source: string, value: unknown) =>
   JSON.stringify(markers(value)) === JSON.stringify(markers(source));
 
 describe("fa.json", () => {
+  it("distinguishes a deleted agent from an unreadable proposal in Persian", () => {
+    const { gone, stale, noDiff } = fa.agents.changes;
+    expect(gone).toContain("پس از ثبت این پیشنهاد حذف شده است");
+    expect(stale).toContain("دیگر نمی‌توان پیشنهاد را تأیید کرد");
+    expect(noDiff).toContain("فقط می‌توانید پیشنهاد را رد کنید");
+  });
+
   it("labels guardrail latency as an average in the Persian overview, table and per-run details", () => {
     const { overview, detail } = fa.guardrailsMonitor;
     expect(overview.metrics.avgLatency).toBe("میانگین تأخیر افزوده");
