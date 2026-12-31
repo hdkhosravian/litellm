@@ -390,6 +390,25 @@ describe("fa.json", () => {
     expect(description).toContain("احراز هویت درخواست‌کنندگان بر عهدهٔ سرور بالادستی است");
   });
 
+  it("explains MCP per-call overrides and default pricing in Persian", async () => {
+    const instance = i18next.createInstance();
+    await instance.init({ lng: "fa", fallbackLng: false, resources: { fa: { translation: fa } } });
+    const cost = "0.0125";
+    const toolName = "send_email";
+    const { serverCostConfig, serverCostDisplay } = fa.mcpServers;
+    expect(serverCostConfig.toolCosts.tooltip).toContain("جایگزین نرخ پیش‌فرض");
+    expect(serverCostConfig.toolCosts.tooltip).toContain("اگر این فیلد را خالی بگذارید، نرخ پیش‌فرض اعمال می‌شود");
+    expect(serverCostDisplay.noConfig).toContain("هزینهٔ هر فراخوانی ابزار صفر دلار است");
+    const unit = "0.0125 دلار برای هر فراخوانی";
+    expect(instance.t("mcpServers.serverCostConfig.summary.toolCost", { cost, toolName })).toBe(
+      `• send_email: ${unit}`,
+    );
+    expect(instance.t("mcpServers.serverCostDisplay.costPerQuery", { cost })).toBe(unit);
+    for (const key of ["serverCostConfig.summary.defaultCost", "serverCostDisplay.summaryDefaultCost"] as const) {
+      expect(instance.t(`mcpServers.${key}`, { cost })).toBe(`• هزینهٔ پیش‌فرض: ${unit}`);
+    }
+  });
+
   it("distinguishes MCP server access for keys from network exposure in Persian", () => {
     const { permissionManagement, serverView } = fa.mcpServers;
     const { allowAllKeys, internalNetworkOnly, delegateAuth } = permissionManagement;
