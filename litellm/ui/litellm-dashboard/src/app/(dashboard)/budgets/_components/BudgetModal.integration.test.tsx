@@ -1,10 +1,12 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { budgetTestNetwork } from "@/../tests/budgetTestNetwork";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import BudgetModal from "./BudgetModal";
 import { chooseSelectOption } from "../../../../../tests/test-utils";
 
@@ -119,6 +121,40 @@ describe("BudgetModal", () => {
         { budget_duration: "12mo", max_budget: 120 },
       ],
     });
+  });
+
+  it("explains that a zero limit stops spending in Persian and submits zero unchanged", async () => {
+    const previousLanguage = i18n.language;
+    i18n.addResourceBundle("fa", "translation", fa);
+    try {
+      await i18n.changeLanguage("fa");
+      const user = userEvent.setup();
+      const { form } = fa.budgets;
+      renderModal();
+      await chooseSelectOption(
+        user,
+        screen.getByRole("combobox", { name: form.resetPeriod }),
+        form.resetOptions.perMonthAndYear,
+      );
+      expect(screen.getByText(/اگر هر یک از این سقف‌ها صفر باشد، هزینه‌کرد متوقف می‌شود/)).toBeVisible();
+      expect(screen.getByLabelText("توکن‌های پردازش دسته‌ای در روز")).toBeVisible();
+      fireEvent.change(screen.getByLabelText("شناسهٔ بودجه"), { target: { value: "dual" } });
+      fireEvent.change(screen.getByLabelText(/^سقف ماهانه/), { target: { value: "0" } });
+      fireEvent.change(screen.getByLabelText(form.annualLimit), { target: { value: "120" } });
+      await user.click(screen.getByRole("button", { name: "ایجاد بودجه" }));
+      await waitFor(() => expect(network.write).toHaveBeenCalledTimes(1));
+      expect(network.write.mock.calls[0][0]).toEqual({
+        budget_id: "dual",
+        budget_limits: [
+          { budget_duration: "1mo", max_budget: 0 },
+          { budget_duration: "12mo", max_budget: 120 },
+        ],
+      });
+    } finally {
+      await act(async () => {
+        await i18n.changeLanguage(previousLanguage);
+      });
+    }
   });
 
   it("requires both non-negative limits when the combined period is selected", async () => {
