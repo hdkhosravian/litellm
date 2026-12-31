@@ -180,6 +180,19 @@ describe("fa.json", () => {
     });
     expect(instance.t("agents.discovery.ago.minutes", localizedCount(instance.t, 12))).toBe("۱۲ دقیقه پیش");
     expect(instance.t("lensSpendInsights.takeaway.cycle.up", localizedCount(instance.t, 1.5))).toContain("۱٫۵ ساعت");
+    const name = instance.t("lensSpendInsights.takeaway.selection");
+    for (const [count, digits] of [
+      [1, "۱"],
+      [2, "۲"],
+    ] as const) {
+      const values = { name, ...localizedCount(instance.t, count) };
+      expect(instance.t("lensSpendInsights.takeaway.prs.up", values)).toBe(
+        `برای افراد انتخاب‌شده، ${digits} PR بیشتر ادغام شد.`,
+      );
+      expect(instance.t("lensSpendInsights.takeaway.prs.down", values)).toBe(
+        `برای افراد انتخاب‌شده، ${digits} PR کمتر ادغام شد.`,
+      );
+    }
     expect(instance.t("mcpServers.catalog.addedForGroups", localizedCount(instance.t, 1234))).toContain("۱٬۲۳۴ گروه");
     await instance.changeLanguage("en");
     expect(instance.t("mcpServers.catalog.addedForGroups", localizedCount(instance.t, 1))).toBe(

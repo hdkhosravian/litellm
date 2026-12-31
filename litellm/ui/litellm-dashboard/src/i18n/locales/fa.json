@@ -23638,10 +23638,10 @@
       "narrowed": "با این فیلترها، {{takeaway}}",
       "noPrs": "PRهای ادغام‌شده: {{reason}}.",
       "prs": {
-        "up_one": "{{name}} تعداد {{displayCount}} PR بیشتر ادغام کرد.",
-        "up_other": "{{name}} تعداد {{displayCount}} PR بیشتر ادغام کرد.",
-        "down_one": "{{name}} تعداد {{displayCount}} PR کمتر ادغام کرد.",
-        "down_other": "{{name}} تعداد {{displayCount}} PR کمتر ادغام کرد."
+        "up_one": "برای {{name}}، {{displayCount}} PR بیشتر ادغام شد.",
+        "up_other": "برای {{name}}، {{displayCount}} PR بیشتر ادغام شد.",
+        "down_one": "برای {{name}}، {{displayCount}} PR کمتر ادغام شد.",
+        "down_other": "برای {{name}}، {{displayCount}} PR کمتر ادغام شد."
       },
       "cycle": {
         "up_one": "میانهٔ زمان چرخه {{displayCount}} ساعت افزایش یافت.",
