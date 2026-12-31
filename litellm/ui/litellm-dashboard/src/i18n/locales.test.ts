@@ -390,6 +390,38 @@ describe("fa.json", () => {
     expect(description).toContain("احراز هویت درخواست‌کنندگان بر عهدهٔ سرور بالادستی است");
   });
 
+  it("distinguishes net savings from actual spend and baseline estimates in Persian", () => {
+    const { promptCachingRequests, autoRouter, usage, promptCompression } = fa.costOptimization;
+    expect(promptCachingRequests.columns.netSavings).toBe("صرفه‌جویی خالص");
+    expect(promptCachingRequests.description).toContain("خواندن از کش یا نوشتن در آن");
+    expect(usage.savings.runningTotal).toBe("مجموع صرفه‌جویی تا این لحظه");
+    expect(autoRouter.hero.baselineSpend).toBe("هزینهٔ برآوردی مبنا");
+    expect(promptCompression.overview.title).toContain("Headroom");
+  });
+
+  it("labels router turns and cache groups as counts in Persian", () => {
+    const { caching } = fa.costOptimization.autoRouter;
+    expect(caching.columns.bucket).toBe("دسته");
+    expect(caching.columns.turns).toBe("نوبت‌ها");
+    expect(caching.turnsMeasured).toBe("<total/> نوبت اندازه‌گیری شد");
+    expect(fa.costOptimization.routerSummary.columns.saved).toContain("صرفه‌جویی");
+  });
+
+  it("explains Persian shadow evaluation verdicts and per-target charges", () => {
+    const { slices, verdict, previous, start } = fa.costOptimization.shadowEval;
+    expect(slices.ties).toBe("نتایج مساوی");
+    expect(verdict.tie).toBe("مساوی");
+    expect(previous.viewResults).toBe("مشاهدهٔ نتایج");
+    expect(start.budget.suffix).toContain("برای هر هدف");
+    for (const text of [start.description.forward, start.description.reverse]) {
+      expect(text).toContain("هر هدف بودجهٔ جداگانه دارد");
+      expect(text).toContain("به کاربران نمایش داده نمی‌شود");
+      expect(text).toContain("هزینهٔ فراخوانی‌های داور");
+    }
+    expect(start.description.forward).toContain("پاسخ مسیریاب");
+    expect(start.description.reverse).toContain("پاسخ مدل مبنا");
+  });
+
   it("distinguishes denied clients from removing an MCP allowlist in Persian", () => {
     const clients = fa.mcpServers.networkSettings.allowedClients;
     expect(clients.title).toBe("کلاینت‌های مجاز");
