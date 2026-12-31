@@ -390,6 +390,27 @@ describe("fa.json", () => {
     expect(description).toContain("احراز هویت درخواست‌کنندگان بر عهدهٔ سرور بالادستی است");
   });
 
+  it("points Persian OAuth users to the visible save action in each MCP form", () => {
+    const { createMcpServer, serverEdit } = fa.mcpServers;
+    expect(createMcpServer.toasts.oauthAuthorized).toContain(`«${createMcpServer.actions.submit}»`);
+    expect(serverEdit.toasts.oauthAuthorized).toContain(`«${serverEdit.actions.save}»`);
+    expect(createMcpServer.toasts.oauthAuthorized).toContain("ذخیرهٔ تنظیمات");
+    expect(serverEdit.toasts.oauthAuthorized).toContain("ذخیرهٔ اطلاعات احراز هویت");
+  });
+
+  it("distinguishes AWS access key IDs from secrets in both Persian MCP forms", () => {
+    const { awsSigV4Fields: fields, serverEdit } = fa.mcpServers;
+    for (const form of [fields, serverEdit.aws]) {
+      expect(form.accessKeyId.label).toBe("شناسهٔ کلید دسترسی AWS");
+      expect(form.accessKeyId.tooltip).toContain("boto3");
+      expect(form.accessKeyId.tooltip).toContain("IAM");
+      expect(form.secretAccessKey.label).toBe("کلید دسترسی مخفی AWS");
+      expect(form.secretAccessKey.tooltip).toContain(form.accessKeyId.label);
+    }
+    expect(fields.accessKeyId.requiredWithSecret).toContain(fields.accessKeyId.label);
+    expect(fields.secretAccessKey.requiredWithAccessKey).toContain(fields.secretAccessKey.label);
+  });
+
   it("explains MCP per-call overrides and default pricing in Persian", async () => {
     const instance = i18next.createInstance();
     await instance.init({ lng: "fa", fallbackLng: false, resources: { fa: { translation: fa } } });
