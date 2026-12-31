@@ -476,7 +476,7 @@
     "budgetUsed": "بودجه برنامه استفاده شده",
     "exhausted": "بودجه تمام شد",
     "preciseSpend": "استفاده دقیق: {{amount}}",
-    "resetsOn": "راه‌اندازی مجدد {{date}}",
+    "resetsOn": "بازنشانی در {{date}}",
     "lifetimeSpend": "هزینه طول عمر",
     "lifetimeTotal": "هزینه کل عمر: {{amount}}",
     "year": "سال",
@@ -3332,7 +3332,7 @@
         "usd": " USD",
         "lifetimeSpend": "هزینه کل عمر",
         "budget": "بودجه",
-        "budgetReset": "راه‌اندازی مجدد بودجه",
+        "budgetReset": "بازنشانی بودجه",
         "budgetResetEvery": "هر {{duration}}، بعدی ",
         "budgetFallbacks": "پشتیبان‌های بودجه",
         "routerSettings": "تنظیمات مسیریاب",
@@ -3556,7 +3556,7 @@
         "thisPeriod": "این دوره",
         "spend": "هزینه",
         "periodRange": "{{start}} تا {{end}}، {{reset}} را ریست می‌کند",
-        "resetsAt": "راه‌اندازی مجدد {{time}}",
+        "resetsAt": "بازنشانی در {{time}}",
         "neverResets": "هرگز ریست نمی‌شود.",
         "neverResetsNoBudget": "هرگز ریست نمی‌شود. برای این کلید بودجه‌ای وجود ندارد.",
         "lifetime": "عمر کارکرد",
@@ -3577,7 +3577,7 @@
         "figures": "{{spend}} از {{limit}}",
         "usedFigures": ", {{figures}} مورد استفاده",
         "usedUpFigures": "، {{figures}}",
-        "resetsAt": "راه‌اندازی مجدد {{time}}.",
+        "resetsAt": "بازنشانی در {{time}}.",
         "resetsEvery": "هر {{duration}} بار ریست می‌شود.",
         "noReset": "بازنشانی نمی‌شود.",
         "owner": {
@@ -3610,7 +3610,7 @@
         "limitOnly": "{{limit}} محدودیت",
         "ofLimit": " از {{limit}}",
         "percent": "{{percent}}%",
-        "resetsAt": "راه‌اندازی مجدد {{time}}"
+        "resetsAt": "بازنشانی در {{time}}"
       },
       "alerts": {
         "blockedTitle": "این کلید مسدود شده است",
@@ -3774,7 +3774,7 @@
         "spendBudget": "هزینه / بودجه",
         "lifetimeSpend": "هزینه کل عمر",
         "lifetimeSpendTooltip": "هزینهٔ تجمعی در تمام دوره‌های بودجه. بازنشانی بودجه این مقدار را تغییر نمی‌دهد. ردیابی طول عمر از LiteLLM v1.103.0 در 19 سپتامبر 2026 آغاز شده است؛ بنابراین کلیدهای ایجادشده پیش از آن فقط هزینهٔ مربوط به آن ارتقا را محاسبه می‌کنند.",
-        "budgetReset": "راه‌اندازی مجدد بودجه",
+        "budgetReset": "بازنشانی بودجه",
         "models": "مدل‌ها",
         "rateLimits": "محدودیت‌های نرخ"
       },
@@ -4259,7 +4259,7 @@
     },
     "endUserBudgetSelect": {
       "hint": "بودجه قابل استفاده مجدد برای هر مشتری جدید (استفاده کننده نهایی) این کلید از طریق `user` یا x-litellm-end-user-id ایجاد می‌شود. بر سطح پروکسی max_end_user_budget_id غلبه می‌کند؛ مشتریان که قبلا بودجه خود را دارند، آن را نگه می‌دارند.",
-      "resets": "راه‌اندازی مجدد {{duration}}",
+      "resets": "دورهٔ بازنشانی: {{duration}}",
       "ariaLabel": "بودجه مشتری پیش‌فرض",
       "placeholder": "بودجه پیش‌فرض ندارد",
       "empty": "هیچ بودجه‌ای یافت نشد. یکی را در بخش بودجه‌ها ایجاد کنید."
@@ -4349,7 +4349,7 @@
     "page": {
       "updated": "تنظیمات مسیریاب به‌طور موفقیت‌آمیز به‌روزرسانی شد",
       "updateFailed": "به‌روزرسانی تنظیمات مسیریاب موفق نشد: ",
-      "reset": "راه‌اندازی مجدد",
+      "reset": "لغو تغییرات",
       "save": "ذخیرهٔ تغییرات"
     },
     "form": {
@@ -4753,7 +4753,7 @@
     },
     "table": {
       "filterLabels": {
-        "reset": "راه‌اندازی مجدد",
+        "reset": "دورهٔ بازنشانی",
         "maxBudget": "سقف بودجه",
         "created": "ایجاد شد"
       },
@@ -4773,7 +4773,7 @@
       "filters": {
         "title": "فیلترها",
         "description": "بودجه‌های خود را محدود کنید",
-        "reset": "راه‌اندازی مجدد",
+        "reset": "دورهٔ بازنشانی",
         "maxBudget": "سقف بودجه (USD)",
         "min": "حداقل",
         "minAriaLabel": "حداقل و حداکثر بودجه",
@@ -4807,7 +4807,7 @@
         "tpm": "TPM",
         "rpm": "RPM",
         "tpd": "TPD (بخشی)",
-        "reset": "راه‌اندازی مجدد",
+        "reset": "دورهٔ بازنشانی",
         "created": "ایجاد شد",
         "actions": "اقدامات"
       }
@@ -6053,7 +6053,7 @@
       },
       "noOptions": "هیچ گزینه‌ای یافت نشد",
       "simulate": "شبیه‌سازی کنید",
-      "reset": "راه‌اندازی مجدد",
+      "reset": "بازنشانی",
       "empty": {
         "title": "هنوز هیچ اجرای شبیه‌سازی انجام نشده است",
         "description": "یک یا چند فیلد را پر کنید و روی «شبیه‌سازی» کلیک کنید تا ببینید کدام سیاست‌ها و محافظ‌ها بر آن درخواست اعمال می‌شوند."
@@ -8250,7 +8250,7 @@
         "default": "پیش‌فرض",
         "notSet": "تنظیم نشده است"
       },
-      "resetField": "راه‌اندازی مجدد {{field}}",
+      "resetField": "بازنشانی {{field}}",
       "submit": "تنظیمات را به‌روزرسانی کنید",
       "toasts": {
         "saved": "۱۰ ثانیه صبر کنید تا پروکسی به‌روز شود."
@@ -10482,7 +10482,7 @@
       "filterDrawer": {
         "title": "فیلترها",
         "apply": "فیلترها را اعمال کنید",
-        "reset": "راه‌اندازی مجدد"
+        "reset": "بازنشانی"
       },
       "pagination": {
         "rowsPerPage": "خط‌ها در هر صفحه",
@@ -10502,14 +10502,14 @@
         "sortOptionsFor": "گزینه‌های مرتب‌سازی برای {{column}}",
         "ascending": "صعودی",
         "descending": "صعودی",
-        "reset": "راه‌اندازی مجدد"
+        "reset": "حذف مرتب‌سازی"
       },
       "multiSortHeader": {
         "fieldAscending": "{{field}} صعودی",
         "fieldDescending": "{{field}} را به پایین",
         "sortOptionsFor": "گزینه‌های مرتب‌سازی برای {{fields}}",
         "fieldSeparator": " یا ",
-        "reset": "راه‌اندازی مجدد"
+        "reset": "حذف مرتب‌سازی"
       },
       "toolbar": {
         "search": "جست‌وجو",
@@ -11542,7 +11542,7 @@
         "inspector": "بازرس درخواست",
         "moreActions": "اقدامات بیشتر در چت",
         "newChatKeepSettings": "چت جدید، تنظیمات را حفظ کنید",
-        "resetAll": "راه‌اندازی مجدد چت و تنظیمات"
+        "resetAll": "بازنشانی چت و تنظیمات"
       },
       "endpointCapabilities": {
         "placeholders": {
@@ -11637,7 +11637,7 @@
         "stop": "توقف",
         "simulate": "شبیه‌سازی ({{selected}})",
         "running": "در حال اجرا...",
-        "reset": "راه‌اندازی مجدد"
+        "reset": "بازنشانی"
       },
       "addPrompt": {
         "placeholder": "پرامپت آزمایشی خود را وارد کنید...",
@@ -18779,7 +18779,7 @@
         "spend": "هزینه (USD)",
         "lifetimeSpend": "هزینه کل عمر",
         "budget": "بودجه (USD)",
-        "budgetReset": "راه‌اندازی مجدد بودجه",
+        "budgetReset": "بازنشانی بودجه",
         "models": "مدل‌ها",
         "rateLimits": "محدودیت‌های نرخ"
       },
@@ -18940,7 +18940,7 @@
       },
       "loading": "دسترسی‌ها در حال بارگذاری هستند...",
       "title": "دسترسی‌های عضو",
-      "reset": "راه‌اندازی مجدد",
+      "reset": "لغو تغییرات",
       "save": "ذخیرهٔ تغییرات",
       "description": "کنترل کنید که اعضای تیم هنگامی که مدیران تیم نیستند چه کاری می‌توانند انجام دهند.",
       "columns": {
@@ -19028,8 +19028,8 @@
     "myUserTab": {
       "infoAriaLabel": "اطلاعات {{label}}",
       "unlimited": "نامحدود",
-      "periodWithReset": "{{period}} (راه‌اندازی مجدد {{reset}})",
-      "resetsOn": "راه‌اندازی مجدد {{reset}}",
+      "periodWithReset": "{{period}} (بازنشانی در {{reset}})",
+      "resetsOn": "بازنشانی در {{reset}}",
       "loading": "ورود اطلاعات عضویت شما در حال انجام است…",
       "loadFailed": "دانلود اطلاعات عضویت شما برای این تیم با موفقیت انجام نشد.",
       "empty": "اطلاعات عضویت برای کاربر فعلی در این تیم در دسترس نیست.",
@@ -19484,7 +19484,7 @@
       "mySpend": "هزینه من",
       "unlimited": "نامحدود",
       "meterValueText": "{{label}} {{spend}} از {{budget}}",
-      "resets": "راه‌اندازی مجدد {{date}} UTC"
+      "resets": "بازنشانی در {{date}} UTC"
     },
     "availableTeams": {
       "panel": {
@@ -21535,7 +21535,7 @@
         "models": "مدل‌ها",
         "deployments": "استقرارها",
         "sharedSpend": "هزینه مشترک",
-        "resets": "راه‌اندازی مجدد",
+        "resets": "دورهٔ بازنشانی",
         "actions": "اقدامات"
       }
     },
@@ -21567,7 +21567,7 @@
       "modelDescription": "پیکربندی تکرار دست‌اندازی مخصوص مدل. در صورت عدم تنظیم، به پیش‌فرض‌های جهانی بازگشت می‌شود.",
       "inheritedValue": "(جهانی: {{value}})",
       "retryCountAriaLabel": "{{exceptionType}} تعداد تکرارها",
-      "reset": "راه‌اندازی مجدد",
+      "reset": "استفاده از مقدار سراسری",
       "save": "ذخیره"
     },
     "modelRetrySettingsPanel": {
@@ -22767,7 +22767,7 @@
         "created": "ایجاد شد",
         "lastUpdated": "آخرین به‌روزرسانی",
         "maxBudget": "سقف بودجه",
-        "budgetReset": "راه‌اندازی مجدد بودجه",
+        "budgetReset": "بازنشانی بودجه",
         "budgetWindows": "ویندوز بودجه‌ای",
         "budgetWindow": {
           "line": "${{limit}} در هر {{duration}}",

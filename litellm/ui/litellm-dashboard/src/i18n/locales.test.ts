@@ -362,6 +362,15 @@ describe("fa.json", () => {
     expect(settings).toContain("کلیدهای متصل به این عامل فقط به سرورهایی");
   });
 
+  it("distinguishes budget intervals and reversible controls from service restarts in Persian", () => {
+    const { columns, filters, filterLabels } = fa.budgets.table;
+    expect([columns.reset, filters.reset, filterLabels.reset]).toEqual(Array(3).fill("دورهٔ بازنشانی"));
+    expect(fa.teams.memberPermissions.reset).toBe("لغو تغییرات");
+    expect(fa.shared.dataTable.sortHeader.reset).toBe("حذف مرتب‌سازی");
+    expect(fa.teams.memberSpendBudgetCell.resets).toBe("بازنشانی در {{date}} UTC");
+    expect(fa.caching.coordinationRedis.restartNote).toContain("راه‌اندازی مجدد پروکسی");
+  });
+
   it("explains when previously published items stop being public in Persian", () => {
     const { step1, step2 } = fa.claudeCodePlugins.makePublic;
     for (const message of [step1.description, step2.note]) {
