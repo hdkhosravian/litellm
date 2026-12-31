@@ -349,6 +349,16 @@ describe("fa.json", () => {
     expect(settings).toContain("کلیدهای متصل به این عامل فقط به سرورهایی");
   });
 
+  it("recommends OAuth Delegate for callers who still need LiteLLM authentication in Persian", () => {
+    const { title, description } = fa.mcpServers.truePassthroughWarning;
+    expect(title).toContain("احراز هویت LiteLLM را برای این سرور غیرفعال می‌کند");
+    expect(description).toContain("گزینهٔ OAuth Delegate را انتخاب کنید");
+    expect(description).toContain("بدون کلید LiteLLM");
+    expect(description).toContain("سرآیند Authorization درخواست‌کننده بدون تغییر");
+    expect(description).toContain("محدودیت نرخ درخواست و ثبت هزینه برای هر کلید و هر تیم اعمال نمی‌شود");
+    expect(description).toContain("احراز هویت درخواست‌کنندگان بر عهدهٔ سرور بالادستی است");
+  });
+
   it("distinguishes MCP server access for keys from network exposure in Persian", () => {
     const { permissionManagement, serverView } = fa.mcpServers;
     const { allowAllKeys, internalNetworkOnly, delegateAuth } = permissionManagement;
