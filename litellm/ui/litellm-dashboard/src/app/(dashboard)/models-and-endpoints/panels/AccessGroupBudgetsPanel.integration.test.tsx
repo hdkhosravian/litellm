@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -16,6 +16,9 @@ vi.mock("@/app/(dashboard)/hooks/useAuthorized", () => ({
   default: () => ({ accessToken: "sk-test", userRole: userRole.current }),
 }));
 
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
+import { toast } from "@/lib/toast";
 import AccessGroupBudgetsPanel from "./AccessGroupBudgetsPanel";
 
 const BUDGETED_GROUP = {
@@ -194,6 +197,33 @@ describe("AccessGroupBudgetsPanel", () => {
     await openActions("team/../prod");
 
     expect(await screen.findByTestId("access-group-action-set-budget")).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("explains and reports shared budget removal in Persian without implying loss of model access", async () => {
+    const previousLanguage = i18n.language;
+    const success = vi.spyOn(toast, "success");
+    i18n.addResourceBundle("fa", "translation", fa);
+    try {
+      await i18n.changeLanguage("fa");
+      renderPanel();
+      await openActions("premium");
+      await userEvent.click(await screen.findByRole("menuitem", { name: "حذف بودجه" }));
+
+      expect(await screen.findByText(/هزینهٔ مشترک ثبت‌شده هم پاک می‌شود/)).toHaveTextContent(
+        "مدل‌های گروه همچنان در دسترس می‌مانند",
+      );
+      expect(DELETE).not.toHaveBeenCalled();
+      await userEvent.click(screen.getByRole("button", { name: fa.commonComponents.deleteResourceModal.delete }));
+      await waitFor(() => expect(success).toHaveBeenCalledWith("بودجهٔ گروه «premium» حذف شد"));
+      expect(DELETE).toHaveBeenCalledExactlyOnceWith("/access_group/{access_group}/budget", {
+        params: { path: { access_group: "premium" } },
+      });
+    } finally {
+      success.mockRestore();
+      await act(async () => {
+        await i18n.changeLanguage(previousLanguage);
+      });
+    }
   });
 
   it("clears a budget only after the confirmation is accepted", async () => {
