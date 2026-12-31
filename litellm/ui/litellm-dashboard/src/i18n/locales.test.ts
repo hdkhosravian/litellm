@@ -349,6 +349,15 @@ describe("fa.json", () => {
     expect(settings).toContain("کلیدهای متصل به این عامل فقط به سرورهایی");
   });
 
+  it("explains when previously published items stop being public in Persian", () => {
+    const { step1, step2 } = fa.claudeCodePlugins.makePublic;
+    for (const message of [step1.description, step2.note]) {
+      expect(message).toContain("همهٔ کاربران");
+      expect(message).toContain("لغو می‌شود");
+    }
+    expect(fa.publicModelHub.notListed.description).toContain("انتشار آن لغو شده باشد");
+  });
+
   it("recommends OAuth Delegate for callers who still need LiteLLM authentication in Persian", () => {
     const { title, description } = fa.mcpServers.truePassthroughWarning;
     expect(title).toContain("احراز هویت LiteLLM را برای این سرور غیرفعال می‌کند");
