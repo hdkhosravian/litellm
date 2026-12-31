@@ -390,6 +390,32 @@ describe("fa.json", () => {
     expect(description).toContain("احراز هویت درخواست‌کنندگان بر عهدهٔ سرور بالادستی است");
   });
 
+  it("distinguishes denied clients from removing an MCP allowlist in Persian", () => {
+    const clients = fa.mcpServers.networkSettings.allowedClients;
+    expect(clients.title).toBe("کلاینت‌های مجاز");
+    for (const warning of [clients.malformedWarning, clients.emptyWarning]) {
+      expect(warning).toContain("هیچ کلاینتی اجازهٔ دسترسی ندارد");
+      expect(warning).toContain("فهرست را خالی بگذارید و ذخیره کنید");
+      expect(warning).toContain("همهٔ کلاینت‌ها مجاز شوند");
+    }
+    expect(clients.hint).toContain("۴۰۳");
+    expect(clients.description).toContain("litellm_jwtauth.mcp_client_id_jwt_field");
+    expect(fa.mcpServers.utils.networkAccess.internalOnly.label).toBe("فقط شبکهٔ داخلی");
+  });
+
+  it("keeps the two upstream authorization headers distinct in Persian MCP guidance", () => {
+    const { upstreamTokenHeaderField, permissionManagement } = fa.mcpServers;
+    expect(upstreamTokenHeaderField.tooltip).toContain("Authorization: Bearer <token>");
+    expect(upstreamTokenHeaderField.tooltip).toContain("درگاه API توکن را از سرآیند esb-oauth");
+    expect(upstreamTokenHeaderField.tooltip).toContain("سرآیند ثابت Authorization");
+    const passthrough = permissionManagement.oauthPassthrough.tooltip;
+    expect(passthrough).toContain(permissionManagement.extraHeaders.label);
+    expect(passthrough).toContain("/.well-known/oauth-protected-resource");
+    expect(passthrough).toContain("None");
+    expect(passthrough).toContain("401");
+    expect(passthrough).toContain("403");
+  });
+
   it("points Persian OAuth users to the visible save action in each MCP form", () => {
     const { createMcpServer, serverEdit } = fa.mcpServers;
     expect(createMcpServer.toasts.oauthAuthorized).toContain(`«${createMcpServer.actions.submit}»`);
