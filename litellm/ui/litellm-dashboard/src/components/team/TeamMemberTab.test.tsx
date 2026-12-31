@@ -1,7 +1,9 @@
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../tests/test-utils";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import { TeamData } from "./TeamInfo";
 import TeamMembersComponent, { seedMemberBudgetFields } from "./TeamMemberTab";
 
@@ -812,6 +814,31 @@ describe("TeamMembersComponent", () => {
           setIsAddMemberModalVisible={mockSetIsAddMemberModalVisible}
         />,
       );
+
+    it("explains the current-period reset in Persian and keeps dollar amounts left to right", async () => {
+      const previousLanguage = i18n.language;
+      i18n.addResourceBundle("fa", "translation", fa);
+      try {
+        await i18n.changeLanguage("fa");
+        const user = userEvent.setup();
+        renderEditableTab();
+        const member = screen.getByRole("row", { name: /user1@test\.com/ });
+        await user.click(within(member).getByTestId("reset-member-spend"));
+
+        const dialog = await screen.findByRole("dialog");
+        expect(dialog).toHaveTextContent("هزینهٔ دورهٔ جاری");
+        expect(dialog).toHaveTextContent("مجموع هزینه‌ها و گزارش‌ها حفظ می‌شوند");
+        expect(within(dialog).getByText("$0")).toHaveAttribute("dir", "ltr");
+        expect(within(dialog).getByText("$100.5000")).toHaveAttribute("dir", "ltr");
+        expect(within(dialog).getByRole("button", { name: "صفر کردن هزینه" })).toBeEnabled();
+        await user.click(within(dialog).getByRole("button", { name: "لغو" }));
+        expect(POST).not.toHaveBeenCalled();
+      } finally {
+        await act(async () => {
+          await i18n.changeLanguage(previousLanguage);
+        });
+      }
+    });
 
     it("resets the member's current period spend to $0 after confirming, then refreshes the team", async () => {
       const user = userEvent.setup();

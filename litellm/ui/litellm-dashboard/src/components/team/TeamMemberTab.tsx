@@ -404,7 +404,7 @@ export default function TeamMemberTab({
             <Trans
               i18nKey="teams.memberTab.resetSpendDialog.prompt"
               components={{
-                strong: <strong />,
+                strong: <strong dir="ltr" />,
                 member: <MemberName name={memberToResetSpend?.user_email || memberToResetSpend?.user_id} />,
               }}
             />
@@ -420,7 +420,7 @@ export default function TeamMemberTab({
                 period: resetSpendPeriod,
                 amount: formatNumberWithCommas(getUserCurrentPeriodSpend(memberToResetSpend?.user_id ?? null), 4),
               }}
-              components={{ strong: <strong /> }}
+              components={{ strong: <strong dir="ltr" /> }}
             />
           </p>
           <DialogFooter>
