@@ -273,6 +273,35 @@ describe("fa.json", () => {
     expect(fa.apiKeys.keyTableColumns.status.scimBlockedTooltip).toContain("حساب کاربری مالک کلید");
   });
 
+  it("distinguishes group-only access from an unrestricted team model list in Persian", () => {
+    const { modelAccess, teamInfo } = fa.teams;
+    expect(modelAccess.noDefault.tooltip).toContain("هیچ مدلی مستقیماً");
+    expect(modelAccess.noDefault.tooltip).toContain("فقط از طریق گروه‌های دسترسی");
+    expect(modelAccess.allProxy.emptyListTooltip).toContain("همهٔ مدل‌های پروکسی");
+    expect(teamInfo.editForm.modelsDescription).toContain("حفظ می‌شود");
+  });
+
+  it("explains temporary team budgets and separate email alerts in Persian", () => {
+    const { editForm, editMember } = fa.teams.teamInfo;
+    expect(editMember.tempBudgetIncreaseTooltip).toContain("پس از انقضا");
+    expect(editMember.tempBudgetIncreaseTooltip).toContain("بودجهٔ دائمی تغییر نمی‌کند");
+    expect(editForm.teamBudgetAlerts.bothConfigured).toContain("دو ایمیل");
+    expect(editForm.perModelBudgetHint).toBe(fa.teams.page.create.fields.modelMaxBudgetHint);
+    expect(editForm.perModelBudgetHint).toContain("سقف مشترک");
+    expect(fa.teams.ssoSettings.fields.budgetDuration.description).toBe("دورهٔ بازنشانی بودجهٔ تیم را مشخص کنید.");
+  });
+
+  it("reports completed and partial team budget resets as outcomes in Persian", () => {
+    const { toasts } = fa.teams.resetMemberBudgets;
+    for (const text of [toasts.partiallyReset_one, toasts.partiallyReset_other]) {
+      expect(text).toContain("{{attempted}} نفر از {{count}} عضو");
+    }
+    for (const text of [toasts.reset_one, toasts.reset_other]) {
+      expect(text).toContain("{{count}} عضو");
+      expect(text).toContain("بازگردانده شد");
+    }
+  });
+
   it("requires finite nonnegative budgets and distinguishes the two reset policies", () => {
     const keys = fa.apiKeys.virtualKeysTable.bulkEdit;
     const team = fa.teams.virtualKeysTable.bulkActions;
