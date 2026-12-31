@@ -18,6 +18,8 @@ import { useForm } from "react-hook-form";
 import AddModelForm from "./AddModelForm";
 import { EMPTY_DECISION_CATALOG } from "@/lib/decisionModels";
 import { handleAddModelSubmit } from "./handle_add_model_submit";
+import i18n from "@/i18n/i18n";
+import fa from "@/i18n/locales/fa.json";
 import { toast } from "@/lib/toast";
 
 vi.mock("../molecules/models/ProviderLogo", () => ({
@@ -756,7 +758,7 @@ describe("AddModelForm", () => {
       const props = createTestProps();
       props.selectedProvider = selectedProvider;
       renderWithProviders(<AddModelForm {...props} />);
-      await screen.findByText("Existing Credentials");
+      await screen.findByText(i18n.t("addModel.addModelForm.existingCredentials"));
       return props;
     };
 
@@ -831,6 +833,30 @@ describe("AddModelForm", () => {
       const modelPayload = vi.mocked(modelCreateCall).mock.calls[0][1];
       expect(modelPayload.litellm_params).toMatchObject({ litellm_credential_name: "m365-obo" });
       expect(Object.keys(modelPayload.litellm_params).some((key) => key.startsWith("token_exchange_"))).toBe(false);
+    });
+
+    it("guides Persian users to create a credential when the selected auth method requires one", async () => {
+      const previousLanguage = i18n.language;
+      i18n.addResourceBundle("fa", "translation", fa);
+      const errorToast = vi.spyOn(toast, "error");
+      try {
+        await i18n.changeLanguage("fa");
+        const props = await renderAsAdmin();
+        expect(screen.getByRole("combobox", { name: "روش احراز هویت:" })).toBeVisible();
+        expect(screen.getByRole("button", { name: "ایجاد اطلاعات احراز هویت" })).toBeVisible();
+
+        await userEvent.click(screen.getByRole("button", { name: fa.addModel.addModelForm.submit }));
+
+        expect(props.handleOk).not.toHaveBeenCalled();
+        expect(errorToast).toHaveBeenCalledWith(
+          "برای این روش، اطلاعات احراز هویت جدید ایجاد کنید یا از میان موارد موجود انتخاب کنید.",
+        );
+      } finally {
+        errorToast.mockRestore();
+        await act(async () => {
+          await i18n.changeLanguage(previousLanguage);
+        });
+      }
     });
 
     it("blocks model creation when OAuth exchange has no credential", async () => {
